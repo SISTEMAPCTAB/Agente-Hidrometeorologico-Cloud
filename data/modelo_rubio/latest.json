@@ -1,8 +1,8 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia · pronóstico experimental 0–72 h",
  "version": "V111fk-2 · commit 888dc35",
- "calculado_utc": "2026-11-28T13:23:09.460Z",
- "lectura": "Lectura 28/11, 07:23",
+ "calculado_utc": "2026-11-28T14:24:08.135Z",
+ "lectura": "Lectura 28/11, 08:24",
  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-11-28 06 UTC · Tulijá: WeatherNext 2 · Puxcatán: ensamble SMN corregido · corrida 2026-11-27; respaldo ensamble SMN / NOAA",
  "estaciones": [
   {
@@ -20,10 +20,10 @@
     "nivel_crudo_m": 16.17
    },
    "h72": {
-    "nivel_m": 16.08,
-    "gasto_m3s": 35,
+    "nivel_m": 16.07,
+    "gasto_m3s": 33.9,
     "situacion": "Normal",
-    "nivel_crudo_m": 16.47
+    "nivel_crudo_m": 16.81
    },
    "pico": "sin ascenso"
   },
@@ -37,29 +37,29 @@
    },
    "h36": {
     "nivel_m": 34.1,
-    "gasto_m3s": 51.5,
+    "gasto_m3s": 51.6,
     "situacion": "Normal",
     "nivel_crudo_m": 34.12
    },
    "h72": {
     "nivel_m": 34.16,
-    "gasto_m3s": 49.3,
+    "gasto_m3s": 48.7,
     "situacion": "Normal",
-    "nivel_crudo_m": 34.5
+    "nivel_crudo_m": 34.49
    },
    "pico": "sin ascenso"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
    "h24": {
-    "nivel_m": 21.22,
-    "gasto_m3s": 14.2,
+    "nivel_m": 21.2,
+    "gasto_m3s": 13.6,
     "situacion": "Normal",
-    "nivel_crudo_m": 21.42
+    "nivel_crudo_m": 21.41
    },
    "h36": {
-    "nivel_m": 21.06,
-    "gasto_m3s": 7.1,
+    "nivel_m": 21.05,
+    "gasto_m3s": 6.7,
     "situacion": "Normal",
     "nivel_crudo_m": 21.3
    },
@@ -67,7 +67,7 @@
     "nivel_m": 20.84,
     "gasto_m3s": 0,
     "situacion": "Normal",
-    "nivel_crudo_m": 22.35
+    "nivel_crudo_m": 22.33
    },
    "pico": "sin ascenso"
   },
@@ -89,7 +89,7 @@
     "nivel_m": 25.12,
     "gasto_m3s": 14.3,
     "situacion": "Normal",
-    "nivel_crudo_m": 25.49
+    "nivel_crudo_m": 25.45
    },
    "pico": "sin ascenso"
   },
@@ -119,38 +119,38 @@
    "estacion": "Río Usumacinta · Boca del Cerro",
    "h24": {
     "nivel_m": 15.27,
-    "gasto_m3s": 2234.9,
+    "gasto_m3s": 2234,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 15.28,
-    "gasto_m3s": 2236.5,
+    "nivel_m": 15.27,
+    "gasto_m3s": 2235.2,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 15.28,
-    "gasto_m3s": 2236.8,
+    "nivel_m": 15.27,
+    "gasto_m3s": 2235.4,
     "situacion": "Normal"
    },
-   "pico": "15.28 m · 2237 m³/s 01/12, 07:00"
+   "pico": "15.27 m · 2235 m³/s 01/12, 08:00"
   },
   {
    "estacion": "Río Samaria · Samaria",
    "h24": {
-    "nivel_m": 12.2,
-    "gasto_m3s": 377.2,
+    "nivel_m": 12.34,
+    "gasto_m3s": 413.4,
     "situacion": "Normal",
     "nivel_crudo_m": 12.43
    },
    "h36": {
-    "nivel_m": 12.16,
-    "gasto_m3s": 365.3,
+    "nivel_m": 12.3,
+    "gasto_m3s": 401.5,
     "situacion": "Normal",
     "nivel_crudo_m": 12.41
    },
    "h72": {
-    "nivel_m": 12.06,
-    "gasto_m3s": 336.4,
+    "nivel_m": 12.19,
+    "gasto_m3s": 372.9,
     "situacion": "Normal",
     "nivel_crudo_m": 12.36
    },
@@ -176,7 +176,7 @@
     "situacion": "Normal",
     "nivel_crudo_m": 3.58
    },
-   "pico": "3.62 m · 52 m³/s 29/11, 07:00"
+   "pico": "3.62 m · 52 m³/s 29/11, 08:00"
   },
   {
    "estacion": "Río Grijalva · Gaviotas",
@@ -228,12 +228,12 @@
    },
    "h36": {
     "nivel_m": 5.44,
-    "gasto_m3s": 533,
+    "gasto_m3s": 533.1,
     "situacion": "Normal"
    },
    "h72": {
     "nivel_m": 4.3,
-    "gasto_m3s": 388.8,
+    "gasto_m3s": 389,
     "situacion": "Normal"
    },
    "pico": "sin ascenso"
@@ -252,7 +252,7 @@
    },
    "h72": {
     "nivel_m": 7.3,
-    "gasto_m3s": 257.4,
+    "gasto_m3s": 257.3,
     "situacion": "Normal"
    },
    "pico": "sin ascenso"
@@ -265,51 +265,51 @@
    "estacion": "Río Tacotalpa · Tapijulapa",
    "gasto_m3s": 149,
    "nivel_m": 16.77,
-   "hora": "H+0 · 28/11, 07:00"
+   "hora": "H+0 · 28/11, 08:00"
   },
   {
    "estacion": "Río Teapa · Teapa",
    "gasto_m3s": 131,
    "nivel_m": 34.62,
-   "hora": "H+0 · 28/11, 07:00"
+   "hora": "H+0 · 28/11, 08:00"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
    "gasto_m3s": 47,
    "nivel_m": 21.85,
-   "hora": "H+0 · 28/11, 07:00"
+   "hora": "H+0 · 28/11, 08:00"
   },
   {
    "estacion": "Río Puyacatengo · Puyacatengo",
    "gasto_m3s": 29,
    "nivel_m": 25.18,
-   "hora": "H+0 · 28/11, 07:00"
+   "hora": "H+0 · 28/11, 08:00"
   }
  ],
  "picos_sierra_alto": [
   {
    "estacion": "Río Tacotalpa · Tapijulapa",
-   "gasto_m3s": 218,
-   "nivel_m": 17.04,
-   "hora": "H+59 · 30/11, 18:00"
+   "gasto_m3s": 417,
+   "nivel_m": 17.64,
+   "hora": "H+58 · 30/11, 18:00"
   },
   {
    "estacion": "Río Teapa · Teapa",
-   "gasto_m3s": 226,
-   "nivel_m": 35.1,
-   "hora": "H+59 · 30/11, 18:00"
+   "gasto_m3s": 231,
+   "nivel_m": 35.11,
+   "hora": "H+58 · 30/11, 18:00"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
-   "gasto_m3s": 194,
-   "nivel_m": 23.82,
-   "hora": "H+59 · 30/11, 18:00"
+   "gasto_m3s": 198,
+   "nivel_m": 23.88,
+   "hora": "H+58 · 30/11, 18:00"
   },
   {
    "estacion": "Río Puyacatengo · Puyacatengo",
-   "gasto_m3s": 96,
+   "gasto_m3s": 97,
    "nivel_m": 25.81,
-   "hora": "H+64 · 30/11, 23:00"
+   "hora": "H+63 · 30/11, 23:00"
   }
  ],
  "lluvia_acumulada": {
@@ -339,7 +339,7 @@
     "dias_tot": 7,
     "pronosticada_96h_mm": 13,
     "smn360_mm": 23,
-    "total_mm": 188,
+    "total_mm": 189,
     "mediana_mm": 225,
     "maximo_mm": 609,
     "maximo_txt": "2000 (679 m³/s)",
@@ -434,7 +434,7 @@
     "maximo_mm": 668,
     "maximo_txt": "1956 (910 m³/s)",
     "pct_mediana": 69,
-    "pct_maximo": 30,
+    "pct_maximo": 29,
     "lectura": "Vigilancia: con este acumulado hubo crecida mayor en 14 % de las tormentas (28 casos SIH) · crecida mayor = gasto ≥ 635 m³/s"
    },
    {
@@ -549,25 +549,25 @@
  "recesion_v107v": {
   "Tapijulapa": {
    "d24_m": -0.2,
-   "lluvia72_mm": 8.5,
+   "lluvia72_mm": 8.6,
    "r": 0.45,
    "ajustados": 0
   },
   "Teapa": {
    "d24_m": -0.37,
-   "lluvia72_mm": 11.3,
+   "lluvia72_mm": 11.4,
    "r": 0.4,
    "ajustados": 1
   },
   "San Joaquín": {
    "d24_m": -1.35,
-   "lluvia72_mm": 11.3,
+   "lluvia72_mm": 11.4,
    "r": 0.45,
    "ajustados": 72
   },
   "Puyacatengo": {
    "d24_m": -0.14,
-   "lluvia72_mm": 11,
+   "lluvia72_mm": 11.1,
    "r": 0.3,
    "ajustados": 72
   },
@@ -575,69 +575,69 @@
    "d24_m": -1.42,
    "lluvia72_mm": 3.5,
    "r": 0.6,
-   "ajustados": 6
+   "ajustados": 72
   },
   "Pueblo Nuevo": {
    "d24_m": -0.5,
-   "lluvia72_mm": 10.5,
+   "lluvia72_mm": 10.6,
    "r": 0.65,
-   "ajustados": 2
+   "ajustados": 3
   },
   "Gaviotas": {
    "d24_m": -0.09,
-   "lluvia72_mm": 10.5,
+   "lluvia72_mm": 10.6,
    "r": 0.55,
-   "ajustados": 18
+   "ajustados": 19
   }
  },
  "calidad_entrada": {
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 1.4,
-   "Teapa": 1.4,
-   "San Joaquín": 1.4,
-   "Puyacatengo": 1.4,
-   "Pueblo Nuevo": 1.4
+   "Tapijulapa": 2.4,
+   "Teapa": 2.4,
+   "San Joaquín": 2.4,
+   "Puyacatengo": 2.4,
+   "Pueblo Nuevo": 2.4
   },
-  "edad_max_h": 1.4,
+  "edad_max_h": 2.4,
   "sin_lectura": [],
   "heredadas": [],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 1.4,
+    "nivel_h": 2.4,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 1.4,
+    "nivel_h": 2.4,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 1.4,
+    "nivel_h": 2.4,
     "estado": "observado",
-    "gasto_h": 21.7
+    "gasto_h": 22.8
    },
    "González": {
-    "nivel_h": 1.4,
+    "nivel_h": 2.4,
     "estado": "observado",
-    "gasto_h": 21.7
+    "gasto_h": 22.8
    },
    "Boca del Cerro": {
-    "nivel_h": 1.4,
+    "nivel_h": 2.4,
     "estado": "observado",
-    "gasto_h": 21.7
+    "gasto_h": 22.8
    },
    "Salto de Agua": {
-    "nivel_h": 1.4,
+    "nivel_h": 2.4,
     "estado": "observado",
-    "gasto_h": 21.7
+    "gasto_h": 22.8
    },
    "Macuspana": {
-    "nivel_h": 1.4,
+    "nivel_h": 2.4,
     "estado": "observado",
-    "gasto_h": 21.7
+    "gasto_h": 22.8
    }
   },
   "version_codigo": "V111fk-2 · commit 888dc35",
