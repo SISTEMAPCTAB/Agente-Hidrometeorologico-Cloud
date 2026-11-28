@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-11-28T15:38:31.990590-06:00",
+  "run_local": "2026-11-28T16:13:12.951693-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-11-28T14:00:00-06:00",
-  "messages_scanned": 31,
-  "levels_processed_now": 0,
+  "messages_scanned": 32,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 21,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (39 correos)",
-  "max_uid_asunto": 67998,
+  "busqueda": "por asunto (40 correos)",
+  "max_uid_asunto": 68005,
   "asuntos_locales_adicionales": 16,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68005",
+      "fecha": "2026-11-28T16:11",
+      "asunto": "SE ENVÍA EL INFORME DE NIVELES DE LAS 16:00 HORAS.",
+      "pdf": [
+        "Niveles del 28 de Noviembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "67998",
       "fecha": "2026-11-28T14:00",
@@ -207,14 +215,14 @@
       "pdf": [
         "Niveles del 26 de Noviembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "67839",
-      "fecha": "2026-11-26T10:25",
-      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 26-11-2026 (10:30 horas)",
-      "pdf": [
-        "Reporte y Seguimiento Meteorológico 26-11-2026 (10_30 hrs).pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-11-28T16:00:00-06:00",
+    "corte": "2026-11-28T16:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
