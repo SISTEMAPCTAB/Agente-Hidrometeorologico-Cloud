@@ -1,0 +1,47 @@
+name: Vigia del portal (avisos de fallo)
+# 29-nov-2026: revisa cada hora que la portada tenga datos frescos y abre (o actualiza) un issue "Vigía del portal" si algo se
+# atrasa; GitHub lo avisa por correo/app al dueño. Lo cierra solo cuando todo vuelve a estar al día. No modifica datos.
+on:
+  schedule: [{cron: '25 * * * *'}]
+  workflow_dispatch:
+permissions: {contents: read, issues: write}
+concurrency: {group: vigia-portal, cancel-in-progress: true}
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: data, fetch-depth: 1}
+      - name: Revisar frescura
+        id: r
+        run: |
+          python3 - <<'PY' > /tmp/informe.md
+          import json, datetime as dt
+          from pathlib import Path
+          ahora=dt.datetime.now(dt.timezone.utc); mx=ahora-dt.timedelta(hours=6); h=mx.hour
+          def edad(iso):
+              try: return (ahora-dt.datetime.fromisoformat(str(iso).replace('Z','+00:00'))).total_seconds()/3600
+              except Exception: return None
+          def leer(p):
+              try: return json.loads(Path(p).read_text(encoding='utf-8'))
+              except Exception: return {}
+          prob=[]
+          m=leer('data/modelo_rubio/latest.json'); e=edad(m.get('calculado_utc'))
+          if 7<=h<=22 and (e is None or e>6): prob.append(f'Pronóstico del modelo: última corrida hace {e:.0f} h (la PC no publica; revisar que esté prendida y con sus ventanas).' if e else 'Pronóstico del modelo: sin fecha de corrida.')
+          w=leer('data/weatherlink/Estado_WeatherLink_Cloud.json'); e=edad(w.get('run_utc'))
+          if e is None or e>2: prob.append(f'WeatherLink: último corte hace {e:.1f} h (normal: cada 30 min).' if e else 'WeatherLink: sin fecha.')
+          n=leer('data/niveles/Estado_Niveles_Cloud.json'); f=n.get('latest_message_utc') or n.get('run_utc'); e=edad(f)
+          if 8<=h<=19 and e is not None and e>3: prob.append(f'Niveles CONAGUA: último corte hace {e:.1f} h (de 6:00 a 18:00 deben llegar cada 1-2 h).')
+          print('\n'.join('- '+p for p in prob))
+          PY
+          if [ -s /tmp/informe.md ]; then echo "mal=1" >> $GITHUB_OUTPUT; else echo "mal=0" >> $GITHUB_OUTPUT; fi
+          cat /tmp/informe.md
+      - name: Abrir, actualizar o cerrar el aviso
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          n=$(gh issue list --state open --search "Vigía del portal in:title" --json number -q '.[0].number' || true)
+          if [ "${{ steps.r.outputs.mal }}" = "1" ]; then
+            cuerpo="$(date -u -d '-6 hour' '+%d/%m/%Y %H:%M') (hora del centro)\n\n$(cat /tmp/informe.md)\n\nEste aviso se cierra solo cuando todo vuelve a estar al día."
+            if [ -z "$n" ]; then gh issue create --title "Vigía del portal: datos atrasados" --body "$(printf "$cuerpo")"; else gh issue edit "$n" --body "$(printf "$cuerpo")"; fi   # editar no vuelve a notificar
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "Todo vuelve a estar al día."; fi
