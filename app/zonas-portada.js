@@ -13,7 +13,7 @@ function leaflet(){if(window.L&&L.map)return Promise.resolve();return new Promis
 // permanente, alfa < 150) se omite: el satélite ya la muestra.
 const COLOR=[0,229,255],cache={};
 function recolor(url){if(cache[url])return Promise.resolve(cache[url]);return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
- const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){const r=a[k],gg=a[k+1],b=a[k+2],al=a[k+3];if(al<40){a[k+3]=0;continue}if(b>r+40&&b>=gg){a[k]=20;a[k+1]=60;a[k+2]=140;a[k+3]=Math.min(210,al*1.7)}else{a[k]=COLOR[0];a[k+1]=COLOR[1];a[k+2]=COLOR[2];a[k+3]=Math.min(230,al*1.8)}}  /* 29-nov-2026: agua permanente (azul del modelo) aparte, como en el original */
+ const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){const r=a[k],gg=a[k+1],b=a[k+2],al=a[k+3];if(al<40){a[k+3]=0;continue}if(b>r+40&&b>=gg){if(al<95){a[k+3]=0;continue}a[k]=20;a[k+1]=60;a[k+2]=140;a[k+3]=Math.min(210,al*1.7)}else{a[k]=COLOR[0];a[k+1]=COLOR[1];a[k+2]=COLOR[2];a[k+3]=Math.min(230,al*1.8)}}  /* 29-nov-2026: agua permanente (azul del modelo) aparte, como en el original */
  g.putImageData(d,0,0);cache[url]=c.toDataURL('image/png')}catch(e){cache[url]=url}ok(cache[url])};im.onerror=()=>ok(url);im.src=url})}
 async function ver(i){if(!D||!map)return;sel=i;const h=D.horizontes[i];if(!h)return;const url=await recolor(h.png);if(sel!==i)return;
  const nueva=L.imageOverlay(url,D.bounds,{opacity:.9,interactive:false,className:'zonas-ov'}).addTo(map);if(capa)map.removeLayer(capa);capa=nueva;
