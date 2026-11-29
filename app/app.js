@@ -14,7 +14,7 @@ const SRC={
  sih:`${BASE}/data/sih_lluvia/latest.json`,
  sihSubcuencas:`${BASE}/data/sih_lluvia/subcuencas.json`
 };
-const SECTIONS=[['mapa','Mapa operativo'],['resumen','Resumen operativo'],['modelo','Pronóstico del modelo'],['zonas','Zonas que pueden inundarse'],['pronostico','Pronóstico SMN 96 / 360 h'],['serranos','Ríos Serranos–Grijalva'],['tulija','Tulijá–Puxcatán–Chilapa'],['usumacinta','Usumacinta'],['presas','Presas–Mezcalapa–Samaria y Carrizal'],['tonala','Coatzacoalcos–Tonalá'],['weather','WeatherLink / CONAGUA'],['sih','Lluvia SIH-CONAGUA'],['temperatura','Temperatura'],['estiaje','Estiaje'],['fuentes','Fuentes y referencias'],['guia','Guía de Hidrología e Inundaciones'],['analisis','Análisis y Publicaciones'],];
+const SECTIONS=[['mapa','Mapa operativo'],['resumen','Resumen operativo'],['modelo','Pronóstico del modelo'],['zonas','Zonas que pueden inundarse'],['pronostico','Pronóstico SMN 96 / 360 h'],['serranos','Ríos Serranos–Grijalva'],['tulija','Tulijá–Puxcatán–Chilapa'],['usumacinta','Usumacinta'],['presas','Presas–Mezcalapa–Samaria y Carrizal'],['tonala','Coatzacoalcos–Tonalá'],['weather','WeatherLink / CONAGUA'],['sih','Lluvia SIH-CONAGUA'],['temperatura','Temperatura'],['estiaje','Estiaje'],['guia','Guía de Hidrología e Inundaciones'],['analisis','Análisis y Publicaciones'],['fuentes','Fuentes y referencias'],];
 // 29-nov-2026 (Gilberto): orden para el público: Ahora · Pronóstico · Ríos por cuenca · Lluvia y clima · Más información (grupos en portada-orden.js)
 const SYSTEMS={
  presas:{title:'Presas–Mezcalapa–Samaria y Carrizal',terms:['samaria','gonzalez','carrizal','mezcalapa','platanar','macayo','penitas']},
