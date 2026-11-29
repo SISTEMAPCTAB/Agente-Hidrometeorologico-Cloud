@@ -31,7 +31,7 @@ jobs:
           if 7<=h<=22 and (e is None or e>6): prob.append(f'Pronóstico del modelo: última corrida hace {e:.0f} h (la PC no publica; revisar que esté prendida y con sus ventanas).' if e else 'Pronóstico del modelo: sin fecha de corrida.')
           w=leer('data/weatherlink/Estado_WeatherLink_Cloud.json'); e=edad(w.get('run_utc'))
           if e is None or e>2: prob.append(f'WeatherLink: último corte hace {e:.1f} h (normal: cada 30 min).' if e else 'WeatherLink: sin fecha.')
-          n=leer('data/niveles/Estado_Niveles_Cloud.json'); f=n.get('latest_message_utc') or n.get('run_utc'); e=edad(f)
+          n=leer('data/niveles/Ultimo_Corte/ultimo_resumen.json'); fs=[edad(r.get('fecha_hora')) for r in (n if isinstance(n,list) else [])]; fs=[x for x in fs if x is not None]; e=min(fs) if fs else None
           if 8<=h<=19 and e is not None and e>3: prob.append(f'Niveles CONAGUA: último corte hace {e:.1f} h (de 6:00 a 18:00 deben llegar cada 1-2 h).')
           print('\n'.join('- '+p for p in prob))
           PY
