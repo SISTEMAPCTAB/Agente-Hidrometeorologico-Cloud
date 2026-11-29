@@ -3,7 +3,7 @@
 # Correr como root:  curl -fsSL https://raw.githubusercontent.com/SISTEMAPCTAB/agente-hidrometeorologico-cloud/main/vps/instalar_portada.sh | bash
 # Copia ligera (--depth 1) del repositorio público del Agente en /srv/agente, actualizada cada 5 min por un timer de systemd.
 set -euo pipefail
-D=modhidrologicotabrsamh.tech; R=https://github.com/SISTEMAPCTAB/agente-hidrometeorologico-cloud.git
+D=modhidrologicotabrsamh.tech; R=https://github.com/SISTEMAPCTAB/Agente-Hidrometeorologico-Cloud.git
 if [ ! -d /srv/agente/.git ]; then sudo -u modelo git clone -q --depth 1 "$R" /srv/agente.tmp 2>/dev/null || git clone -q --depth 1 "$R" /srv/agente.tmp; mv /srv/agente.tmp /srv/agente; fi
 rm -rf /srv/agente/data/cfe_vasos   # datos del FTP de CFE: los usa el modelo, no se publican (Gilberto, 26-nov-2026)
 chown -R modelo:modelo /srv/agente

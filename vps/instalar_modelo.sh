@@ -4,7 +4,7 @@
 # 1.ª vez: genera una llave de SÓLO LECTURA (deploy key) y muestra su parte pública para pegarla en GitHub. 2.ª vez: clona y deja la
 # actualización automática cada 5 min. La llave privada nunca sale del VPS.
 set -euo pipefail
-K=/home/modelo/.ssh/modelo_deploy; R=git@github.com:SISTEMAPCTAB/modelo-hidrologico-historico.git
+K=/home/modelo/.ssh/modelo_deploy; R=git@github.com:SISTEMAPCTAB/Modelo-Hidrologico-Historico.git
 sudo -u modelo mkdir -p /home/modelo/.ssh && chmod 700 /home/modelo/.ssh
 [ -f "$K" ] || sudo -u modelo ssh-keygen -q -t ed25519 -N "" -C "vps-modelo-lectura" -f "$K"
 grep -q github.com /home/modelo/.ssh/known_hosts 2>/dev/null || ssh-keyscan -t ed25519 github.com 2>/dev/null | sudo -u modelo tee -a /home/modelo/.ssh/known_hosts >/dev/null
