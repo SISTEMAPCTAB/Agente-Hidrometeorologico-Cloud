@@ -2,7 +2,19 @@
  * (récords y percentiles por estación y mes, onda de calor/frío CENAPRED, sensación térmica con percentiles locales).
  * Sin pronóstico ECMWF por ahora (lo publicará el modelo). */
 (()=>{'use strict';
-const BASE='..';const DATA={};const TEMP_V111fd={activo:true,datos:'datos/temperatura_records_v111fd.js',boletin:BASE+'/data/niveles/Clima_CONAGUA/ultimo_corte.json',bol:null,t:0};
+const BASE='..';const DATA={};
+// Pronóstico ECMWF IFS a 2 m que publica la PC del modelo (V111fn: data/modelo_rubio/ecmwf_t2m.json); mismas funciones del modelo (V111ao).
+const Z111ao=window.Z111ao=window.Z111ao||{doc:null,t:0};
+function t2mV111ao(){if(Z111ao.doc&&Date.now()-Z111ao.t<1800000)return Promise.resolve(Z111ao.doc);
+ return fetch(BASE+'/data/modelo_rubio/ecmwf_t2m.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+  if(!d?.pasos?.length){Z111ao.doc=null;return null}
+  const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer)};
+  const ahora=Date.now();let best=null;for(const p of d.pasos){const dt=Math.abs(Date.parse(p.valido_utc)-ahora);if(!best||dt<best.dt)best={p,dt}}
+  if(best.dt>6*3600000){Z111ao.doc=null;return null}
+  d._t=dec(best.p.t);d._valido=best.p.valido_utc;Z111ao.doc=d;Z111ao.t=Date.now();return d})}
+function bilV111ao(a,la,lo){const d=Z111ao.doc,[W,S,E,N]=d.marco,x=(lo-W)/d.paso-.5,y=(N-la)/d.paso-.5,j=Math.floor(x),i=Math.floor(y),fx=x-j,fy=y-i;
+ let s=0,w=0;for(const [di,dj,ww] of [[0,0,(1-fx)*(1-fy)],[0,1,fx*(1-fy)],[1,0,(1-fx)*fy],[1,1,fx*fy]]){const ii=Math.min(d.ny-1,Math.max(0,i+di)),jj=Math.min(d.nx-1,Math.max(0,j+dj)),v=a[ii*d.nx+jj];
+  if(v!==-9999&&ww>0){s+=ww*v/10;w+=ww}}return w>0?s/w:null}const TEMP_V111fd={activo:true,datos:'datos/temperatura_records_v111fd.js',boletin:BASE+'/data/niveles/Clima_CONAGUA/ultimo_corte.json',bol:null,t:0};
 (function(){
  const O=TEMP_V111fd;if(!O.activo)return;
  const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -25,7 +37,7 @@ const BASE='..';const DATA={};const TEMP_V111fd={activo:true,datos:'datos/temper
  function carga(){
   const a=window.TEMP_RECORDS_V111FD?Promise.resolve():new Promise(ok=>{const sc=document.createElement('script');sc.src=O.datos+'?v=1';sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc)});
   const b=Date.now()-O.t<600000?Promise.resolve():fetch(O.boletin+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){O.bol=d;O.t=Date.now()}});
-  const c=Promise.all([fetch(BASE+'/data/weatherlink/latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch(BASE+'/data/weatherlink/extra_latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([w,x])=>{DATA.weather=w;DATA.weatherExtra=x});
+  const c=Promise.all([fetch(BASE+'/data/weatherlink/latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch(BASE+'/data/weatherlink/extra_latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([w,x])=>{DATA.weather=w;DATA.weatherExtra=x}).then(()=>t2mV111ao());
   const h=Date.now()-(O.th||0)<1800000?Promise.resolve():fetch(BASE+'/data/niveles/Clima_CONAGUA/historico.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){O.hist=d;O.th=Date.now()}});
   const sp=O.sp!==undefined?Promise.resolve():fetch('datos/sensacion_percentiles_v111fi.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{O.sp=d||null});
   return Promise.all([a,b,c,h,sp])}
@@ -42,7 +54,7 @@ const BASE='..';const DATA={};const TEMP_V111fd={activo:true,datos:'datos/temper
  const hh=t=>new Date(t).toLocaleString('es-MX',{timeZone:'America/Mexico_City',weekday:'short',hour:'2-digit',minute:'2-digit'});
  function pintar(){
   const D=window.TEMP_RECORDS_V111FD;if(!D)return;const root=document.getElementById('temperatura-root');if(!root)return;
-  let el=document.getElementById('tempV111fd');if(!el){root.innerHTML='';const sec=document.createElement('section');sec.className='panel wide';sec.innerHTML='<h2>Temperatura · récords, onda de calor o frío y sensación térmica</h2>';el=document.createElement('div');el.id='tempV111fd';sec.appendChild(el);const pie=document.createElement('p');pie.className='muted';pie.style.marginTop='10px';const u=location.pathname.startsWith('/Agente-Hidrometeorologico-Cloud')?'/Mapa-Operativo-Hidrometeorologico-Tabasco/':'/mapa/';pie.innerHTML='Superficie de temperatura y sensación térmica en tiempo real: <a class="btn" href="'+u+'?isotermas=temp" target="_blank" rel="noopener">Ver isotermas en el mapa ↗</a>. El pronóstico de temperatura (ECMWF) se agregará cuando el modelo lo publique.';sec.appendChild(pie);root.appendChild(sec)}
+  let el=document.getElementById('tempV111fd');if(!el){root.innerHTML='';const sec=document.createElement('section');sec.className='panel wide';sec.innerHTML='<h2>Temperatura · récords, onda de calor o frío y sensación térmica</h2>';el=document.createElement('div');el.id='tempV111fd';sec.appendChild(el);const pie=document.createElement('p');pie.className='muted';pie.style.marginTop='10px';const u=location.pathname.startsWith('/Agente-Hidrometeorologico-Cloud')?'/Mapa-Operativo-Hidrometeorologico-Tabasco/':'/mapa/';pie.innerHTML='Superficie de temperatura y sensación térmica en tiempo real: <a class="btn" href="'+u+'?isotermas=temp" target="_blank" rel="noopener">Ver isotermas en el mapa ↗</a>. Pronóstico: ECMWF IFS a 2 m (hasta ~27 h) que publica el modelo, corregido con la WeatherLink más cercana.';sec.appendChild(pie);root.appendChild(sec)}
   const m=mesMX(),invierno=[11,12,1,2].includes(m),W=wl(),B=(O.bol?.conagua_tabasco)||[],nombreMes=['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m];
   const filas=[];
   for(const [e,v] of Object.entries(D.estaciones)){
