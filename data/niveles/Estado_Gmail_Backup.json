@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-11-29T08:46:31.754151-06:00",
+  "run_local": "2026-11-29T09:23:52.074001-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-11-29T08:00:00-06:00",
-  "messages_scanned": 31,
+  "messages_scanned": 32,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 22,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (33 correos)",
-  "max_uid_asunto": 68032,
+  "busqueda": "por asunto (34 correos)",
+  "max_uid_asunto": 68034,
   "asuntos_locales_adicionales": 14,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68034",
+      "fecha": "2026-11-29T09:22",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas 29-11-2026",
+      "pdf": [
+        "Boletin 29-11-2026.pdf"
+      ]
+    },
     {
       "uid": "68032",
       "fecha": "2026-11-29T08:28",
@@ -203,14 +213,6 @@
     {
       "uid": "67875",
       "fecha": "2026-11-26T16:33",
-      "asunto": "Informe de Niveles de las 16 hr",
-      "pdf": [
-        "Niveles del 26 de Noviembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "67874",
-      "fecha": "2026-11-26T16:28",
       "asunto": "Informe de Niveles de las 16 hr",
       "pdf": [
         "Niveles del 26 de Noviembre del 2026.pdf"
