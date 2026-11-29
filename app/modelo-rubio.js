@@ -18,7 +18,7 @@ async function show(){
  // 15-nov-2026 (evaluación operativa): último intento NO publicado por la PC y su motivo (data/modelo_rubio/estado_corrida.json).
  let ec=null;try{const r=await fetch(SRC.replace('latest.json','estado_corrida.json')+'?v='+Date.now(),{cache:'no-store'});if(r.ok)ec=await r.json()}catch(_){}
  if(id!==seq||!document.getElementById('modelo-rubio-root'))return;
- if(!d||!Array.isArray(d.estaciones)){root.innerHTML='<section class="panel wide"><h2>Modelo Grijalva-Usumacinta-Tonalá Rubio/Segovia/AMH</h2><p>Aún no hay una corrida publicada por la PC del modelo.</p></section>';return}
+ if(!d||!Array.isArray(d.estaciones)){root.innerHTML='<section class="panel wide"><h2>Modelo Hidrológico AMH-TAB</h2><p>Aún no hay una corrida publicada del modelo.</p></section>';return}
  const age=(Date.now()-Date.parse(d.calculado_utc||''))/3600000;
  const fresh=Number.isFinite(age)&&age<=6;
  const conPico=d.estaciones.some(e=>e.pico);
@@ -61,14 +61,14 @@ async function show(){
   '<tr><td><b>Río Grijalva · El Muelle</b></td><td>'+f2(mc.muelle?.actual_m)+'</td><td>'+f2(mc.muelle?.max72_central_m)+'</td><td>'+f2(mc.muelle?.max72_alto_m)+'</td><td><b>'+f2(mc.umbral_muelle_m)+'</b></td><td>'+f2(mc.muelle?.margen_alto_m)+'</td></tr>'+
   '</tbody></table></div><p class="muted">'+esc(mc.criterio||'')+' '+esc(mc.fuente||'')+'</p>'+bordosHtml(mc)+'</section>':'';
  const viejo=fresh?'':'<section class="panel wide" style="border-left:6px solid #b45309;background:#fff7e6"><h2 style="color:#92400e;margin:0 0 4px">Pronóstico desactualizado</h2><p style="margin:0">La última corrida publicada es del <b>'+esc(fdate(d.calculado_utc))+'</b> (hace '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+'). Los niveles y avisos de abajo corresponden a esa corrida, no al momento actual; consulte los niveles observados en el Resumen operativo.</p></section>';
- root.innerHTML=viejo+aviso+mal+
-  '<section class="panel wide"><h2>Modelo Grijalva-Usumacinta-Tonalá Rubio/Segovia/AMH · pronóstico 0–72 h</h2>'+
+ root.innerHTML=viejo+aviso+
+  '<section class="panel wide"><h2>Modelo Hidrológico AMH-TAB · pronóstico 0–72 h de todos los ríos</h2>'+
   '<p class="muted">Corrida '+esc(d.version||'')+' · calculada '+fdate(d.calculado_utc)+' · '+estado+'<br>Lluvia futura: '+esc(d.lluvia_futura||'s/d')+'</p>'+
   '<div class="table-wrap"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div><p class="muted">Río La Sierra en Pueblo Nuevo (Centro): ya incluye los ríos Tacotalpa (Tapijulapa), Teapa y Puyacatengo.</p></section>'+
   (picos?'<section class="panel wide"><h2>Picos esperados 0–72 h · Sierra</h2><div class="table-wrap"><table><thead><tr><th>Río · estación</th><th>Gasto pico</th><th>Nivel pico</th><th>Hora</th>'+((d.picos_sierra_alto||[]).length?'<th>Escenario alto (boletín SMN)</th>':'')+'</tr></thead><tbody>'+picos+'</tbody></table></div><p class="muted">Los picos pueden caer entre las columnas H+36 y H+72 del cuadro. Escenario alto: lluvia del boletín SMN 96 h del día convertida a su percentil 90 observado; no es el pronóstico central.</p></section>':'')+
-  acu+
+  mal+acu+
  '<section class="panel wide"><p class="muted">'+(d.notas||[]).map(esc).join('<br>')+'<br>Gasto en m³/s.</p>'+
-  '<p class="muted" style="line-height:1.5"><b>Modelo Grijalva-Usumacinta-Tonalá Rubio/Segovia/AMH</b> — desarrollo experimental basado en antecedentes del Ma. Horacio Rubio Gutiérrez (Rubio/Segovia/AMH)<br>'+
+  '<p class="muted" style="line-height:1.5"><b>Modelo Hidrológico AMH-TAB</b> — desarrollo experimental basado en antecedentes del Ma. Horacio Rubio Gutiérrez (Rubio/Segovia/AMH)<br>'+
   '<b>Integración y desarrollo operativo:</b> Gilberto Segovia Quintero · AMH Sección Tabasco<br>'+
   '<b>Aforos, curvas escala–gasto y topografía de Gaviotas:</b> Dr. J. Enrique León Jiménez · UJAT<br>'+
   '<b>Levantamiento topográfico de la margen derecha del Grijalva y del bordo Armenia (19/10/2026):</b> M.I.H. Jesús Abraham Vidal Flores<br>'+
