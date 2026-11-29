@@ -2,7 +2,7 @@
 'use strict';
 // Envolvente de la temporada de "Localidades que pueden afectarse" (14-nov-2026, Gilberto: "sí"). Sólo lectura de
 // data/modelo_rubio/envolvente_localidades.json (src/envolvente_localidades.py, con las corridas que publica el modelo, V111ca).
-// Se agrega al final del apartado "Modelo Rubio/SegAMH" sin tocar lo demás.
+// Se agrega al final del apartado "Modelo Hidrológico AMH-TAB" sin tocar lo demás.
 const SRC='../data/modelo_rubio/envolvente_localidades.json';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('es-MX');

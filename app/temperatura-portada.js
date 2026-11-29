@@ -1,9 +1,9 @@
-/* Apartado Temperatura de la portada (29-nov-2026): porta el panel V111fd/V111fi del Modelo Grijalva-Usumacinta-Tonalá
+/* Apartado Temperatura de la portada (29-nov-2026): porta el panel V111fd/V111fi del Modelo Hidrológico AMH-TAB
  * (récords y percentiles por estación y mes, onda de calor/frío CENAPRED, sensación térmica con percentiles locales).
  * Sin pronóstico ECMWF por ahora (lo publicará el modelo). */
 (()=>{'use strict';
 const BASE='..';const DATA={};
-// Pronóstico ECMWF IFS a 2 m que publica la PC del modelo (V111fn: data/modelo_rubio/ecmwf_t2m.json); mismas funciones del modelo (V111ao).
+// Pronóstico ECMWF IFS a 2 m que publica el modelo (V111fn: data/modelo_rubio/ecmwf_t2m.json); mismas funciones del modelo (V111ao).
 const Z111ao=window.Z111ao=window.Z111ao||{doc:null,t:0};
 function t2mV111ao(){if(Z111ao.doc&&Date.now()-Z111ao.t<1800000)return Promise.resolve(Z111ao.doc);
  return fetch(BASE+'/data/modelo_rubio/ecmwf_t2m.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{

@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-// Apartado "Modelo Rubio/Segovia/AMH": sólo lectura de data/modelo_rubio/latest.json, que publica la PC
+// Apartado "Modelo Hidrológico AMH-TAB": sólo lectura de data/modelo_rubio/latest.json, que publica la PC
 // del modelo local. No altera fuentes, semáforos ni otros apartados del agente.
 const SRC='../data/modelo_rubio/latest.json';
 // El agente ya se actualiza solo cada 5 min y al volver a la pestaña: se oculta el botón manual.
@@ -27,7 +27,7 @@ async function show(){
  const alto=new Map((d.picos_sierra_alto||[]).map(p=>[p.estacion,p]));
  const picos=(d.picos_sierra||[]).map(p=>{const a=alto.get(p.estacion);return '<tr><td><b>'+esc(p.estacion)+'</b></td><td>'+q(p.gasto_m3s)+' m³/s</td><td>'+m(p.nivel_m)+'</td><td>'+esc(p.hora)+'</td>'+(alto.size?'<td>'+(a?q(a.gasto_m3s)+' m³/s · '+m(a.nivel_m)+'<br><small>'+esc(a.hora)+'</small>':'—')+'</td>':'')+'</tr>'}).join('');
  const tEc=Date.parse(ec?.intento_utc||''),noPub=Number.isFinite(tEc)&&tEc>Date.parse(d.calculado_utc||'')&&(Date.now()-tEc)<12*3600000;
- const estado=(fresh?'<span style="color:#15803d"><b>Vigente</b></span>':'<span style="color:#b45309"><b>Desactualizado</b> · la PC del modelo no ha publicado en '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+'</span>')+
+ const estado=(fresh?'<span style="color:#15803d"><b>Vigente</b></span>':'<span style="color:#b45309"><b>Desactualizado</b> · el modelo no ha publicado en '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+'</span>')+
   (noPub?'<br><span style="color:#475569">Último intento '+fdate(ec.intento_utc)+': <b>no publicado</b> · '+esc(ec.motivo||'')+' (regla: sólo se publican corridas con niveles de la Sierra de menos de 6 h)</span>':'');
  const al=Array.isArray(d.alertas_cabecera)?d.alertas_cabecera:[];
  const aviso=al.length&&fresh?'<section class="panel wide" style="border-left:6px solid #b91c1c;background:#fef2f2"><h2 style="color:#b91c1c">⚠ Aguacero en cabecera (mucha lluvia en pocas horas)</h2><p>'+al.map(a=>'<b>'+esc(a.estacion)+'</b>: '+esc(a.mm3h)+' mm en 3 h · '+esc(a.mm6h)+' mm en 6 h → río <b>'+esc(a.rio)+'</b>').join('<br>')+'</p><p class="muted">Para esos ríos considerar el escenario alto y la tendencia observada por encima del pronóstico central. Umbral: ≥30 mm en 3 h o ≥50 mm en 6 h (WeatherLink). No es la categoría del SMN: «fuertes», «intensas», etc. se miden en 24 h; aquí se mide cuánto llovió en 3–6 h.</p></section>':'';
@@ -68,7 +68,7 @@ async function show(){
   (picos?'<section class="panel wide"><h2>Picos esperados 0–72 h · Sierra</h2><div class="table-wrap"><table><thead><tr><th>Río · estación</th><th>Gasto pico</th><th>Nivel pico</th><th>Hora</th>'+((d.picos_sierra_alto||[]).length?'<th>Escenario alto (boletín SMN)</th>':'')+'</tr></thead><tbody>'+picos+'</tbody></table></div><p class="muted">Los picos pueden caer entre las columnas H+36 y H+72 del cuadro. Escenario alto: lluvia del boletín SMN 96 h del día convertida a su percentil 90 observado; no es el pronóstico central.</p></section>':'')+
   mal+acu+
  '<section class="panel wide"><p class="muted">'+(d.notas||[]).map(esc).join('<br>')+'<br>Gasto en m³/s.</p>'+
-  '<p class="muted" style="line-height:1.5"><b>Modelo Hidrológico AMH-TAB</b> — desarrollo experimental basado en antecedentes del Ma. Horacio Rubio Gutiérrez (Rubio/Segovia/AMH)<br>'+
+  '<p class="muted" style="line-height:1.5"><b>Modelo Hidrológico AMH-TAB</b> — desarrollo experimental basado en antecedentes del Ma. Horacio Rubio Gutiérrez<br>'+
   '<b>Integración y desarrollo operativo:</b> Gilberto Segovia Quintero · AMH Sección Tabasco<br>'+
   '<b>Aforos, curvas escala–gasto y topografía de Gaviotas:</b> Dr. J. Enrique León Jiménez · UJAT<br>'+
   '<b>Levantamiento topográfico de la margen derecha del Grijalva y del bordo Armenia (19/10/2026):</b> M.I.H. Jesús Abraham Vidal Flores<br>'+

@@ -1,4 +1,4 @@
-/* Apartado "Zonas susceptibles de inundación" de la portada (29-nov-2026). Lee data/modelo_rubio/zonas.json, que publica la PC del modelo
+/* Apartado "Zonas susceptibles de inundación" de la portada (29-nov-2026). Lee data/modelo_rubio/zonas.json, que publica el modelo
  * (V111fm): una imagen por horizonte (ahora, 24, 48 y 72 h, escenario central) con las manchas de agua observadas por radar
  * Sentinel-1 en fechas con un nivel parecido al pronosticado. Debajo va la tabla de localidades (envolvente de la temporada). */
 (()=>{'use strict';
@@ -23,7 +23,7 @@ async function mostrar(){
  const root=document.getElementById('zonas-root');if(!root)return;
  try{const r=await fetch(SRC+'?v='+Date.now(),{cache:'no-store'});D=r.ok?await r.json():null}catch(e){D=null}
  if(!document.getElementById('zonas-root'))return;
- if(!D||!Array.isArray(D.horizontes)||!D.horizontes.length){root.innerHTML='<section class="panel wide"><h2>Zonas susceptibles</h2><p>Todavía no hay un mapa publicado por el modelo. Se publica con la próxima corrida de la PC del modelo.</p></section>';return}
+ if(!D||!Array.isArray(D.horizontes)||!D.horizontes.length){root.innerHTML='<section class="panel wide"><h2>Zonas susceptibles</h2><p>Todavía no hay un mapa publicado por el modelo. Se publica con la próxima corrida del modelo.</p></section>';return}
  const age=(Date.now()-Date.parse(D.calculado_utc||''))/3600e3,viejo=!(age<=6);
  root.innerHTML=(viejo?'<section class="panel wide" style="border-left:6px solid #b45309;background:#fff7e6"><h2 style="color:#92400e;margin:0 0 4px">Mapa desactualizado</h2><p style="margin:0">El último mapa publicado es del <b>'+esc(fh(D.calculado_utc))+'</b> (hace '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+').</p></section>':'')+
   '<section class="panel wide"><h2>Zonas susceptibles · según el nivel pronosticado</h2>'+
@@ -35,7 +35,7 @@ async function mostrar(){
  try{await leaflet()}catch(e){document.getElementById('zonasMapaPortada').innerHTML='<p style="padding:12px">No se pudo cargar el visor de mapas.</p>';return}
  const el=document.getElementById('zonasMapaPortada');if(!el)return;
  map=L.map(el,{minZoom:7,maxBounds:L.latLngBounds([16.5,-95.5],[19.5,-90.0]),maxBoundsViscosity:1}).fitBounds(D.bounds);
- L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagen: Esri · agua: Copernicus Sentinel-1 · Modelo Rubio/Segovia/AMH'}).addTo(map);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagen: Esri · agua: Copernicus Sentinel-1 · Modelo Hidrológico AMH-TAB'}).addTo(map);
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18}).addTo(map);
  referencias();
  let peor=0;D.horizontes.forEach((h,i)=>{if(parseFloat(h.total)>parseFloat(D.horizontes[peor].total))peor=i});ver(peor);
