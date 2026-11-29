@@ -1,8 +1,8 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia · pronóstico experimental 0–72 h",
- "version": "V111fq · commit 8b13d28",
- "calculado_utc": "2026-11-29T21:56:10.037Z",
- "lectura": "Lectura 29/11, 15:56",
+ "version": "V111fq · commit e68163c",
+ "calculado_utc": "2026-11-29T22:57:29.659Z",
+ "lectura": "Lectura 29/11, 16:57",
  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-11-29 12 UTC · Tulijá: WeatherNext 2 · Puxcatán: ensamble SMN corregido · corrida 2026-11-28; respaldo ensamble SMN / NOAA",
  "estaciones": [
   {
@@ -30,20 +30,20 @@
   {
    "estacion": "Río Teapa · Teapa",
    "h24": {
-    "nivel_m": 34.16,
-    "gasto_m3s": 79.2,
+    "nivel_m": 34.22,
+    "gasto_m3s": 88,
     "situacion": "Normal",
-    "nivel_crudo_m": 34.26
+    "nivel_crudo_m": 34.31
    },
    "h36": {
-    "nivel_m": 34.1,
-    "gasto_m3s": 70.1,
+    "nivel_m": 34.09,
+    "gasto_m3s": 69.1,
     "situacion": "Normal",
-    "nivel_crudo_m": 34.15
+    "nivel_crudo_m": 34.14
    },
    "h72": {
-    "nivel_m": 34.04,
-    "gasto_m3s": 49.8,
+    "nivel_m": 34.03,
+    "gasto_m3s": 49.5,
     "situacion": "Normal",
     "nivel_crudo_m": 33.97
    },
@@ -52,84 +52,84 @@
   {
    "estacion": "Río Pichucalco · San Joaquín",
    "h24": {
-    "nivel_m": 20.98,
-    "gasto_m3s": 51.9,
+    "nivel_m": 21.09,
+    "gasto_m3s": 58.7,
     "situacion": "Normal",
-    "nivel_crudo_m": 21.43
+    "nivel_crudo_m": 21.54
    },
    "h36": {
-    "nivel_m": 21.18,
-    "gasto_m3s": 47.6,
+    "nivel_m": 21.16,
+    "gasto_m3s": 46.6,
     "situacion": "Normal",
-    "nivel_crudo_m": 21.3
+    "nivel_crudo_m": 21.27
    },
    "h72": {
-    "nivel_m": 20.89,
-    "gasto_m3s": 30.2,
+    "nivel_m": 20.88,
+    "gasto_m3s": 30.3,
     "situacion": "Normal",
-    "nivel_crudo_m": 20.94
+    "nivel_crudo_m": 20.93
    },
-   "pico": "21.27 m · 66 m³/s 30/11, 18:00"
+   "pico": "21.25 m · 66 m³/s 30/11, 18:00"
   },
   {
    "estacion": "Río Puyacatengo · Puyacatengo",
    "h24": {
-    "nivel_m": 25.02,
+    "nivel_m": 25,
     "gasto_m3s": 15.8,
     "situacion": "Normal",
-    "nivel_crudo_m": 25.06
+    "nivel_crudo_m": 25.05
    },
    "h36": {
-    "nivel_m": 25.01,
+    "nivel_m": 25,
     "gasto_m3s": 14,
     "situacion": "Normal",
-    "nivel_crudo_m": 25.17
+    "nivel_crudo_m": 25.15
    },
    "h72": {
-    "nivel_m": 24.99,
+    "nivel_m": 24.98,
     "gasto_m3s": 10.6,
     "situacion": "Normal",
-    "nivel_crudo_m": 25.01
+    "nivel_crudo_m": 25
    },
    "pico": "sin ascenso"
   },
   {
    "estacion": "Río La Sierra · Pueblo Nuevo",
    "h24": {
-    "nivel_m": 4.56,
-    "gasto_m3s": 230.8,
+    "nivel_m": 4.59,
+    "gasto_m3s": 235.1,
     "situacion": "Normal",
-    "nivel_crudo_m": 4.56
+    "nivel_crudo_m": 4.59
    },
    "h36": {
-    "nivel_m": 4.12,
-    "gasto_m3s": 217.8,
+    "nivel_m": 4.16,
+    "gasto_m3s": 221.1,
     "situacion": "Normal",
-    "nivel_crudo_m": 4.4
+    "nivel_crudo_m": 4.44
    },
    "h72": {
-    "nivel_m": 3.74,
-    "gasto_m3s": 166.9,
+    "nivel_m": 3.73,
+    "gasto_m3s": 166.8,
     "situacion": "Normal",
-    "nivel_crudo_m": 3.74
+    "nivel_crudo_m": 3.73
    },
    "pico": "sin ascenso"
   },
   {
    "estacion": "Río Usumacinta · Boca del Cerro",
    "h24": {
-    "nivel_m": 15.15,
-    "gasto_m3s": 2148.9,
+    "nivel_m": 15.14,
+    "gasto_m3s": 2145.4,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 15.1,
-    "gasto_m3s": 2123.8,
+    "nivel_m": 15.09,
+    "gasto_m3s": 2121.4,
     "situacion": "Normal"
    },
    "h72": {
     "nivel_m": 15.08,
-    "gasto_m3s": 2117.2,
+    "gasto_m3s": 2115,
     "situacion": "Normal"
    },
    "pico": "sin ascenso"
@@ -138,19 +138,19 @@
    "estacion": "Río Samaria · Samaria",
    "h24": {
     "nivel_m": 11.98,
-    "gasto_m3s": 476.6,
+    "gasto_m3s": 476.1,
     "situacion": "Normal",
     "nivel_crudo_m": 11.98
    },
    "h36": {
     "nivel_m": 11.96,
-    "gasto_m3s": 467.3,
+    "gasto_m3s": 467.2,
     "situacion": "Normal",
     "nivel_crudo_m": 11.96
    },
    "h72": {
     "nivel_m": 11.93,
-    "gasto_m3s": 446.4,
+    "gasto_m3s": 446.2,
     "situacion": "Normal",
     "nivel_crudo_m": 11.93
    },
@@ -159,36 +159,36 @@
   {
    "estacion": "Río Carrizal · González",
    "h24": {
-    "nivel_m": 3.47,
-    "gasto_m3s": 40.2,
+    "nivel_m": 3.46,
+    "gasto_m3s": 38.9,
     "situacion": "Normal",
-    "nivel_crudo_m": 3.47
+    "nivel_crudo_m": 3.46
    },
    "h36": {
-    "nivel_m": 3.47,
-    "gasto_m3s": 39.5,
-    "situacion": "Normal",
-    "nivel_crudo_m": 3.47
-   },
-   "h72": {
     "nivel_m": 3.45,
-    "gasto_m3s": 37.9,
+    "gasto_m3s": 38.3,
     "situacion": "Normal",
     "nivel_crudo_m": 3.45
+   },
+   "h72": {
+    "nivel_m": 3.43,
+    "gasto_m3s": 36.7,
+    "situacion": "Normal",
+    "nivel_crudo_m": 3.43
    },
    "pico": "sin ascenso"
   },
   {
    "estacion": "Río Grijalva · Gaviotas",
    "h24": {
-    "nivel_m": 2.67,
-    "gasto_m3s": 332,
+    "nivel_m": 2.68,
+    "gasto_m3s": 333,
     "situacion": "Normal",
-    "nivel_crudo_m": 2.67
+    "nivel_crudo_m": 2.68
    },
    "h36": {
     "nivel_m": 2.61,
-    "gasto_m3s": 323,
+    "gasto_m3s": 324,
     "situacion": "Normal",
     "nivel_crudo_m": 2.63
    },
@@ -203,7 +203,7 @@
   {
    "estacion": "Río Grijalva · El Muelle",
    "h24": {
-    "nivel_m": 2.57,
+    "nivel_m": 2.58,
     "gasto_m3s": null,
     "situacion": "Normal"
    },
@@ -222,18 +222,18 @@
   {
    "estacion": "Río Tulijá · Salto de Agua",
    "h24": {
-    "nivel_m": 4.65,
-    "gasto_m3s": 409,
+    "nivel_m": 4.59,
+    "gasto_m3s": 410.4,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 4.29,
-    "gasto_m3s": 367.7,
+    "nivel_m": 4.22,
+    "gasto_m3s": 367.6,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 3.37,
-    "gasto_m3s": 270.9,
+    "nivel_m": 3.31,
+    "gasto_m3s": 271,
     "situacion": "Normal"
    },
    "pico": "sin ascenso"
@@ -241,21 +241,21 @@
   {
    "estacion": "Río Puxcatán · Macuspana",
    "h24": {
-    "nivel_m": 7.59,
-    "gasto_m3s": 307.1,
+    "nivel_m": 7.6,
+    "gasto_m3s": 308.4,
     "situacion": "Normal"
    },
    "h36": {
     "nivel_m": 7.76,
-    "gasto_m3s": 316.5,
+    "gasto_m3s": 318.1,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 7.31,
+    "nivel_m": 7.29,
     "gasto_m3s": 291.6,
     "situacion": "Normal"
    },
-   "pico": "7.77 m · 318 m³/s 01/12, 05:00"
+   "pico": "7.76 m · 319 m³/s 01/12, 05:00"
   }
  ],
  "etiquetas": "Río · estación hidrométrica",
@@ -265,25 +265,25 @@
    "estacion": "Río Tacotalpa · Tapijulapa",
    "gasto_m3s": 126,
    "nivel_m": 16.66,
-   "hora": "H+0 · 29/11, 15:00"
+   "hora": "H+0 · 29/11, 16:00"
   },
   {
    "estacion": "Río Teapa · Teapa",
-   "gasto_m3s": 94,
-   "nivel_m": 34.26,
-   "hora": "H+0 · 29/11, 15:00"
+   "gasto_m3s": 96,
+   "nivel_m": 34.27,
+   "hora": "H+26 · 30/11, 18:00"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
    "gasto_m3s": 66,
-   "nivel_m": 21.27,
-   "hora": "H+27 · 30/11, 18:00"
+   "nivel_m": 21.25,
+   "hora": "H+26 · 30/11, 18:00"
   },
   {
    "estacion": "Río Puyacatengo · Puyacatengo",
    "gasto_m3s": 20,
-   "nivel_m": 25.05,
-   "hora": "H+0 · 29/11, 15:00"
+   "nivel_m": 25.04,
+   "hora": "H+0 · 29/11, 16:00"
   }
  ],
  "picos_sierra_alto": [
@@ -291,25 +291,25 @@
    "estacion": "Río Tacotalpa · Tapijulapa",
    "gasto_m3s": 126,
    "nivel_m": 16.66,
-   "hora": "H+0 · 29/11, 15:00"
+   "hora": "H+0 · 29/11, 16:00"
   },
   {
    "estacion": "Río Teapa · Teapa",
-   "gasto_m3s": 110,
+   "gasto_m3s": 111,
    "nivel_m": 34.36,
-   "hora": "H+27 · 30/11, 18:00"
+   "hora": "H+26 · 30/11, 18:00"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
-   "gasto_m3s": 79,
-   "nivel_m": 21.44,
-   "hora": "H+27 · 30/11, 18:00"
+   "gasto_m3s": 80,
+   "nivel_m": 21.41,
+   "hora": "H+26 · 30/11, 18:00"
   },
   {
    "estacion": "Río Puyacatengo · Puyacatengo",
    "gasto_m3s": 38,
-   "nivel_m": 25.18,
-   "hora": "H+34 · 01/12, 01:00"
+   "nivel_m": 25.17,
+   "hora": "H+33 · 01/12, 01:00"
   }
  ],
  "lluvia_acumulada": {
@@ -344,7 +344,7 @@
     "maximo_mm": 609,
     "maximo_txt": "2000 (679 m³/s)",
     "pct_mediana": 69,
-    "pct_maximo": 25,
+    "pct_maximo": 26,
     "lectura": "Vigilancia: con este acumulado hubo crecida mayor en 9 % de las tormentas (45 casos SIH) · crecida mayor = gasto ≥ 245 m³/s (≈36.2 m, NAMO 37.71 m)"
    },
    {
@@ -450,7 +450,7 @@
     "maximo_txt": null,
     "pct_mediana": null,
     "pct_maximo": null,
-    "lectura": "49 % del umbral de crecida mayor de Samaria · Bajo · crecida mayor de Samaria ≥ 965 m³/s · Samaria hasta 477 m³/s en 72 h = Peñitas 330 m³/s (≈ 295 a Samaria) + cuenca libre ≈ 182 m³/s"
+    "lectura": "49 % del umbral de crecida mayor de Samaria · Bajo · crecida mayor de Samaria ≥ 965 m³/s · Samaria hasta 476 m³/s en 72 h = Peñitas 330 m³/s (≈ 295 a Samaria) + cuenca libre ≈ 182 m³/s"
    }
   ]
  },
@@ -472,7 +472,7 @@
    "max72_central_m": 2.76,
    "hora_central": "H+0",
    "max72_alto_m": 2.93,
-   "hora_alto": "H+24",
+   "hora_alto": "H+42",
    "margen_central_m": 4.84,
    "margen_alto_m": 4.67
   },
@@ -548,94 +548,85 @@
   "Teapa|72": 0.1
  },
  "recesion_v107v": {
-  "Tapijulapa": {
-   "d24_m": -0.02,
-   "lluvia72_mm": 9.4,
-   "r": 0.45,
-   "ajustados": 0
-  },
-  "Teapa": {
-   "d24_m": -0.23,
-   "lluvia72_mm": 14.2,
-   "r": 0.4,
-   "ajustados": 11
-  },
   "Puyacatengo": {
-   "d24_m": -0.11,
-   "lluvia72_mm": 13.7,
+   "d24_m": -0.12,
+   "lluvia72_mm": 13.8,
    "r": 0.3,
-   "ajustados": 64
+   "ajustados": 66
   },
   "Salto de Agua": {
-   "d24_m": -1.15,
-   "lluvia72_mm": 4.9,
+   "d24_m": -1.1,
+   "lluvia72_mm": 5,
    "r": 0.6,
-   "ajustados": 72
+   "ajustados": 4
   },
   "Pueblo Nuevo": {
-   "d24_m": -0.7,
-   "lluvia72_mm": 13.1,
+   "d24_m": -0.65,
+   "lluvia72_mm": 13.2,
    "r": 0.65,
-   "ajustados": 45
+   "ajustados": 42
   },
   "Gaviotas": {
    "d24_m": -0.12,
-   "lluvia72_mm": 13.1,
+   "lluvia72_mm": 13.2,
    "r": 0.55,
-   "ajustados": 18
+   "ajustados": 19
   }
  },
  "calidad_entrada": {
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 1.9,
-   "Teapa": 1.9,
-   "San Joaquín": 1.9,
-   "Puyacatengo": 1.9,
-   "Pueblo Nuevo": 1.9
+   "Tapijulapa": 1,
+   "Teapa": 1,
+   "San Joaquín": 1,
+   "Puyacatengo": 1,
+   "Pueblo Nuevo": 1
   },
-  "edad_max_h": 1.9,
+  "edad_max_h": 1,
   "sin_lectura": [],
-  "heredadas": [],
+  "heredadas": [
+   "Tapijulapa (heredado)",
+   "Teapa (heredado)"
+  ],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 1.9,
+    "nivel_h": 1,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 1.9,
+    "nivel_h": 1,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 1.9,
+    "nivel_h": 1,
     "estado": "observado",
-    "gasto_h": 6.6
+    "gasto_h": 7.6
    },
    "González": {
-    "nivel_h": 1.9,
+    "nivel_h": 1,
     "estado": "observado",
-    "gasto_h": 6.6
+    "gasto_h": 7.6
    },
    "Boca del Cerro": {
-    "nivel_h": 1.9,
+    "nivel_h": 1,
     "estado": "observado",
-    "gasto_h": 6.6
+    "gasto_h": 7.6
    },
    "Salto de Agua": {
-    "nivel_h": 1.9,
+    "nivel_h": 1,
     "estado": "observado",
-    "gasto_h": 6.6
+    "gasto_h": 7.6
    },
    "Macuspana": {
-    "nivel_h": 1.9,
+    "nivel_h": 1,
     "estado": "observado",
-    "gasto_h": 6.6
+    "gasto_h": 7.6
    }
   },
-  "version_codigo": "V111fq · commit 8b13d28",
+  "version_codigo": "V111fq · commit e68163c",
   "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-11-29 12 UTC · Tulijá: WeatherNext 2 · Puxcatán: ensamble SMN corregido · corrida 2026-11-28; respaldo ensamble SMN / NOAA",
   "lluvia_de_respaldo": false,
   "apta": true,
@@ -788,7 +779,7 @@
     "cerca": false,
     "extra": 23.4,
     "ref": "Salto de Agua",
-    "x": 5.5,
+    "x": 5.25,
     "u": "m",
     "desde": 4.75
    },
