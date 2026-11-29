@@ -13,7 +13,7 @@ function leaflet(){if(window.L&&L.map)return Promise.resolve();return new Promis
 // permanente, alfa < 150) se omite: el satélite ya la muestra.
 const COLOR=[0,229,255],cache={};
 function recolor(url){if(cache[url])return Promise.resolve(cache[url]);return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
- const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){if(a[k+3]>=150){a[k]=COLOR[0];a[k+1]=COLOR[1];a[k+2]=COLOR[2];a[k+3]=235}else a[k+3]=0}
+ const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){const r=a[k],gg=a[k+1],b=a[k+2],al=a[k+3];if(al<40){a[k+3]=0;continue}if(b>r+40&&b>=gg){a[k]=20;a[k+1]=60;a[k+2]=140;a[k+3]=Math.min(210,al*1.7)}else{a[k]=COLOR[0];a[k+1]=COLOR[1];a[k+2]=COLOR[2];a[k+3]=Math.min(230,al*1.8)}}  /* 29-nov-2026: agua permanente (azul del modelo) aparte, como en el original */
  g.putImageData(d,0,0);cache[url]=c.toDataURL('image/png')}catch(e){cache[url]=url}ok(cache[url])};im.onerror=()=>ok(url);im.src=url})}
 async function ver(i){if(!D||!map)return;sel=i;const h=D.horizontes[i];if(!h)return;const url=await recolor(h.png);if(sel!==i)return;
  const nueva=L.imageOverlay(url,D.bounds,{opacity:.9,interactive:false,className:'zonas-ov'}).addTo(map);if(capa)map.removeLayer(capa);capa=nueva;
@@ -30,7 +30,7 @@ async function mostrar(){
   '<p class="muted">Corrida del '+esc(fh(D.calculado_utc))+' · escenario central. Cada zona se muestra con la mancha de agua que el radar Sentinel-1 observó (2015-2025) en fechas con un nivel parecido al pronosticado de su estación de referencia.</p>'+
   '<div class="zon-barra">'+D.horizontes.map((h,i)=>'<button type="button" class="zon-h btn" data-i="'+i+'">'+(h.t===0?'Ahora':h.t+' h')+'</button>').join('')+'</div>'+
   '<div id="zonasMapaPortada" style="height:min(70vh,560px);border-radius:12px;overflow:hidden;border:1px solid #d7dee8;margin-top:8px"></div>'+
-  '<p class="zon-ley"><i></i> Agua observada por radar en fechas con un nivel parecido al pronosticado (escenario central)</p><div id="zonasRef" class="zon-ref"></div><p id="zonasInfo" style="margin:8px 0 4px"></p><p class="muted" style="font-size:.85rem">'+esc(D.nota||'')+' Después de 2007 se construyeron bordos, muros y canales de alivio: las manchas ya reflejan esas obras.</p></section>';
+  '<p class="zon-ley"><i style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#00e5ff"></i>Agua que crece con el nivel pronosticado (radar, escenario central) &nbsp; <i style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:#143c8c"></i>Lagunas y agua permanente con el río bajo</p><div id="zonasRef" class="zon-ref"></div><p id="zonasInfo" style="margin:8px 0 4px"></p><p class="muted" style="font-size:.85rem">'+esc(D.nota||'')+' Después de 2007 se construyeron bordos, muros y canales de alivio: las manchas ya reflejan esas obras.</p></section>';
  root.querySelectorAll('.zon-h').forEach(b=>b.addEventListener('click',()=>ver(+b.dataset.i)));
  try{await leaflet()}catch(e){document.getElementById('zonasMapaPortada').innerHTML='<p style="padding:12px">No se pudo cargar el visor de mapas.</p>';return}
  const el=document.getElementById('zonasMapaPortada');if(!el)return;
