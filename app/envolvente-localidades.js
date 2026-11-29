@@ -10,8 +10,8 @@ const fh=x=>{const t=Date.parse(x||'');return Number.isFinite(t)?new Date(t).toL
 let d=null,t=0,ocupado=false;
 async function cargar(){if(d&&Date.now()-t<600000)return d;try{const r=await fetch(SRC+'?v='+Date.now(),{cache:'no-store'});if(r.ok){d=await r.json();t=Date.now()}}catch(e){}return d}
 async function poner(){
- const root=document.getElementById('modelo-rubio-root');if(!root||ocupado||document.getElementById('envLocRubio')||!root.querySelector('section'))return;ocupado=true;
- try{const D=await cargar();if(!document.getElementById('modelo-rubio-root')||document.getElementById('envLocRubio'))return;
+ const root=document.getElementById('zonas-root');if(!root||ocupado||document.getElementById('envLocRubio')||!root.querySelector('section'))return;ocupado=true;
+ try{const D=await cargar();if(!document.getElementById('zonas-root')||document.getElementById('envLocRubio'))return;
   const s=document.createElement('section');s.className='panel wide';s.id='envLocRubio';
   if(!D){s.innerHTML='<h2>Localidades que pueden afectarse · envolvente de la temporada</h2><p class="muted">Aún sin archivo.</p>'}
   else{const L=D.localidades||[];
@@ -24,5 +24,5 @@ async function poner(){
      :'<p class="muted">Todavía ninguna corrida publicada trae localidades (la exportación del modelo empezó el 14-nov-2026).</p>')+
     '<p class="muted">'+esc(D.nota||'')+' Fuente: Modelo Hidrológico Grijalva-Usumacinta (cruce nivel → mancha de inundación por radar Sentinel-1 2015-2025 → localidades INEGI 2020).</p>'}
   root.appendChild(s)}finally{ocupado=false}}
-document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('content');if(c)new MutationObserver(()=>{if(document.getElementById('modelo-rubio-root')&&!document.getElementById('envLocRubio'))poner()}).observe(c,{childList:true,subtree:true})});
+document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('content');if(c)new MutationObserver(()=>{if(document.getElementById('zonas-root')&&!document.getElementById('envLocRubio'))poner()}).observe(c,{childList:true,subtree:true})});
 })();
