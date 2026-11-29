@@ -1,14 +1,30 @@
 {
-  "name": "Modelo Grijalva-Usumacinta Rubio/Segovia",
-  "short_name": "Grijalva-Usumacinta",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f4f3f0",
-  "theme_color": "#7a1230",
-  "description": "Modelo Grijalva-Usumacinta Rubio/Segovia · panel hidrometeorológico para PC, tablet y móvil.",
-  "icons": [
-    {"src":"app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"},
-    {"src":"apple-touch-icon.png","sizes":"180x180","type":"image/png","purpose":"any"}
-  ]
+ "name": "Modelo Hidrológico AMH-TAB",
+ "short_name": "Modelo AMH-TAB",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f3f0",
+ "theme_color": "#0b4aa8",
+ "description": "Pronóstico automático de ríos de Tabasco · Grijalva · Usumacinta · Tonalá (AMH Sección Tabasco).",
+ "icons": [
+  {
+   "src": "app-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
 }
