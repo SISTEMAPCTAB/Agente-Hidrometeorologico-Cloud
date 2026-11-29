@@ -9,7 +9,7 @@ let D=null,map=null,capa=null,sel=0;
 function leaflet(){if(window.L&&L.map)return Promise.resolve();return new Promise((ok,mal)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';s.onload=ok;s.onerror=()=>{const s2=document.createElement('script');s2.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s2.onload=ok;s2.onerror=mal;document.head.appendChild(s2)};document.head.appendChild(s)})}
 function ver(i){if(!D||!map)return;sel=i;const h=D.horizontes[i];if(!h)return;
- const nueva=L.imageOverlay(h.png,D.bounds,{opacity:.9,interactive:false}).addTo(map);if(capa)map.removeLayer(capa);capa=nueva;
+ const nueva=L.imageOverlay(h.png,D.bounds,{opacity:.9,interactive:false,className:'zonas-ov'}).addTo(map);if(capa)map.removeLayer(capa);capa=nueva;
  document.querySelectorAll('.zon-h').forEach((b,k)=>b.classList.toggle('activa',k===i));
  const info=document.getElementById('zonasInfo');if(info)info.innerHTML='<b>'+(h.t===0?'Ahora':'En '+h.t+' h')+'</b> · Gaviotas '+esc(h.gaviotas||'s/d')+' · zonas de Villahermosa '+esc(h.total||'—')+' · '+(h.mapas||[]).length+' zonas con mancha'}
 async function mostrar(){
