@@ -33,7 +33,7 @@ jobs:
           if e is None or e>2: prob.append(f'WeatherLink: último corte hace {e:.1f} h (normal: cada 30 min).' if e else 'WeatherLink: sin fecha.')
           n=leer('data/niveles/Ultimo_Corte/ultimo_resumen.json'); fs=[edad(r.get('fecha_hora')) for r in (n if isinstance(n,list) else [])]; fs=[x for x in fs if x is not None]; e=min(fs) if fs else None
           if 8<=h<=19 and e is not None and e>3: prob.append(f'Niveles CONAGUA: último corte hace {e:.1f} h (de 6:00 a 18:00 deben llegar cada 1-2 h).')
-          print('\n'.join('- '+p for p in prob))
+          if prob: print('\n'.join('- '+p for p in prob))
           PY
           if [ -s /tmp/informe.md ]; then echo "mal=1" >> $GITHUB_OUTPUT; else echo "mal=0" >> $GITHUB_OUTPUT; fi
           cat /tmp/informe.md
