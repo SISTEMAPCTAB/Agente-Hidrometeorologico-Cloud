@@ -14,7 +14,8 @@ const SRC={
  sih:`${BASE}/data/sih_lluvia/latest.json`,
  sihSubcuencas:`${BASE}/data/sih_lluvia/subcuencas.json`
 };
-const SECTIONS=[['resumen','Resumen operativo'],['mapa','Mapa operativo'],['weather','WeatherLink / CONAGUA'],['sih','Lluvia SIH-CONAGUA'],['pronostico','Pronóstico SMN 96 / 360 h'],['tonala','Coatzacoalcos–Tonalá'],['presas','Presas–Mezcalapa–Samaria y Carrizal'],['serranos','Ríos Serranos–Grijalva'],['tulija','Tulijá–Puxcatán–Chilapa'],['usumacinta','Usumacinta'],['estiaje','Estiaje'],['modelo','Pronóstico del modelo'],['zonas','Zonas que pueden inundarse'],['temperatura','Temperatura'],['guia','Guía de Hidrología e Inundaciones'],['analisis','Análisis y Publicaciones'],['fuentes','Fuentes y referencias'],];
+const SECTIONS=[['mapa','Mapa operativo'],['resumen','Resumen operativo'],['modelo','Pronóstico del modelo'],['zonas','Zonas que pueden inundarse'],['pronostico','Pronóstico SMN 96 / 360 h'],['serranos','Ríos Serranos–Grijalva'],['tulija','Tulijá–Puxcatán–Chilapa'],['usumacinta','Usumacinta'],['presas','Presas–Mezcalapa–Samaria y Carrizal'],['tonala','Coatzacoalcos–Tonalá'],['weather','WeatherLink / CONAGUA'],['sih','Lluvia SIH-CONAGUA'],['temperatura','Temperatura'],['estiaje','Estiaje'],['fuentes','Fuentes y referencias'],['guia','Guía de Hidrología e Inundaciones'],['analisis','Análisis y Publicaciones'],];
+// 29-nov-2026 (Gilberto): orden para el público: Ahora · Pronóstico · Ríos por cuenca · Lluvia y clima · Más información (grupos en portada-orden.js)
 const SYSTEMS={
  presas:{title:'Presas–Mezcalapa–Samaria y Carrizal',terms:['samaria','gonzalez','carrizal','mezcalapa','platanar','macayo','penitas']},
  serranos:{title:'Ríos Serranos–Grijalva',terms:['oxolotan','tapijulapa','teapa','puyacatengo','san joaquin','pueblo nuevo','rios de la sierra','pichucalco','gaviotas','el muelle','porvenir']},
@@ -27,7 +28,7 @@ const SUMMARY_ORDER={
  tulija:['salto de agua','macuspana','puxcatan','chilapa'],
  usumacinta:['boca del cerro','san pedro']
 };
-const state={current:'resumen',data:{},history:[],damHistory:[]};
+const state={current:'mapa',data:{},history:[],damHistory:[]};
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
