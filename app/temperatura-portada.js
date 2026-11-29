@@ -1,0 +1,88 @@
+/* Apartado Temperatura de la portada (29-nov-2026): porta el panel V111fd/V111fi del Modelo Grijalva-Usumacinta-Tonalá
+ * (récords y percentiles por estación y mes, onda de calor/frío CENAPRED, sensación térmica con percentiles locales).
+ * Sin pronóstico ECMWF por ahora (lo publicará el modelo). */
+(()=>{'use strict';
+const BASE='..';const DATA={};const TEMP_V111fd={activo:true,datos:'datos/temperatura_records_v111fd.js',boletin:BASE+'/data/niveles/Clima_CONAGUA/ultimo_corte.json',bol:null,t:0};
+(function(){
+ const O=TEMP_V111fd;if(!O.activo)return;
+ const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const km=(a,b,c,d)=>{const kx=111.32*Math.cos((a+c)/2*Math.PI/180);return Math.hypot((b-d)*kx,(a-c)*110.57)};
+ const mesMX=()=>Number(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',month:'numeric'}).format(new Date()));
+ const hoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());
+ const COL={'Preparación':'#e8a200','Alarma':'#e8590c','Afectación':'#b71c1c','Sensación inusual':'#e8a200','Sensación muy alta':'#e8590c','Sensación extrema':'#b71c1c','Normal':'#2e7d32','Calor inusual':'#e8a200','Calor extremo':'#e8590c','Récord':'#b71c1c','Frío inusual':'#4a90d9','Frío extremo':'#1c4fb7','Récord frío':'#0b2a6f',
+  'Precaución':'#e8a200','Precaución extrema':'#e8590c','Peligro':'#c92a2a','Peligro extremo':'#7a0000'};
+ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius:9px;color:#fff;background:'+(COL[t]||'#666')+';font-size:12px">'+esc(t)+'</span>':'';
+ function clsMax(v,P,R){if(!Number.isFinite(v))return null;const rec=R?.max?.[0];if(rec!=null&&v>=rec)return 'Récord';
+  if((P?.tx_p99!=null&&v>=P.tx_p99)||(rec!=null&&v>=rec-1))return 'Calor extremo';if(P?.tx_p90!=null&&v>=P.tx_p90)return 'Calor inusual';return 'Normal'}
+ function clsMin(v,P,R){if(!Number.isFinite(v))return null;const rec=R?.min?.[0];if(rec!=null&&v<=rec)return 'Récord frío';
+  if((P?.tn_p01!=null&&v<=P.tn_p01)||(rec!=null&&v<=rec+1))return 'Frío extremo';if(P?.tn_p10!=null&&v<=P.tn_p10)return 'Frío inusual';return 'Normal'}
+ // V111fi (25-nov-2026): la escala fija de NOAA (Precaución desde 27 °C) marcaba casi todos los días en Tabasco. Ahora la sensación se compara con
+ // los percentiles LOCALES del índice de calor de cada estación y mes (ERA5-Land 2000-2025, sensacion_percentiles_v111fi.json).
+ const clsST=(v,S)=>!Number.isFinite(v)||!S?null:v>=S.hi_p99?'Sensación extrema':v>=S.hi_p95?'Sensación muy alta':v>=S.hi_p90?'Sensación inusual':null;
+ // Onda de calor / frío con el criterio de CENAPRED: percentil 95 (máx.) / 5 (mín.) local, días consecutivos: 2 Preparación, 3 Alarma, 4+ Afectación.
+ function onda(serie,umbral,frio){let n=0,ex=0;for(let i=serie.length-1;i>=0;i--){const v=serie[i];if(!Number.isFinite(v))break;const d=frio?umbral-v:v-umbral;if(d>=0){n++;ex=Math.max(ex,d)}else break}
+  return {n,ex,nivel:n>=4?'Afectación':n>=3?'Alarma':n>=2?'Preparación':null}}
+ function carga(){
+  const a=window.TEMP_RECORDS_V111FD?Promise.resolve():new Promise(ok=>{const sc=document.createElement('script');sc.src=O.datos+'?v=1';sc.onload=ok;sc.onerror=ok;document.head.appendChild(sc)});
+  const b=Date.now()-O.t<600000?Promise.resolve():fetch(O.boletin+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){O.bol=d;O.t=Date.now()}});
+  const c=Promise.all([fetch(BASE+'/data/weatherlink/latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch(BASE+'/data/weatherlink/extra_latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([w,x])=>{DATA.weather=w;DATA.weatherExtra=x});
+  const h=Date.now()-(O.th||0)<1800000?Promise.resolve():fetch(BASE+'/data/niveles/Clima_CONAGUA/historico.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){O.hist=d;O.th=Date.now()}});
+  const sp=O.sp!==undefined?Promise.resolve():fetch('datos/sensacion_percentiles_v111fi.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{O.sp=d||null});
+  return Promise.all([a,b,c,h,sp])}
+ function wl(){return [...(DATA?.weather?.stations||[]),...(DATA?.weatherExtra?.stations||[])].filter(s=>Number.isFinite(+s.latitude)&&!(window.EXCLUIR_LLUVIA_V111bz?.has?.(s.nombre)))}
+ function pronostico(la,lo,obsNow){ // máximo y mínimo ECMWF de los pasos futuros, corregido con observado − ECMWF actual
+  const d=window.Z111ao?.doc;if(!d||!d.pasos||typeof bilV111ao!=='function')return null;
+  try{const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer)};
+   const esc10=Number(d.escala)||10,ahora=Date.now();let mx=null,mn=null,tmx=null,tmn=null;
+   const cur=bilV111ao(d._t,la,lo),   // V111ff: bilV111ao ya devuelve °C (antes se dividía otra vez entre 10: mínimas de 2 °C)
+   sesgo=Number.isFinite(obsNow)&&Number.isFinite(cur)?Math.max(-4,Math.min(4,obsNow-cur)):0;
+   for(const p of d.pasos){const t=Date.parse(p.valido_utc);if(t<=ahora)continue;const v0=bilV111ao(dec(p.t),la,lo),v=v0===null?NaN:v0+sesgo;if(!Number.isFinite(v)||v<-50)continue;
+    if(mx===null||v>mx){mx=v;tmx=t}if(mn===null||v<mn){mn=v;tmn=t}}
+   return mx===null?null:{mx,tmx,mn,tmn,hasta:Date.parse(d.pasos[d.pasos.length-1].valido_utc)}}catch(e){return null}}
+ const hh=t=>new Date(t).toLocaleString('es-MX',{timeZone:'America/Mexico_City',weekday:'short',hour:'2-digit',minute:'2-digit'});
+ function pintar(){
+  const D=window.TEMP_RECORDS_V111FD;if(!D)return;const root=document.getElementById('temperatura-root');if(!root)return;
+  let el=document.getElementById('tempV111fd');if(!el){root.innerHTML='';const sec=document.createElement('section');sec.className='panel wide';sec.innerHTML='<h2>Temperatura · récords, onda de calor o frío y sensación térmica</h2>';el=document.createElement('div');el.id='tempV111fd';sec.appendChild(el);const pie=document.createElement('p');pie.className='muted';pie.style.marginTop='10px';const u=location.pathname.startsWith('/Agente-Hidrometeorologico-Cloud')?'/Mapa-Operativo-Hidrometeorologico-Tabasco/':'/mapa/';pie.innerHTML='Superficie de temperatura y sensación térmica en tiempo real: <a class="btn" href="'+u+'?isotermas=temp" target="_blank" rel="noopener">Ver isotermas en el mapa ↗</a>. El pronóstico de temperatura (ECMWF) se agregará cuando el modelo lo publique.';sec.appendChild(pie);root.appendChild(sec)}
+  const m=mesMX(),invierno=[11,12,1,2].includes(m),W=wl(),B=(O.bol?.conagua_tabasco)||[],nombreMes=['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m];
+  const filas=[];
+  for(const [e,v] of Object.entries(D.estaciones)){
+   const R=v.records?.[m],P=v.percentiles?.[m]||v.percentiles?.[String(m)],c=v.coord;
+   const bn=D.boletin?.[e],b=bn?B.find(x=>x.estacion===bn):null,bOk=b&&String(b.fecha_hora_mensaje||'').slice(0,10)===hoy();
+   let w=null;if(c){for(const s of W){const d=km(c[0],c[1],+s.latitude,+s.longitude);if(d<=15&&(!w||d<w.d))w={s,d}}}
+   const td0=w?.s?.temp_dia,tdOk=td0&&td0.fecha===hoy()&&td0.desde,td=tdOk?{...td0,max_c:td0.desde<='11:00'?td0.max_c:null,min_c:td0.desde<='06:30'?td0.min_c:null}:null,now=w&&Number(w.s.age_seconds)<=7200?Math.round(((+w.s.temperature_f)-32)*5/9*10)/10:null;
+   const pr=c?pronostico(c[0],c[1],now):null;
+   // serie diaria: boletín (días pasados, histórico del Agente) + hoy (WeatherLink, completo) + mañana (ECMWF) para contar días seguidos
+   const H=O.hist||{},dias=Object.keys(H).sort().filter(k=>k<hoy()).slice(-10),sx=[],sn=[];
+   for(const k of dias){const r=bn?H[k]?.[bn]:null;sx.push(r&&Number(r.max)>0?Number(r.max):NaN);sn.push(r&&Number(r.min)>0?Number(r.min):NaN)}
+   if(td?.max_c!=null)sx.push(td.max_c);if(pr)sx.push(pr.mx);if(td?.min_c!=null)sn.push(td.min_c);if(pr)sn.push(pr.mn);
+   const oC=P?.tx_p95!=null?onda(sx,P.tx_p95,false):null,oF=P?.tn_p05!=null?onda(sn,P.tn_p05,true):null;
+   filas.push({e,R,P,v,bMax:bOk?Number(b.temp_max_c):null,bMin:bOk?Number(b.temp_min_c):null,w,td,pr,oC,oF});
+  }
+  const rec=(R,k)=>R?.[k]?R[k][0].toFixed(1)+' °C ('+R[k][1]+(R[k][2]?', v':'')+')':'—';
+  const fx=x=>Number.isFinite(x)&&x!==0?x.toFixed(1)+' °C':'—';
+  const peor=[];
+  const tr=filas.map(f=>{
+   const cMaxB=clsMax(f.bMax||NaN,f.P,f.R),cMaxW=clsMax(f.td?.max_c??NaN,f.P,f.R),cMaxP=clsMax(f.pr?.mx??NaN,f.P,f.R);
+   const cMinB=clsMin(f.bMin||NaN,f.P,f.R),cMinW=clsMin(f.td?.min_c??NaN,f.P,f.R),cMinP=clsMin(f.pr?.mn??NaN,f.P,f.R);
+   if(f.oC?.nivel)peor.push(f.e+': onda de calor, '+f.oC.nivel+' ('+f.oC.n+' días ≥ P95)');if(f.oF?.nivel)peor.push(f.e+': onda de frío, '+f.oF.nivel+' ('+f.oF.n+' días ≤ P5)');
+   [[cMaxB,'máx. ayer'],[cMaxW,'máx. hoy'],[cMaxP,'máx. pronosticada'],[cMinB,'mín. ayer'],[cMinW,'mín. hoy'],[cMinP,'mín. pronosticada']].forEach(([c,k])=>{if(c&&c!=='Normal')peor.push(f.e+' '+k+': '+c)});
+   const dud='';   // V111fd-2: sin marca de 'dudoso': los récords son registros oficiales de CONAGUA (Gilberto, 24-nov-2026; p. ej. Nacajuca 48.5 °C)
+   const oc=invierno?f.oF:f.oC,ocel='<td>'+(oc?.nivel?chip(oc.nivel)+' <small>'+oc.n+' días, '+(invierno?'−':'+')+oc.ex.toFixed(1)+' °C</small>':(oc&&oc.n===1?'<small>1 día '+(invierno?'≤ P5':'≥ P95')+'</small>':'<small>no</small>'))+'</td>';
+   return '<tr><td><b>'+esc(f.e)+'</b>'+(f.v.percentiles_de&&f.v.percentiles_de!==f.e?'<br><small>percentiles de '+esc(f.v.percentiles_de)+'</small>':'')+'</td>'+
+    (invierno?'':'<td>'+rec(f.R,'max')+dud+'<br><small>P90 '+fx(f.P?.tx_p90)+' · P99 '+fx(f.P?.tx_p99)+'</small></td><td>'+fx(f.bMax)+' '+chip(cMaxB)+'</td><td>'+(f.td&&f.td.max_c!=null?fx(f.td.max_c)+' <small>'+esc(f.td.max_hora)+'</small> '+chip(cMaxW)+'<br><small>'+esc(f.w.s.nombre)+' ('+f.w.d.toFixed(0)+' km)</small>':'—')+'</td><td>'+(f.pr?fx(f.pr.mx)+' <small>'+esc(hh(f.pr.tmx))+'</small> '+chip(cMaxP):'—')+'</td>')+
+    (invierno?'<td>'+rec(f.R,'min')+'<br><small>P10 '+fx(f.P?.tn_p10)+' · P1 '+fx(f.P?.tn_p01)+'</small></td><td>'+fx(f.bMin)+' '+chip(cMinB)+'</td><td>'+(f.td&&f.td.min_c!=null?fx(f.td.min_c)+' <small>'+esc(f.td.min_hora)+'</small> '+chip(cMinW)+'<br><small>'+esc(f.w.s.nombre)+' ('+f.w.d.toFixed(0)+' km)</small>':'—')+'</td><td>'+(f.pr?fx(f.pr.mn)+' <small>'+esc(hh(f.pr.tmn))+'</small> '+chip(cMinP):'—')+'</td>':'')+ocel+'</tr>'}).join('');
+  const th=invierno?'<th>Récord de mínima de '+nombreMes+'</th><th>Mínima de ayer (boletín CONAGUA)</th><th>Mínima de hoy (WeatherLink)</th><th>Mínima pronosticada (ECMWF)</th><th>Onda de frío (CENAPRED, P5)</th>':'<th>Récord de máxima de '+nombreMes+'</th><th>Máxima de ayer (boletín CONAGUA)</th><th>Máxima de hoy (WeatherLink, en curso)</th><th>Máxima pronosticada (ECMWF)</th><th>Onda de calor (CENAPRED, P95)</th>';
+  const spDe=s=>{if(!O.sp)return null;let b=null;for(const [e,v] of Object.entries(D.estaciones)){const c=v.coord;if(!c||!O.sp[e])continue;const d=km(c[0],c[1],+s.latitude,+s.longitude);if(d<=40&&(!b||d<b.d))b={e,d}}return b?(O.sp[b.e][m]||O.sp[b.e][String(m)]||null):null};
+  const ST=W.map(s=>({s,t:s.temp_dia})).filter(x=>x.t&&x.t.fecha===hoy()&&Number.isFinite(x.t.st_max_c)).map(x=>({...x,c:clsST(x.t.st_max_c,spDe(x.s))})).filter(x=>O.sp?x.c:true).sort((a,b)=>b.t.st_max_c-a.t.st_max_c).slice(0,O.sp?12:6);
+  const html='<b>Temperaturas: '+(invierno?'mínimas frente al récord (temporada de frentes fríos)':'máximas frente al récord (estiaje / calor)')+'</b> · '+(peor.length?'<b style="color:#b71c1c">'+esc(peor.slice(0,6).join(' · '))+'</b>':'todas en Normal')+
+   '<div class="table-wrap"><table class="small"><tr><th>Estación</th>'+th+'</tr>'+tr+'</table></div>'+
+   '<div style="margin-top:6px"><b>Sensación térmica (índice de calor) · máxima de hoy en WeatherLink</b> '+(O.sp?(ST.length?'':'<span class="muted">· ninguna estación arriba de su percentil 90 local</span>'):'<span class="muted">· niveles locales en cálculo (ERA5-Land); por ahora sólo las más altas, sin nivel</span>')+
+   (ST.length?'<div class="table-wrap"><table class="small"><tr><th>Estación</th><th>Sensación máxima</th><th>Hora</th><th>Temp. / humedad</th><th>Nivel</th></tr>'+ST.map(x=>'<tr><td>'+esc(x.s.nombre)+'</td><td><b>'+x.t.st_max_c.toFixed(1)+' °C</b></td><td>'+esc(x.t.st_max_hora||'')+'</td><td>'+(Number.isFinite(x.t.max_c)?x.t.max_c.toFixed(1)+' °C máx.':'')+(x.t.st_hr!=null?' · '+Math.round(x.t.st_hr)+' % HR':'')+'</td><td>'+chip(x.c)+'</td></tr>').join('')+'</table></div>':'')+'</div>'+
+   '<span class="muted">Semáforo por estación y mes: Normal < percentil 90 · Calor inusual ≥ P90 · Calor extremo ≥ P99 o a ≤ 1 °C del récord · Récord ≥ récord (en invierno, igual con las mínimas: P10, P1). Percentiles: SIH-CONAGUA climas. Récords: CONAGUA Tabasco ("v" = periodo vacacional, récord posiblemente incompleto). El boletín de las 8 am trae la máxima y mínima oficiales de AYER (el informe horario repite esos valores todo el día); la de hoy es de la WeatherLink más cercana (≤ 15 km; las máximas ocurren entre 12 y 16 h). Pronóstico: ECMWF IFS a 2 m (~27 h) corregido con la WeatherLink. Onda de calor/frío (CENAPRED): días seguidos con la máxima ≥ percentil 95 local (mínima ≤ percentil 5): 2 Preparación · 3 Alarma · 4 o más Afectación; cuenta los días del boletín, hoy (WeatherLink) y mañana (ECMWF). Sensación térmica: índice de calor (fórmula NOAA) contra sus percentiles locales por estación y mes (ERA5-Land 2000-2025): inusual ≥ P90 · muy alta ≥ P95 · extrema ≥ P99.</span>';
+  if(el._h!==html){el.innerHTML=html;el._h=html}
+ }
+ const go=()=>carga().then(pintar).catch(e=>console.warn('V111fd',e));
+ window.addEventListener('temperatura-root',go);setInterval(()=>{if(document.getElementById('temperatura-root'))go()},5*60000);
+})();
+
+})();
