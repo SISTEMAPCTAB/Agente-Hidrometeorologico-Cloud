@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-11-29T05:46:45.518753-06:00",
+  "run_local": "2026-11-29T06:25:48.188709-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-11-28T18:00:00-06:00",
-  "messages_scanned": 31,
+  "messages_scanned": 32,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 21,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE2"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (31 correos)",
-  "max_uid_asunto": 68009,
-  "asuntos_locales_adicionales": 12,
+  "busqueda": "por asunto (32 correos)",
+  "max_uid_asunto": 68027,
+  "asuntos_locales_adicionales": 13,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68027",
+      "fecha": "2026-11-29T06:22",
+      "asunto": "​Se envía Boletín de Hidrometría y Climatología de 6 am",
+      "pdf": [
+        "Boletin del 29 de Noviembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68009",
       "fecha": "2026-11-28T18:09",
@@ -204,14 +214,6 @@
       "uid": "67863",
       "fecha": "2026-11-26T14:30",
       "asunto": "INFORME DE NIVELES DE RIOS Y PRESAS DE 14 HRS",
-      "pdf": [
-        "Niveles del 26 de Noviembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "67845",
-      "fecha": "2026-11-26T12:19",
-      "asunto": "INFORME DE NIVELES DE RIOS Y PRESAS DE 12 HRS",
       "pdf": [
         "Niveles del 26 de Noviembre del 2026.pdf"
       ]
