@@ -16,10 +16,10 @@ async function mostrar(){
  const root=document.getElementById('zonas-root');if(!root)return;
  try{const r=await fetch(SRC+'?v='+Date.now(),{cache:'no-store'});D=r.ok?await r.json():null}catch(e){D=null}
  if(!document.getElementById('zonas-root'))return;
- if(!D||!Array.isArray(D.horizontes)||!D.horizontes.length){root.innerHTML='<section class="panel wide"><h2>Zonas susceptibles de inundación</h2><p>Todavía no hay un mapa publicado por el modelo. Se publica con la próxima corrida de la PC del modelo.</p></section>';return}
+ if(!D||!Array.isArray(D.horizontes)||!D.horizontes.length){root.innerHTML='<section class="panel wide"><h2>Zonas susceptibles</h2><p>Todavía no hay un mapa publicado por el modelo. Se publica con la próxima corrida de la PC del modelo.</p></section>';return}
  const age=(Date.now()-Date.parse(D.calculado_utc||''))/3600e3,viejo=!(age<=6);
  root.innerHTML=(viejo?'<section class="panel wide" style="border-left:6px solid #b45309;background:#fff7e6"><h2 style="color:#92400e;margin:0 0 4px">Mapa desactualizado</h2><p style="margin:0">El último mapa publicado es del <b>'+esc(fh(D.calculado_utc))+'</b> (hace '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+').</p></section>':'')+
-  '<section class="panel wide"><h2>Zonas susceptibles de inundación · según el nivel pronosticado</h2>'+
+  '<section class="panel wide"><h2>Zonas susceptibles · según el nivel pronosticado</h2>'+
   '<p class="muted">Corrida del '+esc(fh(D.calculado_utc))+' · escenario central. Cada zona se muestra con la mancha de agua que el radar Sentinel-1 observó (2015-2025) en fechas con un nivel parecido al pronosticado de su estación de referencia.</p>'+
   '<div class="zon-barra">'+D.horizontes.map((h,i)=>'<button type="button" class="zon-h btn" data-i="'+i+'">'+(h.t===0?'Ahora':h.t+' h')+'</button>').join('')+'</div>'+
   '<div id="zonasMapaPortada" style="height:min(70vh,560px);border-radius:12px;overflow:hidden;border:1px solid #d7dee8;margin-top:8px"></div>'+
