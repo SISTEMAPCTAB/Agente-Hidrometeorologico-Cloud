@@ -1,6 +1,23 @@
 {
- "version": "29-nov-2026",
+ "version": "29-nov-2026b",
  "capas": [
+  {
+   "id": "costera",
+   "nombre": "Franja costera, Chontalpa y bajo Tonalá · zonas inundables identificadas (radar)",
+   "png": "costera_zonas.png",
+   "bounds": [
+    [
+     17.4,
+     -94.35
+    ],
+    [
+     18.45,
+     -93.12
+    ]
+   ],
+   "color": "#f08c00",
+   "fuente": "Sentinel-1 (Copernicus) 2015-2025: lagunas, humedales y zonas que se llenan en la costa y el DTT La Chontalpa (V111bv) y bajo Tonalá (V111bo); Modelo Hidrológico AMH-TAB"
+  },
   {
    "id": "chontalpa2020",
    "nombre": "Chontalpa · envolvente 2020 (radar + Copernicus EMS)",
@@ -16,7 +33,7 @@
     ]
    ],
    "color": "#dc283c",
-   "fuente": "Sentinel-1 (Copernicus) y Copernicus EMS EMSR479 AOI01, nov-2020; Modelo Rubio/Segovia/AMH (V111cw)"
+   "fuente": "Sentinel-1 (Copernicus) y Copernicus EMS EMSR479 AOI01, nov-2020; Modelo Hidrológico AMH-TAB (V111cw)"
   },
   {
    "id": "chontalpa2007",
@@ -33,7 +50,7 @@
     ]
    ],
    "color": "#963cc8",
-   "fuente": "NASA MODIS 500 m, nov-2007 (sólo días despejados); Modelo Rubio/Segovia/AMH (V111cw)"
+   "fuente": "NASA MODIS 500 m, nov-2007 (sólo días despejados); Modelo Hidrológico AMH-TAB (V111cw)"
   },
   {
    "id": "urbano2020ems",
@@ -67,7 +84,7 @@
     ]
    ],
    "color": "#0b5cad",
-   "fuente": "DLR TanDEM-X, nov-2020; Modelo Rubio/Segovia/AMH (V111m)"
+   "fuente": "DLR TanDEM-X, nov-2020; Modelo Hidrológico AMH-TAB (V111m)"
   },
   {
    "id": "dlr2007",
