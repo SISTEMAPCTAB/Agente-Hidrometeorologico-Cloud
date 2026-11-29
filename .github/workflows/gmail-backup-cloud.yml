@@ -384,6 +384,31 @@ jobs:
           done
           exit 0
 
+      # 29-nov-2026 (Gilberto): los datos de CFE pasan al repositorio PRIVADO del modelo (cfe_vasos/), para dejar de publicarlos aquí.
+      # Requiere el secreto MODELO_REPO_TOKEN (token de sólo ese repositorio, Contents: read/write). Si falla, no afecta lo demás.
+      - name: CFE al repositorio privado del modelo
+        if: always() && steps.gmail.outputs.enabled == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          TOK: ${{ secrets.MODELO_REPO_TOKEN }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          [ -n "${TOK:-}" ] || { echo "Sin MODELO_REPO_TOKEN"; exit 0; }
+          [ -f data/cfe_vasos/latest.json ] || exit 0
+          rm -rf /tmp/mod && git clone -q --depth 1 "https://x-access-token:${TOK}@github.com/SISTEMAPCTAB/modelo-hidrologico-historico.git" /tmp/mod || exit 0
+          cd /tmp/mod && git config user.name "Agente Hidrometeorologico" && git config user.email "actions@users.noreply.github.com"
+          for intento in 1 2 3; do
+            mkdir -p cfe_vasos && rsync -a --delete --exclude README.md "$GITHUB_WORKSPACE/data/cfe_vasos/" cfe_vasos/
+            git add cfe_vasos
+            if git diff --cached --quiet; then echo "CFE sin cambios en el modelo."; exit 0; fi
+            git commit -q -m "CFE funcionamiento de vasos (desde el Agente) [skip ci]"
+            if git push -q origin HEAD:main; then echo "CFE copiado al modelo."; exit 0; fi
+            git fetch -q --depth 1 origin main && git reset -q --hard origin/main; sleep $((intento * 5))
+          done
+          exit 0
+
       # 23-oct-2026: deja vigilando Gmail (sólo asuntos de CONAGUA, cada 90 s) para lanzar esta revisión en cuanto llegue
       # el siguiente informe, sin esperar la corrida programada. Ver gmail-vigia.yml.
       - name: Dejar vigía de Gmail
