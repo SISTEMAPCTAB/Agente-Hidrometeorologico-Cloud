@@ -43,7 +43,7 @@ async function mostrar(){
 }
 const REF={capas:{},datos:null};
 async function referencias(){const box=document.getElementById('zonasRef');if(!box||!map)return;
- if(!REF.datos){try{const r=await fetch('datos/referencias/referencias.json?v=2');REF.datos=r.ok?await r.json():null}catch(e){}}
+ if(!REF.datos){try{const r=await fetch('datos/referencias/referencias.json?v=3');REF.datos=r.ok?await r.json():null}catch(e){}}
  const R=REF.datos;if(!R?.capas?.length){box.style.display='none';return}REF.capas={};
  box.innerHTML='<b>Manchas de referencia (eventos pasados)</b> <span class="muted">· no son pronóstico</span><div class="zon-ref-l">'+R.capas.map(c=>'<label title="'+esc(c.fuente)+'"><input type="checkbox" data-ref="'+esc(c.id)+'"> <i style="background:'+esc(c.color)+'"></i>'+esc(c.nombre)+'</label>').join('')+'</div><small class="muted">'+esc(R.nota||'')+'</small>';
  box.querySelectorAll('input[data-ref]').forEach(inp=>inp.addEventListener('change',()=>{const c=R.capas.find(x=>x.id===inp.dataset.ref);if(!c)return;
