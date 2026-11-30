@@ -16,16 +16,16 @@ Las bajas presiones, vaguadas, ondas tropicales y otros sistemas deben valorarse
 | Sureste/Golfo | Mayor interés cuando coinciden con alto contenido de humedad y persistencia. | Confirmar con lluvia, saturación, niveles y caudales. |
 
 ## 2. Cuenca del Usumacinta
-Boca del Cerro registra 15.23 m, con variación de 24 h -0.09 m. En la cuenca alta de Guatemala, El Tigre reporta 11.07 m y 3321.7 m³/s; El Porvenir/La Pasión 4.40 m y 813.1 m³/s. La secuencia de vigilancia se mantiene Guatemala → Boca del Cerro/Tenosique → Balancán → Emiliano Zapata → Jonuta → Centla.
+Boca del Cerro registra 15.22 m, con variación de 24 h -0.10 m. En la cuenca alta de Guatemala, El Tigre reporta 11.07 m y 3321.7 m³/s; El Porvenir/La Pasión 4.40 m y 813.1 m³/s. La secuencia de vigilancia se mantiene Guatemala → Boca del Cerro/Tenosique → Balancán → Emiliano Zapata → Jonuta → Centla.
 Pronóstico SMN para Usumacinta: 0-24 h: 25 a 50 mm; 24-48 h: 5 a 25 mm; 48-72 h: 5 a 25 mm; 72-96 h: 5 a 25 mm.
 
 | Indicador | Dato | Interpretación |
 |---|---|---|
 | El Tigre | 11.07 m; 3321.7 m³/s | Señal de cuenca alta; valorar tendencia, no dato aislado. |
-| Boca del Cerro | 15.23 m; Δ24 h -0.09 m | Punto clave de confirmación para Tabasco. |
+| Boca del Cerro | 15.22 m; Δ24 h -0.10 m | Punto clave de confirmación para Tabasco. |
 
 ## 3. Ríos Serranos y Bajo Grijalva
-Los Ríos Serranos tienen respuesta más rápida que el Usumacinta. Oxolotán 34.22 m, Tapijulapa 16.58 m, Teapa 34.14 m y Puyacatengo 25.00 m. Deben vigilarse primero lluvia horaria y estaciones aguas arriba antes de esperar una respuesta en el Grijalva de Villahermosa.
+Los Ríos Serranos tienen respuesta más rápida que el Usumacinta. Oxolotán 34.21 m, Tapijulapa 16.56 m, Teapa 34.13 m y Puyacatengo 24.99 m. Deben vigilarse primero lluvia horaria y estaciones aguas arriba antes de esperar una respuesta en el Grijalva de Villahermosa.
 Pronóstico SMN Bajo Grijalva–Ríos de la Sierra: 0-24 h: 50 a 75 mm; 24-48 h: 5 a 25 mm; 48-72 h: 5 a 25 mm; 72-96 h: 5 a 25 mm.
 
 | Subcuenca/corriente | Respuesta esperada | Implicación |
@@ -33,7 +33,7 @@ Pronóstico SMN Bajo Grijalva–Ríos de la Sierra: 0-24 h: 50 a 75 mm; 24-48 h:
 | Oxolotán–Amatán–Tacotalpa | Rápida ante lluvia intensa de montaña | Vigilar crecidas súbitas y propagación hacia Tacotalpa/Jalapa. |
 | Puyacatengo–Teapa | Rápida a muy rápida | Atención a lluvia horaria y ascensos locales. |
 | Pichucalco | Aporte directo relevante al Grijalva bajo | Puede incrementar el gasto antes/entorno de Villahermosa. |
-| Tulijá–Puxcatán | Salto de Agua 4.73 m; Macuspana 7.20 m | Vigilar lluvia futura y respuesta hacia el sistema Grijalva aguas abajo. |
+| Tulijá–Puxcatán | Salto de Agua 4.65 m; Macuspana 7.15 m | Vigilar lluvia futura y respuesta hacia el sistema Grijalva aguas abajo. |
 
 ## 4. Sistema de presas del Grijalva y corrientes asociadas
 El análisis debe mantener la cascada La Angostura–Chicoasén–Malpaso–Peñitas como un sistema regulado. La lluvia en la cuenca alta no equivale a una descarga inmediata hacia Tabasco. Peñitas es el punto de mayor interés operativo porque su extracción ingresa al Mezcalapa y se combina aguas abajo con aportes de cuenca libre, especialmente Platanar.
@@ -84,11 +84,11 @@ El diagnóstico integrado del corte de las 11:00 h se mantiene condicionado por 
 - Mantener las bajas presiones en vigilancia meteorológica y escalar sólo si su evolución modifica la amenaza de lluvia regional.
 
 ## Lluvia observada complementaria
-- WeatherLink: IXHUATAN PCIVILCHIAPAS 3.3 mm/24 h
-- WeatherLink: AMATÁN PCIVILCHIAPAS 3.3 mm/24 h
-- WeatherLink: SEMAR E.I.O. Cd. del Carmen. 2.5 mm/24 h
-- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 2.5 mm/24 h
-- WeatherLink: OSTUACÁN PCIVILCHIAPAS 2.3 mm/24 h
+- WeatherLink: SEMAR E.I.O. Cd. del Carmen. 16.0 mm/24 h
+- WeatherLink: OSTUACÁN PCIVILCHIAPAS 8.6 mm/24 h
+- WeatherLink: AMATÁN PCIVILCHIAPAS 4.8 mm/24 h
+- WeatherLink: IXHUATAN PCIVILCHIAPAS 3.8 mm/24 h
+- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 3.8 mm/24 h
 - CONAGUA: PUENTE TONALÁ 6.7 mm/24 h
 - CONAGUA: SÁNCHEZ MAGALLANEZ 0.4 mm/24 h
 - CONAGUA: RIO DE JANEIRO 0.1 mm/24 h
