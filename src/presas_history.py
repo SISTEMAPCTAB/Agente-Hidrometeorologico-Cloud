@@ -27,9 +27,16 @@ def parse(txt):
         if not m:continue
         vals=[num(x) for x in m.group(1).split()]
         vals=[v for v in vals if v is not None]
-        if len(vals)<12:continue
-        actual,pct,dif_curve=vals[4],vals[5],vals[7]
-        out.append({'fecha_hora':stamp,'presa':name,'nivel':actual,'namo':NAMO[name],'curva_guia':actual-dif_curve,'dif_curva':dif_curve,'pct_llenado':pct})
+        if len(vals)>=12:
+            actual,pct,dif_curve=vals[4],vals[5],vals[7]
+            out.append({'fecha_hora':stamp,'presa':name,'nivel':actual,'namo':NAMO[name],'curva_guia':actual-dif_curve,'dif_curva':dif_curve,'pct_llenado':pct})
+            continue
+        # 30-nov-2026: formato de 10-11 cifras; par de elevaciones (ayer, hoy) con el volumen entre ellas; % = volumen / capacidad útil.
+        # La curva guía del boletín no coincide con la gráfica oficial del OCFS: ya no se guarda.
+        for i in range(1,len(vals)-2):
+            if vals[i]>50 and abs(vals[i]-vals[i+2])<1.5 and vals[i+1]>vals[i] and vals[i-1]>vals[i+1]:
+                out.append({'fecha_hora':stamp,'presa':name,'nivel':vals[i+2],'namo':NAMO[name],'curva_guia':None,'dif_curva':None,'pct_llenado':round(vals[i+1]/vals[i-1]*100,2)})
+                break
     return out
 
 def git_versions():
@@ -45,7 +52,9 @@ def git_versions():
 
 rows={}
 for txt in git_versions():
-    for r in parse(txt):rows[(r['fecha_hora'],r['presa'])]=r
+    for r in parse(txt):
+        k=(r['fecha_hora'][:10],r['presa'])
+        if k not in rows or (rows[k].get('curva_guia') is None and r.get('curva_guia') is not None):rows[k]=r  # un registro por día y presa
 allrows=sorted(rows.values(),key=lambda r:r['fecha_hora'])
 if allrows:
     last=max(datetime.fromisoformat(r['fecha_hora']) for r in allrows)
