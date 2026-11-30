@@ -108,9 +108,12 @@ def parse_fuente1(text):
     rows = []
     msg = header(text, 'FECHA/HORA MENSAJE')
     rec = header(text, 'FECHA/HORA RECOLECCIÓN')
-    code_rx = re.compile(r'^(BHG\d+|AFT\d+|AF\d+|OB\d+|PIAE|ACNA\d+|ACFE\d+|APC\d+|ATUX\d+|CLIM-?\d+)\s+(.+)$', re.I)
-    for raw in text.splitlines():
-        line = raw.strip()
+    code_rx = re.compile(r'^(BHG\d+|AFT\d+|AF\d+|OB\d+|PIAE|ACNA\d+|ACFE\d+|APC\d+|ATUX\d+|CT\d+|CLIM-?\d+)\s+(.+)$', re.I)
+    # 30-nov-2026: el boletín trae dos columnas de estaciones en la misma línea (p. ej. 'BHG4 ... AF15 ...'); se separan
+    # por código para que una estación no tome los números de la de al lado.
+    split_rx = re.compile(r'(?=(?<!\S)(?:BHG\d+|AFT\d+|AF\d+|OB\d+|PIAE|ACNA\d+|ACFE\d+|APC\d+|ATUX\d+|CT\d+|CLIM-?\d+)\s)', re.I)
+    segs = [sg.strip() for raw in text.splitlines() for sg in split_rx.split(raw.strip()) if sg.strip()]
+    for line in segs:
         m = code_rx.match(line)
         if not m:
             continue
@@ -120,6 +123,11 @@ def parse_fuente1(text):
             continue
         cand_rain, cand_tmax, cand_tmin = n[-3], n[-2], n[-1]
         if not (0 <= cand_rain <= 500 and plausible_temp(cand_tmax, cand_tmin)):
+            continue
+        # 30-nov-2026: filas hidrométricas sin columnas de clima (p. ej. BHG10 Santo Domingo: NAMO, nivel, gasto, nivel,
+        # gasto, lluvia) daban 'lluvia' = nivel (455 mm) y 'temperaturas' = gasto y lluvia. Una lluvia grande que repite
+        # un número anterior de la fila es una elevación, no lluvia.
+        if cand_rain > 50 and cand_rain in n[:-3]:
             continue
         first_num = re.search(r'(?<![A-Za-z])[-+]?\d', rest)
         label = rest[:first_num.start()].strip() if first_num else rest.strip()
