@@ -93,6 +93,8 @@
   function isHydrometTable(table){
     const panel=table.closest('section.panel'),title=panel?.querySelector('h2')?.textContent||'';
     const headers=[...(table.tHead?.rows||[])].flatMap(row=>[...row.cells].map(cell=>cell.textContent)).join(' ');
+    return true; // 29-nov-2026 (Gilberto): todas las tablas del portal se copian como imagen (antes sólo las de nivel/lluvia; quedaban fuera malecón y temperatura)
+    // eslint-disable-next-line no-unreachable
     return /nivel|lluvia|weatherlink|conagua|precipitaci[oó]n/i.test(title+' '+headers);
   }
   function tableImageBlob(table){
