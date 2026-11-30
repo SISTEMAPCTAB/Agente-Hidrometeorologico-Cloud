@@ -44,6 +44,10 @@
     }
     return names;
   }
+  // 30-nov-2026: nombre del río (no sólo el sistema) en el subtítulo; los datos conservan su 'rio' original para los filtros.
+  const RIOS_V={'oxolotan':'Río Oxolotán','tapijulapa':'Río Tacotalpa','puyacatengo':'Río Puyacatengo','teapa':'Río Teapa','san joaquin':'Río Pichucalco','pueblo nuevo':'Río de La Sierra'};
+  function rioV(r){const k=String(r.estacion||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();return RIOS_V[k]||r.rio||'';}
+  const MESES_V=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   function tabascoParts(d){
     const parts=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);
     const get=t=>parts.find(p=>p.type===t)?.value||'';
@@ -54,8 +58,8 @@
     return rows.map(r=>{
       const p=tabascoParts(r._t),dayChanged=p.day!==priorDay;
       priorDay=p.day;
-      const label=dayChanged?`D${p.day}, ${p.hour}`:`${p.hour}`;
-      return `<line x1="${x(r._t)}" y1="${H-B}" x2="${x(r._t)}" y2="${H-B+5}" stroke="#777"/><text x="${x(r._t)}" y="${H-14}" text-anchor="middle" font-size="10" fill="#666">${label}</text>`;
+      const mes=MESES_V[Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',month:'numeric'}).format(r._t))-1]||'';const fecha=dayChanged?`<text x="${x(r._t)}" y="${H-12}" text-anchor="middle" font-size="10" font-weight="700" fill="#444">${p.day} ${mes}</text>`:'';
+      return `<line x1="${x(r._t)}" y1="${H-B}" x2="${x(r._t)}" y2="${H-B+5}" stroke="#777"/><text x="${x(r._t)}" y="${H-26}" text-anchor="middle" font-size="10" fill="#666">${p.hour}h</text>${fecha}`;
     }).join('');
   }
   function svgFor(name){
@@ -86,7 +90,7 @@
     const delta=Number(rows[rows.length-1].nivel)-Number(rows[0].nivel);
     const staleHours=(Date.now()-latest._t.getTime())/3600000;
     const stale=staleHours>12?` · último dato ${fmt(latest._t)}`:'';
-    return `<div class="hydro48-card"><div class="hydro48-head"><div><strong>${esc(latest.estacion)}</strong><span>${esc(latest.rio||'')}</span></div><button type="button" class="copy-btn copy-graph" aria-label="Copiar gráfica de ${esc(latest.estacion)}">Copiar</button></div><div class="hydro48-scroll"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de nivel de ${esc(latest.estacion)} en las últimas 96 horas">${grid}<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#777"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#777"/>${ref}<polyline fill="none" stroke="#1f77b4" stroke-width="3" points="${pts}"/>${dots}${labels}</svg></div><div class="hydro48-foot"><b>${Number(latest.nivel).toFixed(2)} m</b> · Δ96 h ${delta>=0?'+':''}${delta.toFixed(2)} m${stale}</div></div>`;
+    return `<div class="hydro48-card"><div class="hydro48-head"><div><strong>${esc(latest.estacion)}</strong><span>${esc(rioV(latest))}</span></div><button type="button" class="copy-btn copy-graph" aria-label="Copiar gráfica de ${esc(latest.estacion)}">Copiar</button></div><div class="hydro48-scroll"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de nivel de ${esc(latest.estacion)} en las últimas 96 horas">${grid}<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#777"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#777"/>${ref}<polyline fill="none" stroke="#1f77b4" stroke-width="3" points="${pts}"/>${dots}${labels}</svg></div><div class="hydro48-foot"><b>${Number(latest.nivel).toFixed(2)} m</b> · Δ96 h ${delta>=0?'+':''}${delta.toFixed(2)} m${stale}</div></div>`;
   }
   function injectStyles(){if(document.getElementById('hydro48Style'))return;const s=document.createElement('style');s.id='hydro48Style';s.textContent='.hydro48-panel{border-top:4px solid #5b86c9}.hydro48-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.hydro48-card{border:1px solid #e2ded8;border-radius:14px;padding:10px;background:#fff;min-width:0}.hydro48-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}.hydro48-head>div{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex:1}.hydro48-head strong{color:#1a447c}.hydro48-head span,.hydro48-foot{font-size:11px;color:#666}.hydro48-scroll,.graph-zoom-scroll{display:block;width:100%;max-width:100%;overflow-x:scroll!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain}.hydro48-scroll>svg,.graph-zoom-scroll>svg{display:block;max-width:none!important;min-width:max-content}.hydro48-card svg{display:block;max-width:none;background:#fff}.hydro48-foot{padding:4px 2px 0}.hydro48-foot b{color:#2d2d2d}.copy-btn,.zoom-btn{border:1px solid #c9c1b7;background:#fff;border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;cursor:pointer;color:#555;white-space:nowrap}.copy-btn:active,.zoom-btn:active{transform:translateY(1px)}.copy-table-bar{display:flex;justify-content:flex-end;margin:0 0 6px}.graph-zoom-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:4px 0 6px}.zoom-label{min-width:44px;text-align:center;font-size:11px;color:#666;font-variant-numeric:tabular-nums}.hydro-figure img{display:none!important}.hydro-figure{display:none!important}@media(max-width:760px){.hydro48-grid{grid-template-columns:1fr}.graph-zoom-bar{justify-content:flex-start;overflow-x:auto}}';document.head.appendChild(s)}
   function tableText(table){return [...table.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()).join('\t')).join('\n')}
