@@ -61,7 +61,7 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
   for(const [e,v] of Object.entries(D.estaciones)){
    const R=v.records?.[m],P=v.percentiles?.[m]||v.percentiles?.[String(m)],c=v.coord;
    const bn=D.boletin?.[e],b=bn?B.find(x=>x.estacion===bn):null,bOk=b&&String(b.fecha_hora_mensaje||'').slice(0,10)===hoy();
-   let w=null;if(c){for(const s of W){const d=km(c[0],c[1],+s.latitude,+s.longitude);if(d<=15&&(!w||d<w.d))w={s,d}}}
+   let w=null;if(c){for(const s of W){const d=km(c[0],c[1],+s.latitude,+s.longitude);const ok=s.temp_dia&&s.temp_dia.fecha===hoy()&&s.temp_dia.desde;if(d<=15&&ok&&(!w||d<w.d))w={s,d}}}
    const td0=w?.s?.temp_dia,tdOk=td0&&td0.fecha===hoy()&&td0.desde,td=tdOk?{...td0,max_c:td0.desde<='11:00'?td0.max_c:null,min_c:td0.desde<='06:30'?td0.min_c:null}:null,now=w&&Number(w.s.age_seconds)<=7200?Math.round(((+w.s.temperature_f)-32)*5/9*10)/10:null;
    const pr=c?pronostico(c[0],c[1],now):null;
    // serie diaria: boletín (días pasados, histórico del Agente) + hoy (WeatherLink, completo) + mañana (ECMWF) para contar días seguidos
