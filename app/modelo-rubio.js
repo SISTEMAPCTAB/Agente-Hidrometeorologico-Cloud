@@ -16,14 +16,21 @@ async function show(){
  const root=document.getElementById('modelo-rubio-root');if(!root)return;const id=++seq;
  let d=null;try{const r=await fetch(SRC+'?v='+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}
  // 15-nov-2026 (evaluación operativa): último intento NO publicado por la PC y su motivo (data/modelo_rubio/estado_corrida.json).
+ // 30-nov-2026 (Gilberto): columna 'Ahora' (nivel observado de partida) con su NAMO, del último corte de niveles del Agente.
+ let ob=null;try{const r=await fetch(SRC.replace('modelo_rubio/latest.json','niveles/Ultimo_Corte/ultimo_resumen.json')+'?v='+Date.now(),{cache:'no-store'});if(r.ok)ob=await r.json()}catch(_){}
  let ec=null;try{const r=await fetch(SRC.replace('latest.json','estado_corrida.json')+'?v='+Date.now(),{cache:'no-store'});if(r.ok)ec=await r.json()}catch(_){}
  if(id!==seq||!document.getElementById('modelo-rubio-root'))return;
  if(!d||!Array.isArray(d.estaciones)){root.innerHTML='<section class="panel wide"><h2>Modelo Hidrológico AMH-TAB</h2><p>Aún no hay una corrida publicada del modelo.</p></section>';return}
  const age=(Date.now()-Date.parse(d.calculado_utc||''))/3600000;
  const fresh=Number.isFinite(age)&&age<=6;
  const conPico=d.estaciones.some(e=>e.pico);
- const head='<tr><th rowspan="2">Río · estación</th><th colspan="3">H+24</th><th colspan="3">H+36</th><th colspan="3">H+72</th>'+(conPico?'<th rowspan="2">Pico 0–72 h</th>':'')+'</tr><tr>'+'<th>Nivel</th><th>Gasto</th><th>Situación</th>'.repeat(3)+'</tr>';
- const rows=d.estaciones.map(e=>'<tr><td><b>'+esc(e.estacion)+'</b></td>'+['h24','h36','h72'].map(k=>'<td>'+m(e[k]?.nivel_m)+'</td><td>'+q(e[k]?.gasto_m3s)+'</td><td>'+sit(e[k]?.situacion)+'</td>').join('')+(conPico?'<td>'+esc(e.pico||'—')+'</td>':'')+'</tr>').join('');
+ const head='<tr><th rowspan="2">Río · estación</th><th colspan="2">Ahora</th><th colspan="3">H+24</th><th colspan="3">H+36</th><th colspan="3">H+72</th>'+(conPico?'<th rowspan="2">Pico 0–72 h</th>':'')+'</tr><tr><th>Nivel</th><th>NAMO</th>'+'<th>Nivel</th><th>Gasto</th><th>Situación</th>'.repeat(3)+'</tr>';
+ const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const obsDe=e=>{const n=nrm(String(e.estacion).split('·').pop());return Array.isArray(ob)?ob.find(o=>nrm(o.estacion)===n):null};
+ const ahora=e=>{const o=obsDe(e),v=Number(o?.ultimo_nivel),dn=Number(o?.distancia_namo);if(!Number.isFinite(v))return '<td>—</td><td>—</td>';
+  const namo=Number.isFinite(dn)?v-dn:NaN;const hh=o.fecha_hora?new Date(o.fecha_hora).toLocaleTimeString('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit'}):'';
+  return '<td><b>'+v.toFixed(2)+' m</b>'+(hh?'<br><small class="muted">'+esc(hh)+'</small>':'')+'</td><td>'+(Number.isFinite(namo)?namo.toFixed(2)+' m<br><small class="muted">'+(dn>=0?'+':'')+dn.toFixed(2)+'</small>':'—')+'</td>'};
+ const rows=d.estaciones.map(e=>'<tr><td><b>'+esc(e.estacion)+'</b></td>'+ahora(e)+['h24','h36','h72'].map(k=>'<td>'+m(e[k]?.nivel_m)+'</td><td>'+q(e[k]?.gasto_m3s)+'</td><td>'+sit(e[k]?.situacion)+'</td>').join('')+(conPico?'<td>'+esc(e.pico||'—')+'</td>':'')+'</tr>').join('');
  const alto=new Map((d.picos_sierra_alto||[]).map(p=>[p.estacion,p]));
  const picos=(d.picos_sierra||[]).map(p=>{const a=alto.get(p.estacion);return '<tr><td><b>'+esc(p.estacion)+'</b></td><td>'+q(p.gasto_m3s)+' m³/s</td><td>'+m(p.nivel_m)+'</td><td>'+esc(p.hora)+'</td>'+(alto.size?'<td>'+(a?q(a.gasto_m3s)+' m³/s · '+m(a.nivel_m)+'<br><small>'+esc(a.hora)+'</small>':'—')+'</td>':'')+'</tr>'}).join('');
  const tEc=Date.parse(ec?.intento_utc||''),noPub=Number.isFinite(tEc)&&tEc>Date.parse(d.calculado_utc||'')&&(Date.now()-tEc)<12*3600000;
