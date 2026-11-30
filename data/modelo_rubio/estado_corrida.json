@@ -1,20 +1,20 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia: último intento no publicado",
- "intento_utc": "2026-11-30T11:12:23.973Z",
- "intento_local": "2026-11-30T05:12",
+ "intento_utc": "2026-11-30T12:13:26.768Z",
+ "intento_local": "2026-11-30T06:13",
  "publicada": false,
- "motivo": "lectura de nivel de hace 11.2 h (máximo 6 h)",
+ "motivo": "lectura de nivel de hace 12.2 h (máximo 6 h)",
  "calidad_entrada": {
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 11.2,
-   "Teapa": 11.2,
-   "San Joaquín": 11.2,
-   "Puyacatengo": 11.2,
-   "Pueblo Nuevo": 11.2
+   "Tapijulapa": 12.2,
+   "Teapa": 12.2,
+   "San Joaquín": 12.2,
+   "Puyacatengo": 12.2,
+   "Pueblo Nuevo": 12.2
   },
-  "edad_max_h": 11.2,
+  "edad_max_h": 12.2,
   "sin_lectura": [],
   "heredadas": [
    "Tapijulapa (heredado)",
@@ -22,48 +22,48 @@
   ],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 11.2,
+    "nivel_h": 12.2,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 11.2,
+    "nivel_h": 12.2,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 11.2,
+    "nivel_h": 12.2,
     "estado": "observado",
-    "gasto_h": 19.8
+    "gasto_h": 20.8
    },
    "González": {
-    "nivel_h": 11.2,
+    "nivel_h": 12.2,
     "estado": "observado",
-    "gasto_h": 19.8
+    "gasto_h": 20.8
    },
    "Boca del Cerro": {
-    "nivel_h": 11.2,
+    "nivel_h": 12.2,
     "estado": "observado",
-    "gasto_h": 19.8
+    "gasto_h": 20.8
    },
    "Salto de Agua": {
-    "nivel_h": 11.2,
+    "nivel_h": 12.2,
     "estado": "observado",
-    "gasto_h": 19.8
+    "gasto_h": 20.8
    },
    "Macuspana": {
-    "nivel_h": 11.2,
+    "nivel_h": 12.2,
     "estado": "observado",
-    "gasto_h": 19.8
+    "gasto_h": 20.8
    }
   },
   "version_codigo": "V111fv · commit 1334a07",
   "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-11-30 00 UTC · Tulijá: WeatherNext 2 · Puxcatán: ensamble SMN corregido · corrida 2026-11-29; respaldo ensamble SMN / NOAA",
   "lluvia_de_respaldo": false,
   "apta": false,
-  "motivo": "lectura de nivel de hace 11.2 h (máximo 6 h)"
+  "motivo": "lectura de nivel de hace 12.2 h (máximo 6 h)"
  },
  "regla": "V111ac: no se publica si algún nivel de la Sierra o Pueblo Nuevo tiene más de 6 h o no es válido",
- "_subido_epoch": 1796037158.7458475,
- "_clave": "lectura de nivel de hace 11.2 h (máximo 6 h)"
+ "_subido_epoch": 1796040821.3551874,
+ "_clave": "lectura de nivel de hace 12.2 h (máximo 6 h)"
 }
