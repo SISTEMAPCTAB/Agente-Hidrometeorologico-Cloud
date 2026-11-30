@@ -1,8 +1,8 @@
 /* Orden y encabezado de la portada para el público (29-nov-2026, Gilberto).
- * 1) Títulos de grupo en el menú: Ahora · Pronóstico · Ríos por cuenca · Lluvia y clima · Más información (el orden está en SECTIONS de app.js).
+ * 1) Títulos de grupo en el menú: Ahora · Pronóstico · Ríos por cuenca · Lluvia y estaciones · Más información (el orden está en SECTIONS de app.js).
  * 2) Las tres tarjetas técnicas (Gmail, cada 30 min) se cambian por una línea "Datos actualizados"; se quedan sólo en el modelo con contraseña. */
 (()=>{'use strict';
-const GRUPOS={mapa:'Ahora',modelo:'Pronóstico',serranos:'Ríos por cuenca',weather:'Lluvia y clima',guia:'Más información'};
+const GRUPOS={mapa:'Ahora',modelo:'Pronóstico',serranos:'Ríos por cuenca',weather:'Lluvia y estaciones',guia:'Más información'};
 function grupos(){const nav=document.getElementById('nav');if(!nav||nav.querySelector('.nav-grupo'))return!!nav?.querySelector('.nav-grupo');
  let ok=false;for(const [id,t] of Object.entries(GRUPOS)){const b=nav.querySelector('button[data-section="'+id+'"]');if(!b)continue;const h=document.createElement('div');h.className='nav-grupo';h.textContent=t;b.before(h);ok=true}return ok}
 function linea(){const strip=document.getElementById('statusStrip');if(!strip)return;const cards=strip.querySelectorAll('.status-card');

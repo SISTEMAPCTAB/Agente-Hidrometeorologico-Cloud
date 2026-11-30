@@ -15,7 +15,7 @@ const SRC={
  sihSubcuencas:`${BASE}/data/sih_lluvia/subcuencas.json`
 };
 const SECTIONS=[['mapa','Mapa operativo'],['resumen','Resumen operativo'],['modelo','Pronóstico del modelo'],['zonas','Zonas susceptibles'],['pronostico','Pronóstico SMN 96 / 360 h'],['temperatura','Temperatura'],['estiaje','Estiaje · niveles de los ríos'],['serranos','Ríos Serranos–Grijalva'],['tulija','Tulijá–Puxcatán–Chilapa'],['usumacinta','Usumacinta'],['presas','Presas–Mezcalapa–Samaria y Carrizal'],['tonala','Coatzacoalcos–Tonalá'],['weather','WeatherLink / CONAGUA'],['sih','Lluvia SIH-CONAGUA'],['guia','Guía de Hidrología e Inundaciones'],['analisis','Análisis y Publicaciones'],['fuentes','Fuentes y referencias'],];
-// 29-nov-2026 (Gilberto): orden para el público: Ahora · Pronóstico · Ríos por cuenca · Lluvia y clima · Más información (grupos en portada-orden.js) · Temperatura y Estiaje dentro de Pronóstico (Estiaje al final), 29-nov-2026.
+// 29-nov-2026 (Gilberto): orden para el público: Ahora · Pronóstico · Ríos por cuenca · Lluvia y estaciones · Más información (grupos en portada-orden.js) · Temperatura y Estiaje dentro de Pronóstico (Estiaje al final), 29-nov-2026.
 const SYSTEMS={
  presas:{title:'Presas–Mezcalapa–Samaria y Carrizal',terms:['samaria','gonzalez','carrizal','mezcalapa','platanar','macayo','penitas']},
  serranos:{title:'Ríos Serranos–Grijalva',terms:['oxolotan','tapijulapa','teapa','puyacatengo','san joaquin','pueblo nuevo','rios de la sierra','pichucalco','gaviotas','el muelle','porvenir']},
