@@ -10,6 +10,10 @@ Una lectura "observado" se considera espuria cuando:
      la siguiente (ambas a ≤ 14 h), en el mismo sentido, mientras esas dos
      vecinas coinciden entre sí (diferencia ≤ 40 % del salto menor).
      Ej.: Macuspana 6.14 → 0.14 → 6.16; Puyacatengo 24.97 → 20.96 → 24.95.
+     Si el pico es HACIA ABAJO (hueco), la ventana es de ≤ 20 h: un río no baja ≥ 1 m y
+     se recupera; con la noche sin lecturas (18:00 → 06:00) una lectura de las 14:00
+     quedaba a 16 h de la siguiente y no se revisaba. Ej.: Tapijulapa 26-nov-2026 14:00,
+     17.11 → 14.14 → 16.97 (Modelo Hidrológico, diagnóstico semanal 29-nov-2026).
   3. Es la lectura más reciente y cae por debajo del 25 % del nivel anterior
      (≤ 6 h antes, nivel > 1 m): pérdida de dígito, físicamente imposible.
 
@@ -37,6 +41,7 @@ CSV_FIELDS = ["fecha_hora", "rio", "estacion", "nivel", "namo", "name", "fuente"
 ZERO_EPS = 0.05
 SPIKE_MIN = 1.0
 SPIKE_WINDOW = timedelta(hours=14)
+DIP_WINDOW = timedelta(hours=20)   # huecos (pico hacia abajo): cubre 14:00 → 06:00 del día siguiente
 NEIGHBOR_AGREE = 0.40
 COLLAPSE_RATIO = 0.25
 COLLAPSE_WINDOW = timedelta(hours=6)
@@ -71,9 +76,10 @@ def detect(obs):
     # 2. Picos aislados.
     for i in range(1, len(clean) - 1):
         (tp, vp, _), (t, v, r), (tn, vn, _) = clean[i - 1], clean[i], clean[i + 1]
-        if t - tp > SPIKE_WINDOW or tn - t > SPIKE_WINDOW:
-            continue
         dp, dn = v - vp, v - vn
+        window = DIP_WINDOW if (dp < 0 and dn < 0) else SPIKE_WINDOW
+        if t - tp > window or tn - t > window:
+            continue
         if abs(dp) >= SPIKE_MIN and abs(dn) >= SPIKE_MIN and dp * dn > 0:
             if abs(vp - vn) <= NEIGHBOR_AGREE * min(abs(dp), abs(dn)):
                 bad[id(r)] = "pico_aislado"

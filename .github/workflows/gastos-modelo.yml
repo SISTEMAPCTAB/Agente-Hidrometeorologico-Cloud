@@ -32,6 +32,10 @@ jobs:
           for intento in 1 2 3 4; do
             git fetch origin main
             git reset --hard origin/main
+            # Palizada y Candelaria (Campeche) del boletín OCFS (FUENTE1) al histórico de niveles. Antes sólo lo hacía
+            # niveles-cloud.yml, que ya casi no corre (último: 27-nov-2026 antes del boletín): faltaron 27-29 nov.
+            # Aquí corre cada vez que llega el boletín; idempotente; si falla no detiene los gastos (diagnóstico 29-nov-2026).
+            python3 src/palizada_boletin.py || echo "AVISO: no se integró Palizada/Candelaria"
             python3 src/extraer_gastos_modelo.py
             python3 - <<'PY'
           import json
@@ -57,9 +61,9 @@ jobs:
           assert min(fuentes).tzinfo is not None, 'Gasto sin zona horaria'
           print('Gastos auditados:',len(validos),'fuente reciente:',max(fuentes).isoformat(),'Peñitas:',p['q_actual_m3s'])
           PY
-            git add data/pronostico_hidrologico/gastos_conagua.json
+            git add data/pronostico_hidrologico/gastos_conagua.json data/niveles/Historico/niveles_historicos.json data/niveles/Historico/niveles_historicos.csv
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Actualizar gastos CONAGUA desde boletín más reciente [skip ci]"
+            git commit -m "Actualizar gastos CONAGUA (y Palizada/Candelaria) desde boletín más reciente [skip ci]"
             if git push origin HEAD:main; then exit 0; fi
             sleep $((intento * 3))
           done
