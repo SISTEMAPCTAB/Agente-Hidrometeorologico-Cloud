@@ -2,122 +2,106 @@
   "fuente": "CONAGUA · Sistema de Información Hidrológica (SIH)",
   "producto": "Precipitaciones acumuladas últimas 24 h",
   "url": "https://sih.conagua.gob.mx/docs/precipitacion24horas.pdf",
-  "fecha_fuente": "2026-11-28",
+  "fecha_fuente": "2026-11-30",
   "hora_dato": "08:00",
-  "fecha_hora_dato": "2026-11-28T08:00:00-06:00",
+  "fecha_hora_dato": "2026-11-30T08:00:00-06:00",
   "periodo_fuente": "24 h anteriores a las 08:00 h",
-  "consultado_utc": "2026-11-29T17:31:56.209820+00:00",
-  "consultado_local": "2026-11-29T11:31:56.209820-06:00",
+  "consultado_utc": "2026-11-30T17:30:55.539266+00:00",
+  "consultado_local": "2026-11-30T11:30:55.539266-06:00",
   "fetch_variant": "normal",
   "resumen_tabasco": {
-    "promedio_mm": 0.34,
-    "numero_estaciones": 26,
-    "maxima_mm": 8.8,
-    "maxima_referencia": "Huimanguillo, Tab. INIFAP* Huimanguillo"
+    "promedio_mm": 0.21,
+    "numero_estaciones": 25,
+    "maxima_mm": 7.0,
+    "maxima_referencia": "Puente Tonalá , Tab. SGT* Huimanguillo"
   },
   "estaciones_chiapas_interes": [
     {
-      "estacion": "Larrainzar, Chis. SGT*",
-      "precipitacion_24h_mm": 1.1,
+      "estacion": "Yamonhó, Chis.",
+      "precipitacion_24h_mm": 6.8,
       "estado": "Chiapas"
     },
     {
-      "estacion": "Siltepec, Chis. SGT*",
-      "precipitacion_24h_mm": 1.0,
+      "estacion": "Yamonhó, Chis. CFE*",
+      "precipitacion_24h_mm": 6.8,
       "estado": "Chiapas"
     },
     {
-      "estacion": "Emiliano Zapata, Chis. CFE*",
-      "precipitacion_24h_mm": 0.9,
+      "estacion": "Volcán Tacaná, Chis. SMN*",
+      "precipitacion_24h_mm": 5.9,
       "estado": "Chiapas"
     },
     {
-      "estacion": "Villa de Chiapilla, Chis. SGT*",
-      "precipitacion_24h_mm": 0.7,
+      "estacion": "Sierra Morena, Chis. CFE*",
+      "precipitacion_24h_mm": 3.0,
       "estado": "Chiapas"
     },
     {
       "estacion": "Chapultenango, Chis. SGT*",
+      "precipitacion_24h_mm": 1.9,
+      "estado": "Chiapas"
+    },
+    {
+      "estacion": "Ocotepec, Chis. CFE*",
+      "precipitacion_24h_mm": 1.8,
+      "estado": "Chiapas"
+    },
+    {
+      "estacion": "Ocotepec, Chis. SGT*",
+      "precipitacion_24h_mm": 1.2,
+      "estado": "Chiapas"
+    },
+    {
+      "estacion": "Tres Picos, Chis. CFE*",
+      "precipitacion_24h_mm": 1.0,
+      "estado": "Chiapas"
+    },
+    {
+      "estacion": "Catazajá, Chis. SGT*",
       "precipitacion_24h_mm": 0.5,
       "estado": "Chiapas"
     },
     {
-      "estacion": "Cred Ocosingo, Chis. SMN*",
+      "estacion": "Túneles Juan de Grijalva, Chis. CFE*",
       "precipitacion_24h_mm": 0.3,
       "estado": "Chiapas"
     },
     {
-      "estacion": "Huixtán, Chis. SGT*",
+      "estacion": "El Dorado, Chis. CFE*",
       "precipitacion_24h_mm": 0.2,
+      "estado": "Chiapas"
+    },
+    {
+      "estacion": "Ocosingo, Chis. SGT*",
+      "precipitacion_24h_mm": 0.2,
+      "estado": "Chiapas"
+    },
+    {
+      "estacion": "Río de Janeiro, Chis. SGT*",
+      "precipitacion_24h_mm": 0.1,
       "estado": "Chiapas"
     }
   ],
   "estaciones_tabasco": [
     {
-      "estacion": "Huimanguillo, Tab. INIFAP*",
-      "precipitacion_24h_mm": 8.8,
+      "estacion": "Puente Tonalá , Tab. SGT*",
+      "precipitacion_24h_mm": 7.0,
       "estado": "Tabasco"
     },
     {
-      "estacion": "Oxolotán, Tab. CFE*",
-      "precipitacion_24h_mm": 2.7,
+      "estacion": "Sánchez Magallanes, Tab. SGT*",
+      "precipitacion_24h_mm": 0.4,
       "estado": "Tabasco"
     },
     {
-      "estacion": "Poblado C11, Tab. SGT*",
-      "precipitacion_24h_mm": 2.5,
+      "estacion": "Pantanos de Centla, Tab. SMN*",
+      "precipitacion_24h_mm": 0.2,
       "estado": "Tabasco"
     }
   ],
-  "estaciones_veracruz_interes": [
-    {
-      "estacion": "Tierra Morada, Ver.",
-      "precipitacion_24h_mm": 6.0,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Pánuco, Ver.",
-      "precipitacion_24h_mm": 6.0,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Cuatotolapan, Ver.",
-      "precipitacion_24h_mm": 5.5,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "El Moralillo, Ver.",
-      "precipitacion_24h_mm": 5.0,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Huayacocotla, Ver.",
-      "precipitacion_24h_mm": 5.0,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Sombrerete, Ver.",
-      "precipitacion_24h_mm": 4.7,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Piletas, Ver.",
-      "precipitacion_24h_mm": 4.1,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Coatzacoalcos, Ver. SEMAR*",
-      "precipitacion_24h_mm": 3.3,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Acatlán, Ver.",
-      "precipitacion_24h_mm": 3.0,
-      "estado": "Veracruz"
-    }
-  ],
+  "estaciones_veracruz_interes": [],
   "numero_extraido": 3,
-  "numero_chiapas_interes": 7,
-  "numero_veracruz_interes": 9,
+  "numero_chiapas_interes": 13,
+  "numero_veracruz_interes": 0,
   "calidad": "preliminar_sujeta_a_revision"
 }
