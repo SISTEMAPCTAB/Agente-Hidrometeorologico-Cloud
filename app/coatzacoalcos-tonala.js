@@ -26,7 +26,8 @@ function chart(series,namo){
  return '<svg role="img" aria-label="Evolución de nivel del Tonalá en metros" viewBox="0 0 760 260" style="max-width:100%;height:auto">'+grid+ref+'<path d="'+path+'" fill="none" stroke="#1c4782" stroke-width="3"/>'+points.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.current_m)+'" r="4" fill="#1c4782"><title>'+esc(p.date)+' · '+num(p.current_m)+' m</title></circle>').join('')+'<text x="62" y="243" font-size="11">'+esc(points[0].date)+'</text><text x="702" y="243" font-size="11" text-anchor="end">'+esc(points.at(-1).date)+'</text></svg>';
 }
 function weatherRows(doc){
- const found=(doc?.stations||[]).filter(x=>existing.has(x.uuid));
+ // 30-nov-2026: se ocultan las estaciones que llevan más de 7 días sin reportar (Ingenio Benito Juárez, Modesta_1, CitrusMax)
+ const found=(doc?.stations||[]).filter(x=>existing.has(x.uuid)&&Date.now()-Date.parse(x.observed_utc||'')<7*86400e3);
  const order=['e49a137f-741c-4e4d-b9ac-d7118c301f4d','a86b31af-4828-44e9-8709-47f86d62b20e','fefb3d52-6c19-4922-b679-c1302e724124','7cde6e43-d6da-4f2c-b082-e33a2ff2f750'];
  found.sort((a,b)=>order.indexOf(a.uuid)-order.indexOf(b.uuid));
  return found.map(x=>{

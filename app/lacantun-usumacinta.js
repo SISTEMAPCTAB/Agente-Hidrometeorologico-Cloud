@@ -68,6 +68,10 @@
       if(!cached){
         const r=await fetch(`${FUENTE1}?v=${Date.now()}`,{cache:'no-store'});if(!r.ok)return;
         cached=parseLacantun(await r.text());
+        // 30-nov-2026: el boletín de hoy trae sólo una lectura del Lacantún; el cambio de 24 h se calcula con el boletín archivado de ayer.
+        if(cached&&!Number.isFinite(cached.delta)){try{const y=new Date(Date.now()-6*3600e3-86400e3).toISOString().slice(0,10);
+          const ra=await fetch(`../data/archive/${y}/FUENTE1.txt?v=${Date.now()}`,{cache:'no-store'});const pa=ra.ok?parseLacantun(await ra.text()):null;
+          if(pa&&Number.isFinite(pa.actual)){cached.delta=cached.actual-pa.actual}}catch{}}
       }
       if(cached)insertRow(cached);
     }catch{}finally{running=false;}
