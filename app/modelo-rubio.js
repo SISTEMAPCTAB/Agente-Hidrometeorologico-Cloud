@@ -24,7 +24,7 @@ async function show(){
  const age=(Date.now()-Date.parse(d.calculado_utc||''))/3600000;
  const fresh=Number.isFinite(age)&&age<=6;
  const conPico=d.estaciones.some(e=>e.pico);
- const head='<tr><th rowspan="2">Río · estación</th><th colspan="2">Ahora</th><th colspan="3">H+24</th><th colspan="3">H+36</th><th colspan="3">H+72</th>'+(conPico?'<th rowspan="2">Pico 0–72 h</th>':'')+'</tr><tr><th>Nivel</th><th>NAMO</th>'+'<th>Nivel</th><th>Gasto</th><th>Situación</th>'.repeat(3)+'</tr>';
+ const head='<tr><th rowspan="2">Río · estación · Gráfico</th><th colspan="2">Ahora</th><th colspan="3">H+24</th><th colspan="3">H+36</th><th colspan="3">H+72</th>'+(conPico?'<th rowspan="2">Pico 0–72 h</th>':'')+'</tr><tr><th>Nivel</th><th>NAMO</th>'+'<th>Nivel</th><th>Gasto</th><th>Situación</th>'.repeat(3)+'</tr>';
  const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const obsDe=e=>{const n=nrm(String(e.estacion).split('·').pop());return Array.isArray(ob)?ob.find(o=>nrm(o.estacion)===n):null};
  const ahora=e=>{const o=obsDe(e),v=Number(o?.ultimo_nivel),dn=Number(o?.distancia_namo);if(!Number.isFinite(v))return '<td>—</td><td>—</td>';
@@ -32,7 +32,11 @@ async function show(){
   return '<td><b>'+v.toFixed(2)+' m</b>'+(hh?'<br><small class="muted">'+esc(hh)+'</small>':'')+'</td><td>'+(Number.isFinite(namo)?namo.toFixed(2)+' m<br><small class="muted">'+(dn>=0?'+':'')+dn.toFixed(2)+'</small>':'—')+'</td>'};
  // 30-nov-2026 (Gilberto): Tulijá (Salto de Agua) y Puxcatán (Macuspana) sólo a 24 h en el portal; 36 y 72 h en calibración (error alto, V111fv en prueba).
  const enCal=e=>/salto de agua|macuspana/i.test(String(e.estacion||'')),CAL='<td colspan="3" style="text-align:center;color:#6b7280;font-style:italic">En calibración</td>';
- const rows=d.estaciones.map(e=>'<tr><td><b>'+esc(e.estacion)+'</b>'+(enCal(e)?'<br><small style="color:#6b7280">Pronóstico de menor confianza</small>':'')+'</td>'+ahora(e)+['h24','h36','h72'].map(k=>enCal(e)&&k!=='h24'?CAL:'<td>'+m(e[k]?.nivel_m)+'</td><td>'+q(e[k]?.gasto_m3s)+'</td><td>'+sit(e[k]?.situacion)+'</td>').join('')+(conPico?'<td>'+(enCal(e)?'<i style="color:#6b7280">En calibración</i>':esc(e.pico||'—'))+'</td>':'')+'</tr>').join('');
+ // 30-nov-2026 (Gilberto): 'Río · estación · Gráfico': clic en el nombre abre la gráfica 0–72 h (serie central que exporta el modelo, V111gb).
+ const SER=d.series||{},serDe=e=>{if(enCal(e))return null;const n=nrm(String(e.estacion).split('·').pop());for(const [k,v] of Object.entries(SER)){const kk=nrm(k);if(kk===n||n.startsWith(kk)||kk.startsWith(n)||(kk==='pichucalco'&&n==='san joaquin'))return v}return null};
+ window.__serMR=d.estaciones.map(e=>serDe(e));window.__nomMR=d.estaciones.map(e=>String(e.estacion));window.__calcMR=d.calculado_utc;
+ const nomCel=(e,i)=>serDe(e)?'<a href="#" class="mr-graf" data-i="'+i+'" style="color:#1d4e89;text-decoration:underline" title="Ver gráfica 0–72 h">'+esc(e.estacion)+'</a> 📈':esc(e.estacion);
+ const rows=d.estaciones.map((e,i)=>'<tr><td><b>'+nomCel(e,i)+'</b>'+(enCal(e)?'<br><small style="color:#6b7280">Pronóstico de menor confianza</small>':'')+'</td>'+ahora(e)+['h24','h36','h72'].map(k=>enCal(e)&&k!=='h24'?CAL:'<td>'+m(e[k]?.nivel_m)+'</td><td>'+q(e[k]?.gasto_m3s)+'</td><td>'+sit(e[k]?.situacion)+'</td>').join('')+(conPico?'<td>'+(enCal(e)?'<i style="color:#6b7280">En calibración</i>':esc(e.pico||'—'))+'</td>':'')+'</tr>').join('');
  const alto=new Map((d.picos_sierra_alto||[]).map(p=>[p.estacion,p]));
  const picos=(d.picos_sierra||[]).map(p=>{const a=alto.get(p.estacion);return '<tr><td><b>'+esc(p.estacion)+'</b></td><td>'+q(p.gasto_m3s)+' m³/s</td><td>'+m(p.nivel_m)+'</td><td>'+esc(p.hora)+'</td>'+(alto.size?'<td>'+(a?q(a.gasto_m3s)+' m³/s · '+m(a.nivel_m)+'<br><small>'+esc(a.hora)+'</small>':'—')+'</td>':'')+'</tr>'}).join('');
  const tEc=Date.parse(ec?.intento_utc||''),noPub=Number.isFinite(tEc)&&tEc>Date.parse(d.calculado_utc||'')&&(Date.now()-tEc)<12*3600000;
@@ -86,4 +90,24 @@ async function show(){
 document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('content')?.addEventListener('app-rendered',e=>{if(e.detail?.section==='modelo')show()});
 });
+
+// Ventana con la gráfica (mismo estilo que la del modelo: escenario central, NAMO y NAME, horas H+0..H+72 con fecha)
+function svgMR(v,tit,t0){const P=v.p||[];if(P.length<2)return '<p>Sin serie.</p>';const W=760,H=260,pL=56,pR=16,pT=24,pB=46;
+ const ref=[v.namo,v.name].filter(Number.isFinite),vals=P.map(p=>p[1]),lo=Math.min(...vals,...ref),hi=Math.max(...vals,...ref),pad=Math.max(.12,(hi-lo)*.12),mn=Math.max(0,lo-pad),mx=hi+pad,sp=Math.max(.05,mx-mn);
+ const X=t=>pL+t/72*(W-pL-pR),Y=h=>H-pB-(h-mn)/sp*(H-pT-pB);let g='';
+ for(let i=0;i<5;i++){const val=mn+sp*(4-i)/4;g+='<line x1="'+pL+'" x2="'+(W-pR)+'" y1="'+Y(val)+'" y2="'+Y(val)+'" stroke="#d9e2ea"/><text x="'+(pL-8)+'" y="'+(Y(val)+4)+'" text-anchor="end" font-size="11" fill="#4b5563">'+val.toFixed(2)+'</text>'}
+ for(const t of [0,24,48,72]){const d=new Date(t0+t*3600e3),f=d.toLocaleString('es-MX',{timeZone:'America/Mexico_City',day:'2-digit',month:'2-digit',hour:'2-digit',hourCycle:'h23'}).replace(',',' ·')+'h';
+  g+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+pT+'" y2="'+(H-pB)+'" stroke="#e5ebf0"/><text x="'+X(t)+'" y="'+(H-pB+18)+'" text-anchor="middle" font-size="11">H+'+t+'</text><text x="'+X(t)+'" y="'+(H-pB+32)+'" text-anchor="middle" font-size="10" fill="#6b7280">'+f+'</text>'}
+ const rl=(val,txt,c)=>Number.isFinite(val)?'<line x1="'+pL+'" x2="'+(W-pR)+'" y1="'+Y(val)+'" y2="'+Y(val)+'" stroke="'+c+'" stroke-dasharray="6 4" stroke-width="1.6"/><text x="'+(W-pR-4)+'" y="'+(Y(val)-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="'+c+'">'+txt+' '+val.toFixed(2)+' m</text>':'';
+ g+=rl(v.namo,'NAMO','#b7791f')+rl(v.name,'NAME','#c53030');
+ g+='<polyline fill="none" stroke="#1f2937" stroke-width="2.4" points="'+P.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'"/>'+P.map(p=>'<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="2.6" fill="#1f2937"><title>H+'+p[0]+': '+p[1].toFixed(2)+' m</title></circle>').join('');
+ g+='<text x="14" y="'+(pT+(H-pT-pB)/2)+'" font-size="11" transform="rotate(-90 14 '+(pT+(H-pT-pB)/2)+')" text-anchor="middle">Nivel (m)</text>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="'+esc(tit)+'">'+g+'</svg>'}
+document.addEventListener('click',ev=>{const a=ev.target.closest('.mr-graf');if(!a)return;ev.preventDefault();const i=+a.dataset.i,v=(window.__serMR||[])[i];if(!v)return;
+ const tit=(window.__nomMR||[])[i]||v.estacion,t0=Date.parse(window.__calcMR||'')||Date.now(),vals=v.p.map(p=>p[1]);
+ let m=document.getElementById('mrGrafModal');if(!m){m=document.createElement('div');m.id='mrGrafModal';m.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px';
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.mr-cerrar'))m.remove()});document.body.appendChild(m)}
+ m.innerHTML='<div style="background:#fff;border-radius:10px;max-width:860px;width:100%;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">'+esc(tit)+' · pronóstico 0–72 h</h3><button type="button" class="mr-cerrar" style="border:0;background:#e2e8f0;border-radius:6px;padding:4px 10px;font-size:16px;cursor:pointer">✕</button></div>'+
+  '<p class="muted" style="margin:4px 0 8px"><b>Escenario central</b> · rango '+Math.min(...vals).toFixed(2)+'–'+Math.max(...vals).toFixed(2)+' m · <span style="color:#1f2937">— Escenario central</span> <span style="color:#b7791f">- - NAMO</span> <span style="color:#c53030">- - NAME</span></p>'+svgMR(v,tit,t0)+
+  '<p class="muted" style="font-size:12px;margin-top:6px">Serie central del Modelo Hidrológico AMH-TAB; los valores del cuadro pueden incluir la corrección de sesgo. Pronóstico experimental.</p></div>'});
 })();
