@@ -11,6 +11,13 @@ const active=()=>document.querySelector('#nav button.active')?.dataset.section||
 const TZ='America/Mexico_City';
 const fecha=v=>{const d=new Date(v);return Number.isFinite(+d)?d.toLocaleString('es-MX',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'s/d'};
 const num=v=>Number.isFinite(Number(v))?Number(v).toFixed(0):'—';
+// 1-dic-2026 (Gilberto): misma columna que el modelo (V105/V106k): % de la mediana con color, % del máximo y lectura.
+const cargaHtml=r=>{
+ if(r.pct_mediana==null)return '<span class="muted">sin referencia histórica en el modelo</span>';
+ const p=r.pct_mediana,c=(r.maximo_mm&&r.total_mm>=r.maximo_mm)?'#9b1c1c':p>=100?'#c2410c':p>=50?'#a16207':'#15803d';
+ const lec=String(r.lectura||'').split(' · ')[0];
+ return '<b style="color:'+c+'">'+num(p)+' % de la mediana</b>'+(r.pct_maximo!=null?' <span class="muted">· '+num(r.pct_maximo)+' % del máximo</span>':'')+(lec?'<br><span style="color:'+c+'">'+esc(lec)+'</span>':'');
+};
 const chip=mm=>{const v=Number(mm);const [t,b,c]=!(v>=0)?['s/d','#edf0f2','#5e646a']:v>=75?['Muy cargada','#fde2e2','#9a1f1f']:v>=50?['Cargada','#ffe6cc','#9a4a00']:v>=25?['Moderada','#fff4b8','#6f5b00']:v>=5?['Ligera','#e3eeff','#174a7a']:['Escasa','#f5f5f5','#6d7176'];
  return '<span class="rain-intensity" style="background:'+b+';color:'+c+'">'+t+'</span>'};
 let data=null,loadedAt=0,busy=false;
@@ -18,7 +25,7 @@ let data=null,loadedAt=0,busy=false;
 function html(d){
  const A=d.lluvia_acumulada||{},R=A.rios||[];
  const ageH=(Date.now()-Date.parse(d.calculado_utc))/3600000,vieja=Number.isFinite(ageH)&&ageH>6;
- const rows=R.map(r=>'<tr><td><b>'+esc(r.rio)+'</b></td><td>'+chip(r.pronosticada_96h_mm)+'<br><b>'+num(r.pronosticada_96h_mm)+' mm</b></td><td>'+num(r.observada_mm)+' mm<br><small class="muted">'+num(r.dias_obs)+' días</small></td><td>'+num(r.pct_mediana)+' %<br><small class="muted">de la mediana de crecidas</small></td></tr>').join('');
+ const rows=R.map(r=>'<tr><td><b>'+esc(r.rio)+'</b></td><td>'+chip(r.pronosticada_96h_mm)+'<br><b>'+num(r.pronosticada_96h_mm)+' mm</b></td><td>'+num(r.observada_mm)+' mm<br><small class="muted">'+num(r.dias_obs)+' días</small></td><td>'+cargaHtml(r)+'</td></tr>').join('');
  return '<h2>Lluvia pronosticada por cuenca · próximas 96 h</h2>'+
   '<div class="maturity-row"><span class="badge '+(vieja?'warn':'ok')+'">Corrida del modelo '+esc(fecha(d.calculado_utc))+'</span>'+(vieja?'<span class="badge warn">Más de 6 h</span>':'')+'</div>'+
   '<p>Lluvia <b>media</b> de cada cuenca que entra al modelo hidrológico para las próximas 96 h, junto a la ya caída en los últimos días (SIH-CONAGUA). La última columna compara el acumulado con la lluvia de las crecidas más grandes registradas en cada río.</p>'+
