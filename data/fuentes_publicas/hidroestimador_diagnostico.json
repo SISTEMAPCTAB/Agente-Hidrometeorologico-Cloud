@@ -1,70 +1,43 @@
 {
- "pagina": "https://smn.conagua.gob.mx/es/observando-el-tiempo/hidroestimador",
+ "pagina": "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/",
  "status": 200,
- "texto": "\n \n \n\n \n \r\n\r\n\n\t \n\t \n\t \n\t \n\t Hidroestimador \n\t \n\t \n\t \n\t \n\t \n\t \n\t \n\t \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t \njQuery(window).on('load',  function() {\n\t\t\t\tnew JCaption('img.caption');\n\t\t\t});\rjQuery(function($){ initTooltips(); $(\"body\").on(\"subform-row-add\", initTooltips); function initTooltips (event, container) { container = container || document;$(container).find(\".hasTooltip\").tooltip({\"html\": true,\"container\": \"body\"});} });\r; \n\n\t\n \n\t \n\t \n\t\t@-webkit-viewport   { width: device-width; }\n\t\t@-moz-viewport      { width: device-width; }\n\t\t@-ms-viewport       { width: device-width; }\n\t\t@-o-viewport        { width: device-width; }\n\t\t@viewport           { width: device-width; }\n\t \n\t \n\t\t// \n\t \n \n \n \n\n\n\n\n \n \n  \n  \n \n\n \n \r\n  \r\n\r\n \r\n  \r\n  \r\n\r\n \r\n  \r\n \r\n  window.dataLayer = window.dataLayer || [];\r\n  function gtag(){dataLayer.push(arguments);}\r\n  gtag('js', new Date());\r\n\r\n  gtag('config', 'G-40NBLJ6G7W');\r\n \r\n\r\n\r\n\r\n  \r\n\r\n \r\n  \r\n\r\n \r\n  \r\n\r\n\r\n\n \n\n \n\t\n\t   \n\t\t\n\t\t  \n \n \n\t\n     \n     \n         \n             \n                 \n                     Interruptor de Navegaci�n \n                      \n                      \n                       \n                  \n\t\t  \n             \n             \n                 \n                     \n                         Tr&aacute;mites \n",
+ "texto": "\" type=\"button\" class=\"btn btn-default\" onclick=\"change('seis')\">6hrs \n           24hrs \n         \n       \n       \n         \n       \n       \n         \n           Estimaci&oacute;n satelital de lluvia en mm - Hidroestimador (NOAA) \n           \n          PDF (Extenso)   -->\n             \n               \n                    L&aacute;mina Nacional \n                 \n                   0.6\n mm\n                 \n               \n               \n                    Entidad \n                    Lluvia M&aacute;xima (mm) \n                    Latitud \n                    Longitud \n                    L&aacute;mina Estatal (mm) \n               \n             \n             \n\n             \n           \n           \n       \n     \n\n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n     \n      var c =$('#conde').html();\n      listar();\n\n      function listar(){\n      tabla=$('#tbllistado').dataTable({\n        \"aProcessing\":true,\n        \"aServerSide\":true,\n        dom: 'Bfrtip',\n        buttons: [\n          {\n          extend: 'pdfHtml5',\n          customize: function(doc) {\n            doc.defaultStyle.alignment = 'center';\n            doc.styles.tableHeader.alignment = 'center';\n            //doc.styles.sorting_1.alignment = 'left';\n          },\n            text: 'PDF',\n            filename: 'EstSatLluv'+fecha,\n            message:'Estimación satelital de lluvia en mm - Hidroestimador (NOAA) \\n Lámina Nacional: '+c+ ' mm',\n            exportOptions: {\n                modifier: {\n                    page: 'current'\n                }\n            }\n          },\n          'copyHtml5',\n          'excelHtml5'\n        ],\n        \"ajax\":\n        {\n          url: 'consultaLluvia.php?op=listar',\n          type: 'get',\n          dataType: 'json',\n          error: function(e){\n            console.log(e.responseText);\n          }\n        },\n        \"bDestroy\":true,\n        \"iDisplayLength\":35,\n        \"order\": [[0, \"asc\"]]\n      }).DataTable();\n      }    \n   \n \n",
  "enlaces": [
-  "https://framework-gb.cdn.gob.mx/landing/img/lupa.png",
-  "https://smn.conagua.gob.mx/es/climatologia/pronostico-climatico/precipitacion-form",
-  "https://smn.conagua.gob.mx/es/observando-el-tiempo/hidroestimador",
-  "https://smn.conagua.gob.mx/es/observando-el-tiempo/imagenes-de-satelite",
-  "https://smn.conagua.gob.mx/es/observando-el-tiempo/imagenes-de-satelite/imagen-sobresaliente-2",
-  "https://smn.conagua.gob.mx/images/system/gobmxlogo.png",
-  "https://smn.conagua.gob.mx/images/system/icons/079.png",
-  "https://smn.conagua.gob.mx/images/system/icons/facebook.png",
-  "https://smn.conagua.gob.mx/images/system/icons/instagram.png",
-  "https://smn.conagua.gob.mx/images/system/icons/twitter.png",
-  "https://smn.conagua.gob.mx/images/system/icons/whatsapp.png",
-  "https://smn.conagua.gob.mx/images/system/icons/youtube.png",
-  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/"
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/Imagenes/hidro_24horario.png",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/bootstrap3-wysihtml5.min.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/bootstrap_3.3.7.min.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/buttons.dataTables.min.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/font-awesome.min.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/ionicons.min.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/jquery-jvectormap.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/jquery.dataTables.min.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/css/responsive.dataTables.min.css",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/1.12.4_jquery.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/1.4.2_respond.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/3.3.7_bootstrap.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/3.7.3_html5shiv.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/bootstrap3-wysihtml5.all.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/buttons.colVis.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/buttons.html5.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/dataTables.buttons.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/jquery-jvectormap-1.2.2.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/jquery-jvectormap-world-mill-en.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/jquery.dataTables.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/jszip.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/pdfmake.min.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/js/vfs_fonts.js",
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/pdfTable.php"
+ ],
+ "js_inline": [
+  "\"horario.png\"",
+  "\"Imagenes/hidro_24horario.png\""
  ],
  "archivos": {
-  "https://framework-gb.cdn.gob.mx/landing/img/lupa.png": [
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/Imagenes/hidro_24horario.png": [
    200,
    "image/png",
-   "355",
-   "Mon, 08 Apr 2019 22:55:56 GMT"
-  ],
-  "https://smn.conagua.gob.mx/images/system/gobmxlogo.png": [
-   200,
-   "image/png",
-   "9330",
-   "Sat, 01 Dec 2018 16:55:57 GMT"
-  ],
-  "https://smn.conagua.gob.mx/images/system/icons/079.png": [
-   200,
-   "image/png",
-   "3790",
-   "Fri, 12 Sep 2025 00:59:59 GMT"
-  ],
-  "https://smn.conagua.gob.mx/images/system/icons/facebook.png": [
-   200,
-   "image/png",
-   "373",
-   "Fri, 12 Sep 2025 00:59:59 GMT"
-  ],
-  "https://smn.conagua.gob.mx/images/system/icons/instagram.png": [
-   200,
-   "image/png",
-   "465",
-   "Tue, 24 Feb 2026 21:00:39 GMT"
-  ],
-  "https://smn.conagua.gob.mx/images/system/icons/twitter.png": [
-   200,
-   "image/png",
-   "1829",
-   "Fri, 12 Sep 2025 00:59:59 GMT"
-  ],
-  "https://smn.conagua.gob.mx/images/system/icons/whatsapp.png": [
-   200,
-   "image/png",
-   "2910",
-   "Fri, 12 Sep 2025 00:53:46 GMT"
-  ],
-  "https://smn.conagua.gob.mx/images/system/icons/youtube.png": [
-   200,
-   "image/png",
-   "2106",
-   "Fri, 12 Sep 2025 00:56:12 GMT"
+   "320512",
+   "Tue, 01 Dec 2026 15:20:21 GMT"
   ]
  }
 }
