@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-// Apartado "Lluvia pronosticada por cuenca" (29-nov-2026, Gilberto): sustituye a la tabla del ensamble SMN en el portal.
+// Apartado "Lluvia pronosticada por cuenca" (29-nov-2026, Gilberto): 
 // Sólo lectura de data/modelo_rubio/latest.json (lluvia_acumulada): lluvia media de cada cuenca que usa el modelo,
 // pronosticada 96 h (ECMWF IFS / WeatherNext 2 vía Earth Engine) y observada (cortes SIH). No toca el modelo.
 const SRC='../data/modelo_rubio/latest.json';
