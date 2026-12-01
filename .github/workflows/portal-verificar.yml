@@ -1,0 +1,15 @@
+name: Portal · verificar versión servida por el VPS (manual)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          B=https://modhidrologicotabrsamh.tech
+          curl -sSI "$B/" | head -15
+          curl -s "$B/?x=$RANDOM" | grep -o 'envolvente-localidades.js?v=[^"]*\|fuentes-creditos.js?v=[^"]*\|lluvia-cuenca.js?v=[^"]*'
+          curl -s "$B/envolvente-localidades.js?x=$RANDOM" | grep -o '<h2>[^<]*' | head -1
+          curl -s -o /dev/null -w "smn_ensamble %{http_code}\n" "$B/data/smn_ensamble/latest.json"
+          curl -s -o /dev/null -w "cfe_vasos %{http_code}\n" "$B/data/cfe_vasos/latest.json"
