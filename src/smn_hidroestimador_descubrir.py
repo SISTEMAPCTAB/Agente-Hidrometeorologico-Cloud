@@ -1,21 +1,15 @@
-"""Diagnóstico (1-dic-2026): qué ofrece el SMN del Hidroestimador (imágenes o datos en malla). Lista enlaces e imágenes de la página
-y prueba las rutas de archivos que encuentre (HEAD: tipo y tamaño)."""
-import re, json, requests
+"""Diagnóstico (1-dic-2026): fuentes de afectaciones 2020 que mandó Gilberto (Bienestar y RMGIR)."""
+import json, re, requests
 from pathlib import Path
-from urllib.parse import urljoin
 H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) Chrome/152'}
-U='https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/'
-out={'pagina':U}
+out={}
 try:
-    r=requests.get(U,headers=H,timeout=60);t=r.text;out['status']=r.status_code
-    i=t.lower().find('hidroestim');out['texto']=re.sub(r'<[^>]+>',' ',t[max(0,i-500):i+6000]) if i>=0 else re.sub(r'<[^>]+>',' ',t)[:4000]
-    links=set(urljoin(U,x) for x in re.findall(r'(?:href|src|data-src)=["\']([^"\']+)',t))
-    out['enlaces']=sorted(links)[:200];out['js_inline']=re.findall(r'["\'][^"\']*\.(?:png|gif|jpg|txt|csv|asc|tif|kmz|nc|grb2?|json)["\']',t)[:100]
-    pr={}
-    for l in out['enlaces'][:60]:
-        if re.search(r'\.(txt|csv|asc|tif|tiff|kmz|kml|nc|grb|grib2?|zip|dat|gif|png|jpg)(\?|$)',l,re.I):
-            try:h=requests.head(l,headers=H,timeout=30,allow_redirects=True);pr[l]=[h.status_code,h.headers.get('content-type'),h.headers.get('content-length'),h.headers.get('last-modified')]
-            except Exception as e:pr[l]=str(e)[:80]
-    out['archivos']=pr
-except Exception as e:out['error']=str(e)[:300]
+    t=requests.get('https://www.gob.mx/bienestar/prensa/censo-de-damnificados-en-tabasco',headers=H,timeout=60).text
+    out['bienestar_texto']=re.sub(r'\s+',' ',re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',t,flags=re.S))[:12000]
+    out['bienestar_enlaces']=sorted(set(x for x in re.findall(r'href="([^"]+)"',t) if re.search(r'\.(pdf|xlsx?|csv|zip)|attachment',x,re.I)))
+except Exception as e:out['bienestar_error']=str(e)
+I='b11ae483f0e6465da8fa9d16353419fd';B='https://rmgir.proyectomesoamerica.org/portal/sharing/rest/content/items/'+I
+for k,u in (('item',B+'?f=json'),('data',B+'/data?f=json')):
+    try:out['rmgir_'+k]=requests.get(u,headers=H,timeout=60).json()
+    except Exception as e:out['rmgir_'+k+'_error']=str(e)
 Path('data/fuentes_publicas/hidroestimador_diagnostico.json').write_text(json.dumps(out,ensure_ascii=False,indent=1),encoding='utf-8')
