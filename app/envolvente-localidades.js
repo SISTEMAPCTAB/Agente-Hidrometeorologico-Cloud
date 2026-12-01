@@ -14,7 +14,8 @@ async function poner(){
  try{const D=await cargar();if(!document.getElementById('zonas-root')||document.getElementById('envLocRubio'))return;
   const s=document.createElement('section');s.className='panel wide';s.id='envLocRubio';
   if(!D){s.innerHTML='<h2>Localidades que pueden afectarse · envolvente de la temporada</h2><p class="muted">Aún sin archivo.</p>'}
-  else{const L=D.localidades||[];
+  else{// 30-nov-2026 (Gilberto): orden por peor caso: primero 'dentro', luego mayor % extra de mancha, luego más habitantes
+   const L=(D.localidades||[]).slice().sort((a,b)=>(b.dentro?1:0)-(a.dentro?1:0)||((b.peor?.extra??-1)-(a.peor?.extra??-1))||((b.pob||0)-(a.pob||0)));
    s.innerHTML='<h2>Localidades que pueden afectarse · envolvente de la temporada</h2>'+
     '<p><b>'+fmt(D.n_dentro)+'</b> localidades de Tabasco dentro de la mancha ('+fmt(D.hab_dentro)+' hab., Censo 2020) y <b>'+fmt(D.n_cerca)+'</b> cerca, desde el '+esc(D.temporada_desde)+
     ', en '+fmt(D.corridas_con_localidades)+' corridas publicadas del modelo.</p>'+
