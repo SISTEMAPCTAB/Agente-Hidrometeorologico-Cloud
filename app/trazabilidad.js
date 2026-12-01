@@ -20,7 +20,7 @@
     if(t.includes('insivumeh')||t.includes('guatemala'))return ['INSIVUMEH','según boletín/producto','observado o producto oficial',cut(meta.fp)];
     if(t.includes('weatherlink')||t.includes('temperatura')||t.includes('indice de calor'))return ['WeatherLink · estaciones automáticas','tiempo real/acumulado indicado','observado',cut(meta.we)];
     if(t.includes('lluvia')||t.includes('conagua'))return ['CONAGUA / OCFS','periodo indicado','observado',cut(meta.ce)];
-    if(t.includes('hidrometr')||t.includes('presas')||t.includes('serranos')||t.includes('tulija')||t.includes('usumacinta')||panel.querySelector('table th:nth-child(3)'))return ['CONAGUA / OCFS · Agente Niveles','último corte','observado/heredado según estación',cut(meta.ne)];
+    if(t.includes('hidrometr')||t.includes('presas')||t.includes('serranos')||t.includes('tulija')||t.includes('usumacinta')||panel.querySelector('table th:nth-child(3)'))return ['CONAGUA / OCFS · Modelo Hidrológico AMH-TAB','último corte','observado/heredado según estación',cut(meta.ne)];
     return null;
   }
   function sameManagedMutation(m){
