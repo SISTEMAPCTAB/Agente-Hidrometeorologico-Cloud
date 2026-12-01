@@ -15,5 +15,5 @@ jobs:
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null; pip install requests && python src/smn_hidroestimador_descubrir.py
       - run: |
           git config user.name "agente-bot"; git config user.email "agente-bot@users.noreply.github.com"
-          git add data/fuentes_publicas/hidroestimador_diagnostico.json; git commit -m "SIH: PDFs de la portada" || exit 0
+          git add data/fuentes_publicas/afectaciones_2020; git commit -m "SIH: PDFs de la portada" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
