@@ -53,6 +53,9 @@ const REF={capas:{},datos:null};
 async function referencias(){const box=document.getElementById('zonasRef');if(!box||!map)return;
  if(!REF.datos){try{const r=await fetch('datos/referencias/referencias.json?v=3');REF.datos=r.ok?await r.json():null}catch(e){}}
  const R=REF.datos;if(!R?.capas?.length){box.style.display='none';return}REF.capas={};
+ // 1-dic-2026: orden de lectura: Villahermosa 2020, máximo histórico 2007 y después la Chontalpa
+ const ord=c=>/villahermosa/i.test(c.nombre)?(/EMS|pl[eé]iades/i.test(c.nombre)?0:1):/2007/.test(c.nombre)&&!/chontalpa/i.test(c.nombre)?2:/chontalpa/i.test(c.nombre)?(/zonas/i.test(c.nombre)?3:/2020/.test(c.nombre)?4:5):9;
+ R.capas.sort((a,b)=>ord(a)-ord(b));
  box.innerHTML='<b>Manchas de referencia (eventos pasados)</b> <span class="muted">· no son pronóstico</span><div class="zon-ref-l">'+R.capas.map(c=>'<label title="'+esc(c.fuente)+'"><input type="checkbox" data-ref="'+esc(c.id)+'"> <i style="background:'+esc(c.color)+'"></i>'+esc(c.nombre)+'</label>').join('')+'</div><small class="muted">'+esc(R.nota||'')+'</small>';
  box.querySelectorAll('input[data-ref]').forEach(inp=>inp.addEventListener('change',()=>{const c=R.capas.find(x=>x.id===inp.dataset.ref);if(!c)return;
   if(inp.checked){REF.capas[c.id]=L.imageOverlay('datos/referencias/'+c.png,c.bounds,{opacity:.8,interactive:false,className:'zonas-ov'}).addTo(map);if(capa)capa.bringToFront()}
@@ -75,10 +78,16 @@ async function capaAf(){if(!map)return;if(LOC.capaAf){map.removeLayer(LOC.capaAf
   c.push(L.circleMarker([p[0],p[1]],{radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindTooltip('<b>'+esc(e.n)+'</b> ('+esc(e.mun)+') · '+fmtN(e.pob)+' hab.<br>'+(e.cerca?'cerca':'dentro')+' · '+(t?t+' h':'ahora')+' '+esc(e.esc||'')+(e.extra!=null?' · +'+esc(e.extra)+' % de mancha':'')+(e.ref?' · '+esc(e.ref)+' '+esc(e.x)+' '+esc(e.u||'m'):'')))}
  LOC.capaAf=L.layerGroup(c).addTo(map);
  const m=document.getElementById('locAfMsg');if(m)m.textContent=c.length?c.length+' localidad(es) en este horizonte':'ninguna localidad en este horizonte'}
-function controlesLoc(){const box=document.getElementById('zonasRef');if(!box||document.getElementById('locIneg'))return;LOC.on=LOC.onAf=false;LOC.capa=LOC.capaAf=null;
- const d=document.createElement('div');d.className='zon-ref-l';d.style.marginTop='6px';
- d.innerHTML='<label><input type="checkbox" id="locIneg"> <i style="background:#ab47bc;border-radius:50%"></i>Localidades INEGI (Censo 2020)</label><label><input type="checkbox" id="locAf"> <i style="background:#dc2626;border-radius:50%"></i>Localidades que pueden afectarse (rojo dentro · naranja cerca) <small id="locAfMsg" class="muted"></small></label>';
- box.style.display='';box.appendChild(d);
+async function capaCab(){if(!map)return;if(LOC.capaCab){map.removeLayer(LOC.capaCab);LOC.capaCab=null}if(!LOC.onCab)return;
+ if(!LOC.cab){try{const r=await fetch('../data/modelo_rubio/cabeceras.json?v=1');LOC.cab=r.ok?await r.json():null}catch(e){}}if(!LOC.cab||!LOC.onCab)return;
+ const c=[];for(const [n,mun,edo,la,lo,pob] of LOC.cab.cabeceras){c.push(L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div style="width:11px;height:11px;background:#111827;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 0 2px #000"></div>',iconSize:[11,11],iconAnchor:[6,6]})})
+  .bindTooltip('<b>'+esc(n)+'</b> · cabecera de '+esc(mun)+', '+esc(edo)+'<br>'+fmtN(pob)+' habitantes · INEGI 2020'))}
+ LOC.capaCab=L.layerGroup(c).addTo(map)}
+function controlesLoc(){const box=document.getElementById('zonasRef');if(!box||document.getElementById('locIneg'))return;for(const k of ['capa','capaAf','capaCab'])if(LOC[k]&&map){try{map.removeLayer(LOC[k])}catch(e){}}LOC.on=LOC.onAf=LOC.onCab=false;LOC.capa=LOC.capaAf=LOC.capaCab=null;
+ const d=document.createElement('div');d.id='locGrupo';d.style.cssText='margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0';
+ d.innerHTML='<b>Localidades</b> <span class="muted">· INEGI, Censo 2020</span><div class="zon-ref-l"><label><input type="checkbox" id="locCab"> <i style="background:#111827;transform:rotate(45deg);border-radius:1px"></i>Cabeceras municipales</label><label><input type="checkbox" id="locIneg"> <i style="background:#ab47bc;border-radius:50%"></i>Localidades INEGI</label><label><input type="checkbox" id="locAf"> <i style="background:#dc2626;border-radius:50%"></i>Localidades que pueden afectarse (rojo dentro · naranja cerca) <small id="locAfMsg" class="muted"></small></label></div>';
+ box.style.display='';box.prepend(d);
+ d.querySelector('#locCab').addEventListener('change',e=>{LOC.onCab=e.target.checked;capaCab()});
  d.querySelector('#locIneg').addEventListener('change',e=>{LOC.on=e.target.checked;capaLoc()});
  d.querySelector('#locAf').addEventListener('change',e=>{LOC.onAf=e.target.checked;capaAf()})}
 setInterval(()=>{try{if(map&&document.getElementById('zonasRef'))controlesLoc()}catch(e){}},1500);
