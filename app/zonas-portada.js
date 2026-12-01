@@ -62,7 +62,7 @@ async function referencias(){const box=document.getElementById('zonasRef');if(!b
   else if(REF.capas[c.id]){map.removeLayer(REF.capas[c.id]);delete REF.capas[c.id]}}))}
 // 1-dic-2026 (Gilberto): opciones de localidades como en el modelo (V111aw y V111bj).
 //  - «Localidades INEGI (Censo 2020)»: Tabasco completo y, fuera de Tabasco, sólo las de riberas de los ríos de interés (V111br); tamaño por población.
-//  - «Localidades que pueden afectarse»: las que el modelo marca «dentro» (rojo) o «cerca» (naranja) en el horizonte elegido, escenario central y alto.
+//  - «Localidades con agua pronosticada en su entorno»: las que el modelo marca «dentro» (rojo) o «cerca» (naranja) en el horizonte elegido, escenario central y alto.
 const LOC={datos:null,capa:null,af:null,capaAf:null,on:false,onAf:false};
 const fmtN=n=>Number(n||0).toLocaleString('es-MX');
 async function locDatos(){if(LOC.datos)return LOC.datos;try{const r=await fetch('../data/modelo_rubio/localidades_mapa.json?v=1');LOC.datos=r.ok?await r.json():null}catch(e){}return LOC.datos}
@@ -75,7 +75,7 @@ async function capaAf(){if(!map)return;if(LOC.capaAf){map.removeLayer(LOC.capaAf
  const [A,D_]=await Promise.all([locAf(),locDatos()]);if(!A||!D_||!LOC.onAf)return;const t=D?.horizontes?.[sel]?.t??0;
  const pos=new Map(D_.puntos.map(p=>[p[5],p]));const c=[];
  for(const e of (A.lista||[]).filter(x=>x.t===t)){const p=pos.get(String(e.cve));if(!p)continue;const col=e.cerca?'#f59e0b':'#dc2626';
-  c.push(L.circleMarker([p[0],p[1]],{radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindTooltip('<b>'+esc(e.n)+'</b> ('+esc(e.mun)+') · '+fmtN(e.pob)+' hab.<br>'+(e.cerca?'cerca':'dentro')+' · '+(t?t+' h':'ahora')+' '+esc(e.esc||'')+(e.extra!=null?' · +'+esc(e.extra)+' % de mancha':'')+(e.ref?' · '+esc(e.ref)+' '+esc(e.x)+' '+esc(e.u||'m'):'')))}
+  c.push(L.circleMarker([p[0],p[1]],{radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindTooltip('<b>'+esc(e.n)+'</b> ('+esc(e.mun)+') · '+fmtN(e.pob)+' hab.<br>'+(e.cerca?'a menos de 1 km':'en la localidad')+' · '+(t?t+' h':'ahora')+' '+esc(e.esc||'')+(e.extra!=null?' · +'+esc(e.extra)+' % de mancha':'')+(e.ref?' · '+esc(e.ref)+' '+esc(e.x)+' '+esc(e.u||'m'):'')))}
  LOC.capaAf=L.layerGroup(c).addTo(map);
  const m=document.getElementById('locAfMsg');if(m)m.textContent=c.length?c.length+' localidad(es) en este horizonte':'ninguna localidad en este horizonte'}
 async function capaCab(){if(!map)return;if(LOC.capaCab){map.removeLayer(LOC.capaCab);LOC.capaCab=null}if(!LOC.onCab)return;
@@ -85,7 +85,7 @@ async function capaCab(){if(!map)return;if(LOC.capaCab){map.removeLayer(LOC.capa
  LOC.capaCab=L.layerGroup(c).addTo(map)}
 function controlesLoc(){const box=document.getElementById('zonasRef');if(!box||document.getElementById('locIneg'))return;for(const k of ['capa','capaAf','capaCab'])if(LOC[k]&&map){try{map.removeLayer(LOC[k])}catch(e){}}LOC.on=LOC.onAf=LOC.onCab=false;LOC.capa=LOC.capaAf=LOC.capaCab=null;
  const d=document.createElement('div');d.id='locGrupo';d.style.cssText='margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0';
- d.innerHTML='<b>Localidades</b> <span class="muted">· INEGI, Censo 2020</span><div class="zon-ref-l"><label><input type="checkbox" id="locCab"> <i style="background:#111827;transform:rotate(45deg);border-radius:1px"></i>Cabeceras municipales</label><label><input type="checkbox" id="locIneg"> <i style="background:#ab47bc;border-radius:50%"></i>Localidades INEGI</label><label><input type="checkbox" id="locAf"> <i style="background:#dc2626;border-radius:50%"></i>Localidades que pueden afectarse (rojo dentro · naranja cerca) <small id="locAfMsg" class="muted"></small></label></div>';
+ d.innerHTML='<b>Localidades</b> <span class="muted">· INEGI, Censo 2020</span><div class="zon-ref-l"><label><input type="checkbox" id="locCab"> <i style="background:#111827;transform:rotate(45deg);border-radius:1px"></i>Cabeceras municipales</label><label><input type="checkbox" id="locIneg"> <i style="background:#ab47bc;border-radius:50%"></i>Localidades INEGI</label><label><input type="checkbox" id="locAf"> <i style="background:#dc2626;border-radius:50%"></i>Localidades con agua pronosticada en su entorno (rojo en la localidad · naranja a menos de 1 km) <small id="locAfMsg" class="muted"></small></label></div>';
  box.style.display='';box.prepend(d);
  d.querySelector('#locCab').addEventListener('change',e=>{LOC.onCab=e.target.checked;capaCab()});
  d.querySelector('#locIneg').addEventListener('change',e=>{LOC.on=e.target.checked;capaLoc()});

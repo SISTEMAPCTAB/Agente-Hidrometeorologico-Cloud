@@ -59,7 +59,7 @@ def main():
            'corridas_con_localidades': corridas, 'n_dentro': sum(1 for e in lista if e['dentro']),
            'n_cerca': sum(1 for e in lista if not e['dentro']),
            'hab_dentro': sum(e.get('pob') or 0 for e in lista if e['dentro']),
-           'nota': 'Dentro = la mancha del nivel pronosticado cubre >= 1 % más de la localidad que con el nivel normal; cerca = >= 5 % más agua en 1 km. '
+           'nota': 'En la localidad = la mancha del nivel pronosticado cubre >= 1 % más de la localidad que con el nivel normal; a menos de 1 km = >= 5 % más agua en 1 km alrededor. '
                    'Incluye ahora y pronóstico 24-72 h (central y alto). No es un registro de afectaciones: es lo que el modelo anticipó.',
            'localidades': lista}
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

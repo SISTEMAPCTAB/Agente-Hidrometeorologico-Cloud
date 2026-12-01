@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-// Envolvente de la temporada de "Localidades que pueden afectarse" (14-nov-2026, Gilberto: "sí"). Sólo lectura de
+// Envolvente de la temporada de "Localidades con agua pronosticada en su entorno" (14-nov-2026, Gilberto: "sí"). Sólo lectura de
 // data/modelo_rubio/envolvente_localidades.json (src/envolvente_localidades.py, con las corridas que publica el modelo, V111ca).
 // Se agrega al final del apartado "Modelo Hidrológico AMH-TAB" sin tocar lo demás.
 const SRC='../data/modelo_rubio/envolvente_localidades.json';
@@ -13,14 +13,14 @@ async function poner(){
  const root=document.getElementById('zonas-root');if(!root||ocupado||document.getElementById('envLocRubio')||!root.querySelector('section'))return;ocupado=true;
  try{const D=await cargar();if(!document.getElementById('zonas-root')||document.getElementById('envLocRubio'))return;
   const s=document.createElement('section');s.className='panel wide';s.id='envLocRubio';
-  if(!D){s.innerHTML='<h2>Localidades que pueden afectarse · envolvente de la temporada</h2><p class="muted">Aún sin archivo.</p>'}
+  if(!D){s.innerHTML='<h2>Localidades con agua pronosticada en su entorno · temporada 2026</h2><p class="muted">Aún sin archivo.</p>'}
   else{// 30-nov-2026 (Gilberto): orden por peor caso: primero 'dentro', luego mayor % extra de mancha, luego más habitantes
    const L=(D.localidades||[]).slice().sort((a,b)=>(b.dentro?1:0)-(a.dentro?1:0)||((b.peor?.extra??-1)-(a.peor?.extra??-1))||((b.pob||0)-(a.pob||0)));
-   s.innerHTML='<h2>Localidades que pueden afectarse · envolvente de la temporada</h2>'+
+   s.innerHTML='<h2>Localidades con agua pronosticada en su entorno · temporada 2026</h2>'+
     '<p><b>'+fmt(D.n_dentro)+'</b> localidades de Tabasco dentro de la mancha ('+fmt(D.hab_dentro)+' hab., Censo 2020) y <b>'+fmt(D.n_cerca)+'</b> cerca, desde el '+esc(D.temporada_desde)+
     ', en '+fmt(D.corridas_con_localidades)+' corridas publicadas del modelo.</p>'+
-    (L.length?'<div class="table-wrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Localidad</th><th>Municipio</th><th>Hab.</th><th>Grado</th><th>Peor caso</th><th>Primera vez</th><th>Última vez</th><th>Corridas</th></tr></thead><tbody>'+
-     L.slice(0,500).map(e=>{const p=e.peor||{};return '<tr><td>'+esc(e.n)+'</td><td>'+esc(e.mun)+'</td><td>'+fmt(e.pob)+'</td><td>'+(e.dentro?'<b>dentro</b>':'cerca')+'</td><td><small>'+
+    (L.length?'<div class="table-wrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Localidad</th><th>Municipio</th><th>Hab.</th><th>Agua pronosticada</th><th>Peor caso</th><th>Primera vez</th><th>Última vez</th><th>Corridas</th></tr></thead><tbody>'+
+     L.slice(0,500).map(e=>{const p=e.peor||{};return '<tr><td>'+esc(e.n)+'</td><td>'+esc(e.mun)+'</td><td>'+fmt(e.pob)+'</td><td>'+(e.dentro?'<b>en la localidad</b>':'a menos de 1 km')+'</td><td><small>'+
       (p.extra!=null?'+'+esc(p.extra)+' % · ':'')+esc(p.ref||'')+' '+(p.x!=null?esc(p.x)+' '+esc(p.u||'m'):'')+' · '+(p.t?esc(p.t)+' h':'ahora')+' '+esc(p.esc||'')+'</small></td><td><small>'+fh(e.primera)+'</small></td><td><small>'+fh(e.ultima)+'</small></td><td>'+fmt(e.corridas)+'</td></tr>'}).join('')+'</tbody></table></div>'
      :'<p class="muted">Todavía ninguna corrida publicada trae localidades (la exportación del modelo empezó el 14-nov-2026).</p>')+
     '<p class="muted">'+esc(D.nota||'')+' Fuente: Modelo Hidrológico Grijalva-Usumacinta (cruce nivel → mancha de inundación por radar Sentinel-1 2015-2025 → localidades INEGI 2020).</p>'}
