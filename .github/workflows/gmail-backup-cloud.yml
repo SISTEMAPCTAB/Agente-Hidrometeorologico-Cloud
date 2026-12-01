@@ -353,60 +353,38 @@ jobs:
             echo "Sin boletín nuevo: no se recalculan gastos."
           fi
 
-      # CFE · funcionamiento de vasos (Peñitas, Juan de Grijalva, Malpaso). Paso independiente al final:
-      # si falla, no afecta niveles ni boletines. Sólo publica data/cfe_vasos (sin el Excel).
-      # Cuenta propia de CFE (secretos CFE_GMAIL_USER / CFE_GMAIL_APP_PASSWORD); si no existen, usa la cuenta del agente.
-      - name: CFE funcionamiento de vasos (Peñitas)
+      # CFE · funcionamiento de vasos (Peñitas, Juan de Grijalva, Malpaso). Paso independiente: si falla, no afecta niveles ni boletines.
+      # 1-dic-2026 (Gilberto): los datos de CFE viven SÓLO en el repositorio PRIVADO del modelo (cfe_vasos/); aquí (repositorio
+      # público) ya no se guardan. Se trae el estado y el histórico del privado, se procesa el correo y se regresa al privado.
+      # Cuenta propia de CFE (secretos CFE_GMAIL_USER / CFE_GMAIL_APP_PASSWORD); MODELO_REPO_TOKEN = token de sólo ese repositorio.
+      - name: CFE funcionamiento de vasos (Peñitas) al repositorio privado del modelo
         if: always() && steps.gmail.outputs.enabled == 'true'
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 6
         env:
           GMAIL_BACKUP_USER: ${{ secrets.CFE_GMAIL_USER || secrets.GMAIL_USER }}
           GMAIL_BACKUP_APP_PASSWORD: ${{ secrets.CFE_GMAIL_APP_PASSWORD || secrets.GMAIL_APP_PASSWORD }}
-        shell: bash
-        run: |
-          set -uo pipefail
-          pip install -q openpyxl==3.1.5
-          git fetch -q origin main && git reset -q --hard origin/main
-          python src/cfe_vasos.py
-          git config user.name "Agente Hidrometeorologico Gmail Backup"
-          git config user.email "actions@users.noreply.github.com"
-          [ -d data/cfe_vasos ] || exit 0
-          tar -cf /tmp/cfe-vasos.tar data/cfe_vasos
-          for intento in 1 2 3 4; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            tar -xf /tmp/cfe-vasos.tar
-            git add data/cfe_vasos
-            if git diff --cached --quiet; then echo "CFE vasos sin cambios."; exit 0; fi
-            git commit -q -m "CFE funcionamiento de vasos [skip ci]"
-            if git push -q origin HEAD:main; then exit 0; fi
-            sleep $((intento * 5))
-          done
-          exit 0
-
-      # 29-nov-2026 (Gilberto): los datos de CFE pasan al repositorio PRIVADO del modelo (cfe_vasos/), para dejar de publicarlos aquí.
-      # Requiere el secreto MODELO_REPO_TOKEN (token de sólo ese repositorio, Contents: read/write). Si falla, no afecta lo demás.
-      - name: CFE al repositorio privado del modelo
-        if: always() && steps.gmail.outputs.enabled == 'true'
-        continue-on-error: true
-        timeout-minutes: 3
-        env:
           TOK: ${{ secrets.MODELO_REPO_TOKEN }}
         shell: bash
         run: |
           set -uo pipefail
-          [ -n "${TOK:-}" ] || { echo "Sin MODELO_REPO_TOKEN"; exit 0; }
+          [ -n "${TOK:-}" ] || { echo "Sin MODELO_REPO_TOKEN: no se procesa CFE"; exit 0; }
+          pip install -q openpyxl==3.1.5
+          git fetch -q origin main && git reset -q --hard origin/main
+          rm -rf /tmp/mod && git clone -q --depth 1 "https://x-access-token:${TOK}@github.com/SISTEMAPCTAB/Modelo-Hidrologico-Historico.git" /tmp/mod || exit 0
+          rm -rf data/cfe_vasos && mkdir -p data/cfe_vasos && rsync -a --exclude README.md /tmp/mod/cfe_vasos/ data/cfe_vasos/
+          python src/cfe_vasos.py
           [ -f data/cfe_vasos/latest.json ] || exit 0
-          rm -rf /tmp/mod && git clone -q --depth 1 "https://x-access-token:${TOK}@github.com/SISTEMAPCTAB/modelo-hidrologico-historico.git" /tmp/mod || exit 0
           cd /tmp/mod && git config user.name "Agente Hidrometeorologico" && git config user.email "actions@users.noreply.github.com"
           for intento in 1 2 3; do
-            mkdir -p cfe_vasos && rsync -a --delete --exclude README.md "$GITHUB_WORKSPACE/data/cfe_vasos/" cfe_vasos/
+            mkdir -p cfe_vasos && rsync -a --exclude README.md "$GITHUB_WORKSPACE/data/cfe_vasos/" cfe_vasos/
             git add cfe_vasos
-            if git diff --cached --quiet; then echo "CFE sin cambios en el modelo."; exit 0; fi
+            if git diff --cached --quiet; then echo "CFE sin cambios."; break; fi
             git commit -q -m "CFE funcionamiento de vasos (desde el Agente) [skip ci]"
-            if git push -q origin HEAD:main; then echo "CFE copiado al modelo."; exit 0; fi
+            if git push -q origin HEAD:main; then echo "CFE copiado al modelo."; break; fi
             git fetch -q --depth 1 origin main && git reset -q --hard origin/main; sleep $((intento * 5))
           done
+          rm -rf "$GITHUB_WORKSPACE/data/cfe_vasos"
           exit 0
 
       # 23-oct-2026: deja vigilando Gmail (sólo asuntos de CONAGUA, cada 90 s) para lanzar esta revisión en cuanto llegue

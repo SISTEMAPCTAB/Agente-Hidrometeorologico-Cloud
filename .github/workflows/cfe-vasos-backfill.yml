@@ -18,20 +18,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - name: Recuperar reportes CFE (sólo data/cfe_vasos/historico)
+      - name: Recuperar reportes CFE (sólo cfe_vasos/historico del repositorio PRIVADO del modelo; 1-dic-2026)
         env:
           GMAIL_BACKUP_USER: ${{ secrets.CFE_GMAIL_USER || secrets.GMAIL_USER }}
           GMAIL_BACKUP_APP_PASSWORD: ${{ secrets.CFE_GMAIL_APP_PASSWORD || secrets.GMAIL_APP_PASSWORD }}
+          TOK: ${{ secrets.MODELO_REPO_TOKEN }}
         run: |
+          [ -n "${TOK:-}" ] || { echo "Sin MODELO_REPO_TOKEN"; exit 1; }
           pip install -q openpyxl==3.1.5
+          git clone -q --depth 1 "https://x-access-token:${TOK}@github.com/SISTEMAPCTAB/Modelo-Hidrologico-Historico.git" /tmp/mod
+          rm -rf data/cfe_vasos && mkdir -p data/cfe_vasos && rsync -a --exclude README.md /tmp/mod/cfe_vasos/ data/cfe_vasos/
           python src/cfe_vasos_backfill.py "${{ github.event.inputs.dias }}"
-          git config user.name "Agente Hidrometeorologico Gmail Backup"
-          git config user.email "actions@users.noreply.github.com"
-          tar -cf /tmp/h.tar data/cfe_vasos/historico
+          cd /tmp/mod && git config user.name "Agente Hidrometeorologico" && git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4; do
-            git fetch -q origin main && git reset -q --hard origin/main && tar -xf /tmp/h.tar
-            git add data/cfe_vasos/historico
+            rsync -a "$GITHUB_WORKSPACE/data/cfe_vasos/historico/" cfe_vasos/historico/
+            git add cfe_vasos/historico
             if git diff --cached --quiet; then echo sin cambios; exit 0; fi
-            git commit -q -m "CFE vasos: histórico horario recuperado [skip ci]"
-            git push -q origin HEAD:main && exit 0; sleep 5
+            git commit -q -m "CFE vasos: histórico horario recuperado (desde el Agente) [skip ci]"
+            git push -q origin HEAD:main && exit 0; git fetch -q --depth 1 origin main && git reset -q --hard origin/main; sleep 5
           done
