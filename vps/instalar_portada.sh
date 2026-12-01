@@ -56,6 +56,7 @@ $D, www.$D {
 	file_server
 	header -Server
 	header /data/* Cache-Control "no-cache"
+	header /app/* Cache-Control "no-cache"   # 1-dic-2026: que el celular no muestre una versión vieja del portal
 }
 modelo.$D {
 	import /etc/caddy/claves/modelo.caddy
