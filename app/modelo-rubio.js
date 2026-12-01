@@ -1,5 +1,5 @@
 // Portal público (Gilberto, 1-dic-2026): texto de la fuente de lluvia simplificado.
-function sinFtp(s){return String(s).replace(/ensamble\s+SMN(\s+corregido)?/gi,'pronóstico SMN')}
+function textoLluvia(s){return String(s).replace(/ensamble\s+SMN(\s+corregido)?/gi,'pronóstico SMN')}
 (()=>{
 'use strict';
 // Apartado "Modelo Hidrológico AMH-TAB": sólo lectura de data/modelo_rubio/latest.json, que publica la PC
@@ -78,11 +78,11 @@ async function show(){
  const viejo=fresh?'':'<section class="panel wide" style="border-left:6px solid #b45309;background:#fff7e6"><h2 style="color:#92400e;margin:0 0 4px">Pronóstico desactualizado'+((h=>h>=18||h<10)(+new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City',hour:'numeric',hour12:false}))?' <span style="font-weight:400;font-size:.85em">(En espera de los niveles de la mañana)</span>':'')+'</h2><p style="margin:0">La última corrida publicada es del <b>'+esc(fdate(d.calculado_utc))+'</b> (hace '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+'). Los niveles y avisos de abajo corresponden a esa corrida, no al momento actual; consulte los niveles observados en el Resumen operativo.</p></section>';
  root.innerHTML=viejo+aviso+
   '<section class="panel wide"><h2>Modelo Hidrológico AMH-TAB · pronóstico 0–72 h de todos los ríos</h2>'+
-  '<p class="muted">Corrida '+esc(d.version||'')+' · calculada '+fdate(d.calculado_utc)+' · '+estado+'<br>Lluvia futura: '+esc(sinFtp(d.lluvia_futura||'s/d'))+'</p>'+
+  '<p class="muted">Corrida '+esc(d.version||'')+' · calculada '+fdate(d.calculado_utc)+' · '+estado+'<br>Lluvia futura: '+esc(textoLluvia(d.lluvia_futura||'s/d'))+'</p>'+
   '<div class="table-wrap"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div><p class="muted">Río La Sierra en Pueblo Nuevo (Centro): ya incluye los ríos Tacotalpa (Tapijulapa), Teapa y Puyacatengo.</p></section>'+
   (picos?'<section class="panel wide"><h2>Picos esperados 0–72 h · Sierra</h2><div class="table-wrap"><table><thead><tr><th>Río · estación</th><th>Gasto pico</th><th>Nivel pico</th><th>Hora</th>'+((d.picos_sierra_alto||[]).length?'<th>Escenario alto (boletín SMN)</th>':'')+'</tr></thead><tbody>'+picos+'</tbody></table></div><p class="muted">Los picos pueden caer entre las columnas H+36 y H+72 del cuadro. Escenario alto: lluvia del boletín SMN 96 h del día convertida a su percentil 90 observado; no es el pronóstico central.</p></section>':'')+
   mal+acu+
- '<section class="panel wide"><p class="muted">'+(d.notas||[]).map(x=>esc(sinFtp(x))).join('<br>')+'<br>Gasto en m³/s.</p>'+
+ '<section class="panel wide"><p class="muted">'+(d.notas||[]).map(x=>esc(textoLluvia(x))).join('<br>')+'<br>Gasto en m³/s.</p>'+
   '<p class="muted" style="line-height:1.5"><b>Modelo Hidrológico AMH-TAB</b> — desarrollo experimental basado en antecedentes del Ma. Horacio Rubio Gutiérrez<br>'+
   '<b>Integración y desarrollo operativo:</b> Gilberto Segovia Quintero · AMH Sección Tabasco<br>'+
   '<b>Aforos, curvas escala–gasto y topografía de Gaviotas:</b> Dr. J. Enrique León Jiménez · UJAT<br>'+
