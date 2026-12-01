@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install requests playwright && python -m playwright install --with-deps chromium
-      - run: python src/weatherlink_inventario_red.py || true
+      - run: python src/weatherlink_inventario_js.py || true
       - name: Guardar
         run: |
           git config user.name "agente-bot"; git config user.email "agente-bot@users.noreply.github.com"
