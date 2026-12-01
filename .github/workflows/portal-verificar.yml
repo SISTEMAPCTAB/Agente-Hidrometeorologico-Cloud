@@ -9,7 +9,7 @@ jobs:
       - run: |
           B=https://modhidrologicotabrsamh.tech/app
           set +e
-          curl -sSI "$B/" | grep -i "cache-control\|last-modified\|HTTP"
+          curl -sSI "$B/" | grep -i "cache-control\|HTTP"; curl -sSI "$B/app.js" | grep -i cache-control; curl -sSI "https://modhidrologicotabrsamh.tech/data/modelo_rubio/latest.json" | grep -i cache-control
           curl -s "$B/?x=$RANDOM" | grep -o 'envolvente-localidades.js?v=[^"]*\|fuentes-creditos.js?v=[^"]*\|lluvia-cuenca.js?v=[^"]*'
           curl -s "$B/envolvente-localidades.js?x=$RANDOM" | grep -o '<h2>[^<]*' | head -1
           curl -s -o /dev/null -w "smn_ensamble %{http_code}\n" "https://modhidrologicotabrsamh.tech/data/smn_ensamble/latest.json"
