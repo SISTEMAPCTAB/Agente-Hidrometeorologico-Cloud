@@ -1,20 +1,13 @@
 {
- "pagina": "https://smn.conagua.gob.mx/es/14-smn-general/observando-el-tiempo/41-estimacion-de-lluvias-con-satelite-a-tiempo-real",
+ "pagina": "https://smn.conagua.gob.mx/es/observando-el-tiempo/hidroestimador",
  "status": 200,
- "texto": "ico Ambiental  \n\n \n \n Estaciones Meteorológicas Automáticas (EMA's)  \n\n \n \n Reporte Diario del Observatorio de Tacubaya  \n\n \n \n Hidroestimador  \n\n \n \n Mapa de Seguimiento Meteorológico  \n\n \n \n Cartas Meteorológicas  \n\n \n \n Trayectoria de Ceniza Volcánica  \n\n \n \n  \n \n  \n \n \n Contacto  \n\n \n \n \n\r\n\t\t \r\n\r\n\t \r\n \r\n \r\n\t\t  \n\t\t   \n\t\t  \n\t\t\t  \n\t \n\t \n\t\t\t \n\t \n\t\t\t\t\t \n\t\t\t\t\t\t\t\t        \r\n     \r\n        /*//SE COMENTA FANTASMA\r\n        jQuery(document).ready(function () {\r\n            //Obtener cookie\r\n            var cookie = getCookie(\"smn_fantasma\");\r\n\r\n            //Validar si no ha caducado\r\n            if (cookie == \"\") {\r\n                setCookie(\"smn_fantasma\", \"1\", 0.083);\r\n                //Aparecer el fantasma\r\n                jQuery(\"#fantasma, #fantasma_aviso\").fadeIn(\"slow\");\r\n                setInterval(function () {\r\n                    jQuery(\"#fantasma, #fantasma_aviso\").fadeOut(\"slow\");\r\n\r\n                }, );\r\n                //Cerrar fantasma     \r\n                jQuery(\"#fantasma, #cerrar_fantasma\").click(function () {\r\n                    jQuery(\"#fantasma, #fantasma_aviso\").fadeOut(\"slow\");\r\n                });\r\n            }\r\n        });\r\n        */\r\n     \r\n     \r\n     \r\n     \r\n         Cerrar (X)  \r\n         \r\n\r\n             \r\n             \" // header; ?> \" -->\r\n\r\n              Lluvias muy fuertes con puntuales intensas (75 a 150 mm): Baja California (norte y centro).\r\nPosible caída de nieve o aguanieve: sierras de Baja California.\r\n              \r\n\r\n                Viento de 40 a 60 km/h con rachas de 70 a 90 km/h: Baja California y Sonora.\r\nViento de 30 a 50 km/h con rachas de 60 a 80 km/h: Baja California Sur y Chihuahua; y ...\r\n             \r\n         \r\n\r\n     \r\n     \r\n     \r\n\r\n         \r\n         \" // header; ?> \" -->\r\n\r\n          Lluvias muy fuertes con puntuales intensas (75 a 150 mm): Baja California (norte y centro).\r\nPosible caída de nieve o aguanieve: sierras de Baja California.\r\n          \r\n\r\n            Viento de 40 a 60 km/h con rachas de 70 a 90 km/h: Baja California y Sonora.\r\nViento de 30 a 50 km/h con rachas de 60 a 80 km/h: Baja California Sur y Chihuahua; y ...\r\n         \r\n     \r\n      \n\n \n\t #iframeAlerta, /* si usas ID */\r\n.alertaIframe {\r\n  width: 100%;\r\n  height: 95px;\r\n  border: none;\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n/* Para celulares (ancho máximo 768px) */\r\n@media (max-width: 768px) {\r\n  #iframeAlerta,\r\n  .alertaIframe {\r\n    height: 79px;  /* o el tamaño que desees, ej: 50px, 40px */\r\n    /* Opcional: escala reducida con transform (no recomendado si hay contenido interactivo) */\r\n    /* transform: scale(0.8); */\r\n  }\r\n} \r\n\r\n   \n      \n\n \n\t \r\n \n \r\n\r\n\r\n \r\n  .cintillo{\r\n\t/* margin-top: 7px;\r\n    margin-bottom: -5px;\r\n    border-width: 2px; */\r\n    text-align: center;\r\n    background-color: #fcf8e3;\r\n    border: 1px solid #faebcc;\r\n    border-radius: 4px;\r\n    /* padding-top: 5px; */\r\n    padding: 5px;\r\n    margin: 1px 3px 0px 4px;\r\n}\r\n  }\r\n \r\n \r\n  \twindow.onload = function(){\r\n      find_data();\r\n    } \r\n\r\n  \r\n\tfunction find_data() {\r\n      \t//alert(\"rady function!\");\r\n        // 1. Create XHR instance - Start\r\n        var xhr;\r\n        if (window.XMLHttpRequest) {\r\n            xhr = new XMLHttpRequest();\r\n        }\r\n    \r\n        else if (window.ActiveXObject) {\r\n            xhr = new ActiveXObject(\"Msxml2.XMLHTTP\");\r\n        }\r\n    \r\n        else {\r\n            throw new Error(\"Ajax is not supported by this browser\");\r\n        }\r\n    \r\n            \r\n        // 2. Define what to do when XH",
+ "texto": "\n \n \n\n \n \r\n\r\n\n\t \n\t \n\t \n\t \n\t Hidroestimador \n\t \n\t \n\t \n\t \n\t \n\t \n\t \n\t \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t  \n\t \njQuery(window).on('load',  function() {\n\t\t\t\tnew JCaption('img.caption');\n\t\t\t});\rjQuery(function($){ initTooltips(); $(\"body\").on(\"subform-row-add\", initTooltips); function initTooltips (event, container) { container = container || document;$(container).find(\".hasTooltip\").tooltip({\"html\": true,\"container\": \"body\"});} });\r; \n\n\t\n \n\t \n\t \n\t\t@-webkit-viewport   { width: device-width; }\n\t\t@-moz-viewport      { width: device-width; }\n\t\t@-ms-viewport       { width: device-width; }\n\t\t@-o-viewport        { width: device-width; }\n\t\t@viewport           { width: device-width; }\n\t \n\t \n\t\t// \n\t \n \n \n \n\n\n\n\n \n \n  \n  \n \n\n \n \r\n  \r\n\r\n \r\n  \r\n  \r\n\r\n \r\n  \r\n \r\n  window.dataLayer = window.dataLayer || [];\r\n  function gtag(){dataLayer.push(arguments);}\r\n  gtag('js', new Date());\r\n\r\n  gtag('config', 'G-40NBLJ6G7W');\r\n \r\n\r\n\r\n\r\n  \r\n\r\n \r\n  \r\n\r\n \r\n  \r\n\r\n\r\n\n \n\n \n\t\n\t   \n\t\t\n\t\t  \n \n \n\t\n     \n     \n         \n             \n                 \n                     Interruptor de Navegaci�n \n                      \n                      \n                       \n                  \n\t\t  \n             \n             \n                 \n                     \n                         Tr&aacute;mites \n",
  "enlaces": [
   "https://framework-gb.cdn.gob.mx/landing/img/lupa.png",
-  "https://smn.conagua.gob.mx/es/14-smn-general/observando-el-tiempo/41-estimacion-de-lluvias-con-satelite-a-tiempo-real",
-  "https://smn.conagua.gob.mx/es/ciclones-tropicales/lluvias-asociadas-a-ciclones-tropicales",
   "https://smn.conagua.gob.mx/es/climatologia/pronostico-climatico/precipitacion-form",
-  "https://smn.conagua.gob.mx/es/climatologia/temperaturas-y-lluvias/mapas-diarios-de-temperatura-y-lluvia",
-  "https://smn.conagua.gob.mx/es/climatologia/temperaturas-y-lluvias/resumenes-mensuales-de-temperaturas-y-lluvias",
   "https://smn.conagua.gob.mx/es/observando-el-tiempo/hidroestimador",
   "https://smn.conagua.gob.mx/es/observando-el-tiempo/imagenes-de-satelite",
   "https://smn.conagua.gob.mx/es/observando-el-tiempo/imagenes-de-satelite/imagen-sobresaliente-2",
-  "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/informe-meteorologico-especial-de-lluvias",
-  "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/reporte-de-lluvia-acumulada-de-tres-dias",
-  "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/reporte-de-lluvias-acumuladas-a-cinco-dias",
   "https://smn.conagua.gob.mx/images/system/gobmxlogo.png",
   "https://smn.conagua.gob.mx/images/system/icons/079.png",
   "https://smn.conagua.gob.mx/images/system/icons/facebook.png",
@@ -22,10 +15,7 @@
   "https://smn.conagua.gob.mx/images/system/icons/twitter.png",
   "https://smn.conagua.gob.mx/images/system/icons/whatsapp.png",
   "https://smn.conagua.gob.mx/images/system/icons/youtube.png",
-  "https://smn.conagua.gob.mx/media/com_visforms/img/icoAvisos.png",
-  "https://smn.conagua.gob.mx/media/com_visforms/img/icoNoticias2.png",
-  "https://smn.conagua.gob.mx/media/com_visforms/img/vineta-ver-mas-comunicados.png",
-  "https://smn.conagua.gob.mx/tools/IMG/IconVideo.png"
+  "https://smn.conagua.gob.mx/tools/GUI/modelos/hidroestimador/"
  ],
  "archivos": {
   "https://framework-gb.cdn.gob.mx/landing/img/lupa.png": [
@@ -50,55 +40,31 @@
    200,
    "image/png",
    "373",
-   "Thu, 11 Sep 2025 23:08:54 GMT"
+   "Fri, 12 Sep 2025 00:59:59 GMT"
   ],
   "https://smn.conagua.gob.mx/images/system/icons/instagram.png": [
    200,
    "image/png",
    "465",
-   "Tue, 24 Feb 2026 20:58:02 GMT"
+   "Tue, 24 Feb 2026 21:00:39 GMT"
   ],
   "https://smn.conagua.gob.mx/images/system/icons/twitter.png": [
    200,
    "image/png",
    "1829",
-   "Fri, 12 Sep 2025 00:56:12 GMT"
+   "Fri, 12 Sep 2025 00:59:59 GMT"
   ],
   "https://smn.conagua.gob.mx/images/system/icons/whatsapp.png": [
    200,
    "image/png",
    "2910",
-   "Fri, 12 Sep 2025 00:59:59 GMT"
+   "Fri, 12 Sep 2025 00:53:46 GMT"
   ],
   "https://smn.conagua.gob.mx/images/system/icons/youtube.png": [
    200,
    "image/png",
    "2106",
-   "Fri, 12 Sep 2025 00:53:46 GMT"
-  ],
-  "https://smn.conagua.gob.mx/media/com_visforms/img/icoAvisos.png": [
-   200,
-   "image/png",
-   "766",
-   "Mon, 02 Mar 2015 17:27:58 GMT"
-  ],
-  "https://smn.conagua.gob.mx/media/com_visforms/img/icoNoticias2.png": [
-   200,
-   "image/png",
-   "1696",
-   "Mon, 02 Mar 2015 17:27:58 GMT"
-  ],
-  "https://smn.conagua.gob.mx/media/com_visforms/img/vineta-ver-mas-comunicados.png": [
-   200,
-   "image/png",
-   "1282",
-   "Mon, 02 Mar 2015 17:27:58 GMT"
-  ],
-  "https://smn.conagua.gob.mx/tools/IMG/IconVideo.png": [
-   200,
-   "image/png",
-   "783",
-   "Mon, 01 Jun 2026 18:35:30 GMT"
+   "Fri, 12 Sep 2025 00:56:12 GMT"
   ]
  }
 }
