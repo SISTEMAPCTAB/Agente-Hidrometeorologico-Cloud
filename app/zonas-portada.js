@@ -83,9 +83,12 @@ async function capaAf(){if(!map)return;if(LOC.capaAf){map.removeLayer(LOC.capaAf
  LOC.capaAf=L.layerGroup(c).addTo(map);
  const m=document.getElementById('locAfMsg');if(m)m.textContent=c.length?c.length+' localidad(es) en este horizonte':'ninguna localidad en este horizonte'}
 async function capaCab(){if(!map)return;if(LOC.capaCab){map.removeLayer(LOC.capaCab);LOC.capaCab=null}if(!LOC.onCab)return;
- if(!LOC.cab){try{const r=await fetch('../data/modelo_rubio/cabeceras.json?v=1');LOC.cab=r.ok?await r.json():null}catch(e){}}if(!LOC.cab||!LOC.onCab)return;
+ if(!LOC.cab){try{const r=await fetch('../data/modelo_rubio/cabeceras.json?v=2');LOC.cab=r.ok?await r.json():null}catch(e){}}if(!LOC.cab||!LOC.onCab)return;
  const c=[];for(const [n,mun,edo,la,lo,pob] of LOC.cab.cabeceras){c.push(L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div style="width:11px;height:11px;background:#111827;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 0 2px #000"></div>',iconSize:[11,11],iconAnchor:[6,6]})})
   .bindTooltip('<b>'+esc(n)+'</b> · cabecera de '+esc(mun)+', '+esc(edo)+'<br>'+fmtN(pob)+' habitantes · INEGI 2020'))}
+ // 1-dic-2026 (Gilberto): también el contorno urbano de cada cabecera (INEGI, Marco Geoestadístico 2020)
+ if(LOC.cab.contornos)c.unshift(L.geoJSON(LOC.cab.contornos,{style:{color:'#111827',weight:1.6,fillColor:'#fbbf24',fillOpacity:.18},
+  onEachFeature:(f,l)=>l.bindTooltip('<b>'+esc(f.properties.n)+'</b> · cabecera de '+esc(f.properties.mun||'')+'<br>'+fmtN(f.properties.pob)+' habitantes · INEGI 2020')}));
  LOC.capaCab=L.layerGroup(c).addTo(map)}
 function controlesLoc(){const box=document.getElementById('zonasRef');if(!box||document.getElementById('locIneg'))return;for(const k of ['capa','capaAf','capaCab'])if(LOC[k]&&map){try{map.removeLayer(LOC[k])}catch(e){}}LOC.on=LOC.onAf=LOC.onCab=false;LOC.capa=LOC.capaAf=LOC.capaCab=null;
  const col=document.getElementById('locCol');if(!col)return;const d=col;d.id='locCol';
