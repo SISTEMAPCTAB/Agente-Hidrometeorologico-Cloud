@@ -57,5 +57,31 @@ async function referencias(){const box=document.getElementById('zonasRef');if(!b
  box.querySelectorAll('input[data-ref]').forEach(inp=>inp.addEventListener('change',()=>{const c=R.capas.find(x=>x.id===inp.dataset.ref);if(!c)return;
   if(inp.checked){REF.capas[c.id]=L.imageOverlay('datos/referencias/'+c.png,c.bounds,{opacity:.8,interactive:false,className:'zonas-ov'}).addTo(map);if(capa)capa.bringToFront()}
   else if(REF.capas[c.id]){map.removeLayer(REF.capas[c.id]);delete REF.capas[c.id]}}))}
+// 1-dic-2026 (Gilberto): opciones de localidades como en el modelo (V111aw y V111bj).
+//  - «Localidades INEGI (Censo 2020)»: Tabasco completo y, fuera de Tabasco, sólo las de riberas de los ríos de interés (V111br); tamaño por población.
+//  - «Localidades que pueden afectarse»: las que el modelo marca «dentro» (rojo) o «cerca» (naranja) en el horizonte elegido, escenario central y alto.
+const LOC={datos:null,capa:null,af:null,capaAf:null,on:false,onAf:false};
+const fmtN=n=>Number(n||0).toLocaleString('es-MX');
+async function locDatos(){if(LOC.datos)return LOC.datos;try{const r=await fetch('../data/modelo_rubio/localidades_mapa.json?v=1');LOC.datos=r.ok?await r.json():null}catch(e){}return LOC.datos}
+async function locAf(){try{const r=await fetch('../data/modelo_rubio/latest.json?v='+Date.now(),{cache:'no-store'});const d=r.ok?await r.json():null;LOC.af=d?.localidades_v111bj||null}catch(e){}return LOC.af}
+async function capaLoc(){if(!map)return;if(LOC.capa){map.removeLayer(LOC.capa);LOC.capa=null}if(!LOC.on)return;const D_=await locDatos();if(!D_||!LOC.on)return;
+ const r=L.canvas({padding:.3}),c=[];for(const [la,lo,pob,n,mun] of D_.puntos){const rad=pob>=10000?6:pob>=2500?4.5:pob>=500?3:2;
+  c.push(L.circleMarker([la,lo],{renderer:r,radius:rad,color:'#4a148c',weight:pob>=2500?1:.5,fillColor:pob>=2500?'#ab47bc':'#e1bee7',fillOpacity:.9}).bindTooltip('<b>'+esc(n)+'</b> ('+esc(mun)+')<br>'+fmtN(pob)+' habitantes · INEGI 2020'))}
+ LOC.capa=L.layerGroup(c).addTo(map)}
+async function capaAf(){if(!map)return;if(LOC.capaAf){map.removeLayer(LOC.capaAf);LOC.capaAf=null}if(!LOC.onAf)return;
+ const [A,D_]=await Promise.all([locAf(),locDatos()]);if(!A||!D_||!LOC.onAf)return;const t=D?.horizontes?.[sel]?.t??0;
+ const pos=new Map(D_.puntos.map(p=>[p[5],p]));const c=[];
+ for(const e of (A.lista||[]).filter(x=>x.t===t)){const p=pos.get(String(e.cve));if(!p)continue;const col=e.cerca?'#f59e0b':'#dc2626';
+  c.push(L.circleMarker([p[0],p[1]],{radius:7,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).bindTooltip('<b>'+esc(e.n)+'</b> ('+esc(e.mun)+') · '+fmtN(e.pob)+' hab.<br>'+(e.cerca?'cerca':'dentro')+' · '+(t?t+' h':'ahora')+' '+esc(e.esc||'')+(e.extra!=null?' · +'+esc(e.extra)+' % de mancha':'')+(e.ref?' · '+esc(e.ref)+' '+esc(e.x)+' '+esc(e.u||'m'):'')))}
+ LOC.capaAf=L.layerGroup(c).addTo(map);
+ const m=document.getElementById('locAfMsg');if(m)m.textContent=c.length?c.length+' localidad(es) en este horizonte':'ninguna localidad en este horizonte'}
+function controlesLoc(){const box=document.getElementById('zonasRef');if(!box||document.getElementById('locIneg'))return;LOC.on=LOC.onAf=false;LOC.capa=LOC.capaAf=null;
+ const d=document.createElement('div');d.className='zon-ref-l';d.style.marginTop='6px';
+ d.innerHTML='<label><input type="checkbox" id="locIneg"> <i style="background:#ab47bc;border-radius:50%"></i>Localidades INEGI (Censo 2020)</label><label><input type="checkbox" id="locAf"> <i style="background:#dc2626;border-radius:50%"></i>Localidades que pueden afectarse (rojo dentro · naranja cerca) <small id="locAfMsg" class="muted"></small></label>';
+ box.style.display='';box.appendChild(d);
+ d.querySelector('#locIneg').addEventListener('change',e=>{LOC.on=e.target.checked;capaLoc()});
+ d.querySelector('#locAf').addEventListener('change',e=>{LOC.onAf=e.target.checked;capaAf()})}
+setInterval(()=>{try{if(map&&document.getElementById('zonasRef'))controlesLoc()}catch(e){}},1500);
+document.addEventListener('click',e=>{if(e.target.closest('.zon-h')&&LOC.onAf)setTimeout(capaAf,300)});
 window.addEventListener('zonas-root',mostrar);
 })();
