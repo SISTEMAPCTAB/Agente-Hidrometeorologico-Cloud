@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install requests && python src/sih_descubrir_pdfs.py
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null; pip install requests && python src/sih_descubrir_pdfs.py
       - run: |
           git config user.name "agente-bot"; git config user.email "agente-bot@users.noreply.github.com"
           git add data/sih_lluvia/descubrir_pdfs.json; git commit -m "SIH: PDFs de la portada" || exit 0

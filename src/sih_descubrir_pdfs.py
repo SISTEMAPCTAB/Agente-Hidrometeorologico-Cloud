@@ -1,17 +1,12 @@
-"""Lista los PDF que enlaza la portada del SIH (1-dic-2026: reportes de lluvia de 6, 13, 18 y 21 h). Sólo diagnóstico."""
-import re, json, requests
+"""Descarga 'Datos Horarios de Precipitacion.pdf' del SIH (reportes 8:00 -> 6, 13, 18 y 21 h) y guarda texto de muestra. Diagnóstico."""
+import json, requests, subprocess
 from pathlib import Path
 H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) Chrome/152'}
-out={}
-for u in ['https://sih.conagua.gob.mx/','https://sih.conagua.gob.mx/index.html']:
-    try:
-        t=requests.get(u,headers=H,timeout=60).text
-        out[u]=sorted(set(re.findall(r'(?:href|src)=["\']([^"\']+\.pdf[^"\']*)',t,re.I)))
-        i=t.find('Productos generados');out[u+'#fragmento']=re.sub(r'\s+',' ',t[i:i+4000]) if i>=0 else None
-    except Exception as e:out[u]=str(e)
-for f in ['precipitacion6horas','precipitacion13horas','precipitacion18horas','precipitacion21horas','precipitacionacumulada','precipitacion']:
-    u=f'https://sih.conagua.gob.mx/docs/{f}.pdf'
-    try:r=requests.head(u,headers=H,timeout=30,allow_redirects=True);out[u]=[r.status_code,r.headers.get('content-type'),r.headers.get('last-modified')]
-    except Exception as e:out[u]=str(e)
+u='https://sih.conagua.gob.mx/docs/Datos%20Horarios%20de%20Precipitacion.pdf'
+r=requests.get(u,headers=H,timeout=90);Path('/tmp/h.pdf').write_bytes(r.content)
+t=subprocess.run(['pdftotext','-layout','/tmp/h.pdf','-'],capture_output=True,text=True).stdout
+lin=t.splitlines()
+tab=[l for l in lin if 'Tabasco' in l or 'TAB' in l][:40]
+out={'status':r.status_code,'bytes':len(r.content),'last_modified':r.headers.get('last-modified'),'paginas_texto':len(t),
+ 'inicio':'\n'.join(lin[:60]),'tabasco':tab,'chiapas':[l for l in lin if 'Chiapas' in l or 'CHIS' in l][:15]}
 Path('data/sih_lluvia/descubrir_pdfs.json').write_text(json.dumps(out,ensure_ascii=False,indent=1),encoding='utf-8')
-print(json.dumps(out,ensure_ascii=False)[:4000])
