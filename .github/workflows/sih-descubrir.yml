@@ -15,5 +15,5 @@ jobs:
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null; pip install requests && python src/sih_descubrir_pdfs.py
       - run: |
           git config user.name "agente-bot"; git config user.email "agente-bot@users.noreply.github.com"
-          git add data/sih_lluvia/descubrir_pdfs.json; git commit -m "SIH: PDFs de la portada" || exit 0
+          git add data/sih_lluvia/umbrales_12h_sih_2023.json; git commit -m "SIH: PDFs de la portada" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
