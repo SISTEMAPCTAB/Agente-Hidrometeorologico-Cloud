@@ -39,6 +39,7 @@ def main():
             'month_mm':0.0,'year_mm':0.0,'month_key':now.astimezone(MX_TZ).strftime('%Y-%m'),'year_key':now.astimezone(MX_TZ).strftime('%Y')
         })
         item={'nombre':s['nombre'],'ubicacion':s['ubicacion'],'uuid':uid,'grupo':s['grupo']}
+        if s.get('en_prueba'):item['en_prueba']=s['en_prueba']   # 30-nov-2026: estaciones nuevas en revisión; no entran a isoyetas ni avisos
         try:
             obs=fetch_station(s);item.update(obs)
             item.update(temp_diaria.actualizar(st,obs,now,MX_TZ))   # 24-nov-2026: máx/mín del día (Modelo V111fd)
