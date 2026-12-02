@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-02T11:32:26.295285-06:00",
+  "run_local": "2026-12-02T12:13:30.422744-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-02T10:00:00-06:00",
-  "messages_scanned": 28,
-  "levels_processed_now": 0,
+  "messages_scanned": 29,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 20,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (34 correos)",
-  "max_uid_asunto": 68229,
+  "busqueda": "por asunto (35 correos)",
+  "max_uid_asunto": 68235,
   "asuntos_locales_adicionales": 10,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68235",
+      "fecha": "2026-12-02T12:12",
+      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 12:00 HRS",
+      "pdf": [
+        "Niveles del 02 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68229",
       "fecha": "2026-12-02T10:24",
@@ -207,14 +215,14 @@
       "pdf": [
         "Boletin del 30 de Noviembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "68065",
-      "fecha": "2026-11-29T17:50",
-      "asunto": "SE ENVÍA REPORTE DE NIVELES DE LAS 18:00 HORAS",
-      "pdf": [
-        "Niveles del 29 de Noviembre del 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-02T12:00:00-06:00",
+    "corte": "2026-12-02T12:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
