@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-02T15:26:53.455401-06:00",
+  "run_local": "2026-12-02T16:18:54.654604-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-02T14:00:00-06:00",
   "messages_scanned": 28,
-  "levels_processed_now": 0,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 20,
+  "pdfs_skipped_duplicate_content": 19,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (36 correos)",
-  "max_uid_asunto": 68243,
+  "busqueda": "por asunto (37 correos)",
+  "max_uid_asunto": 68248,
   "asuntos_locales_adicionales": 10,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68248",
+      "fecha": "2026-12-02T16:17",
+      "asunto": "Se envía Informe de Niveles de 16 hrs",
+      "pdf": [
+        "Niveles del 02 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68243",
       "fecha": "2026-12-02T14:15",
@@ -207,14 +215,14 @@
       "pdf": [
         "Niveles del 30 de Noviembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "68098",
-      "fecha": "2026-11-30T10:17",
-      "asunto": "Boletín Hidrométrico, Climatológico y de Presas 30-11-2026",
-      "pdf": [
-        "Boletin 30-11-2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-02T16:00:00-06:00",
+    "corte": "2026-12-02T16:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
