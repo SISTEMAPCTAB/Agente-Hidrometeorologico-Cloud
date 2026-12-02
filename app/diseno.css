@@ -79,3 +79,7 @@ body.ui-map main{max-width:none!important;width:100%;padding-left:12px;padding-r
  .topbar h1,#pageTitle{font-size:24px!important;line-height:1.15!important}
  #pageSubtitle{display:none}
 }
+
+/* 1-dic-2026 (Gilberto): en iPhone Safari agrandaba el texto de las tablas anchas (lectura de la lluvia acumulada). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.celda-lectura{font-size:.88em;line-height:1.35;min-width:16em;max-width:26em;white-space:normal}

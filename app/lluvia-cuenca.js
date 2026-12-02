@@ -25,7 +25,7 @@ let data=null,loadedAt=0,busy=false;
 function html(d){
  const A=d.lluvia_acumulada||{},R=A.rios||[];
  const ageH=(Date.now()-Date.parse(d.calculado_utc))/3600000,vieja=Number.isFinite(ageH)&&ageH>6;
- const rows=R.map(r=>'<tr><td><b>'+esc(r.rio)+'</b></td><td>'+chip(r.pronosticada_96h_mm)+'<br><b>'+num(r.pronosticada_96h_mm)+' mm</b></td><td>'+num(r.observada_mm)+' mm<br><small class="muted">'+num(r.dias_obs)+' días</small></td><td>'+cargaHtml(r)+'</td></tr>').join('');
+ const rows=R.map(r=>'<tr><td><b>'+esc(r.rio)+'</b></td><td>'+chip(r.pronosticada_96h_mm)+'<br><b>'+num(r.pronosticada_96h_mm)+' mm</b></td><td>'+num(r.observada_mm)+' mm<br><small class="muted">'+num(r.dias_obs)+' días</small></td><td class="celda-lectura">'+cargaHtml(r)+'</td></tr>').join('');
  return '<h2>Lluvia pronosticada por cuenca · próximas 96 h</h2>'+
   '<div class="maturity-row"><span class="badge '+(vieja?'warn':'ok')+'">Corrida del modelo '+esc(fecha(d.calculado_utc))+'</span>'+(vieja?'<span class="badge warn">Más de 6 h</span>':'')+'</div>'+
   '<p>Lluvia <b>media</b> de cada cuenca que entra al modelo hidrológico para las próximas 96 h, junto a la ya caída en los últimos días (SIH-CONAGUA). La última columna compara el acumulado con la lluvia de las crecidas más grandes registradas en cada río.</p>'+
