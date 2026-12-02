@@ -10,8 +10,9 @@ function t2mV111ao(){if(Z111ao.doc&&Date.now()-Z111ao.t<1800000)return Promise.r
   if(!d?.pasos?.length){Z111ao.doc=null;return null}
   const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer)};
   const ahora=Date.now();let best=null;for(const p of d.pasos){const dt=Math.abs(Date.parse(p.valido_utc)-ahora);if(!best||dt<best.dt)best={p,dt}}
-  if(best.dt>6*3600000){Z111ao.doc=null;return null}
-  d._t=dec(best.p.t);d._valido=best.p.valido_utc;Z111ao.doc=d;Z111ao.t=Date.now();return d})}
+  // 2-dic-2026: si el paso más cercano está lejos (corrida incompleta) se sigue usando para el pronóstico, pero sin corregir con lo observado.
+  if(best.dt>6*3600000&&!d.pasos.some(p=>Date.parse(p.valido_utc)>ahora)){Z111ao.doc=null;return null}
+  d._lejos=best.dt>6*3600000;d._t=dec(best.p.t);d._valido=best.p.valido_utc;Z111ao.doc=d;Z111ao.t=Date.now();return d})}
 function bilV111ao(a,la,lo){const d=Z111ao.doc,[W,S,E,N]=d.marco,x=(lo-W)/d.paso-.5,y=(N-la)/d.paso-.5,j=Math.floor(x),i=Math.floor(y),fx=x-j,fy=y-i;
  let s=0,w=0;for(const [di,dj,ww] of [[0,0,(1-fx)*(1-fy)],[0,1,fx*(1-fy)],[1,0,(1-fx)*fy],[1,1,fx*fy]]){const ii=Math.min(d.ny-1,Math.max(0,i+di)),jj=Math.min(d.nx-1,Math.max(0,j+dj)),v=a[ii*d.nx+jj];
   if(v!==-9999&&ww>0){s+=ww*v/10;w+=ww}}return w>0?s/w:null}const TEMP_V111fd={activo:true,datos:'datos/temperatura_records_v111fd.js',boletin:BASE+'/data/niveles/Clima_CONAGUA/ultimo_corte.json',bol:null,t:0};
@@ -48,7 +49,7 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
   try{const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Int16Array(u.buffer)};
    const esc10=Number(d.escala)||10,ahora=Date.now();let mx=null,mn=null,tmx=null,tmn=null;
    const cur=bilV111ao(d._t,la,lo),   // V111ff: bilV111ao ya devuelve °C (antes se dividía otra vez entre 10: mínimas de 2 °C)
-   sesgo=Number.isFinite(obsNow)&&Number.isFinite(cur)?Math.max(-4,Math.min(4,obsNow-cur)):0;
+   sesgo=!d._lejos&&Number.isFinite(obsNow)&&Number.isFinite(cur)?Math.max(-4,Math.min(4,obsNow-cur)):0;
    for(const p of d.pasos){const t=Date.parse(p.valido_utc);if(t<=ahora)continue;const v0=bilV111ao(dec(p.t),la,lo),v=v0===null?NaN:v0+sesgo;if(!Number.isFinite(v)||v<-50)continue;
     if(mx===null||v>mx){mx=v;tmx=t}if(mn===null||v<mn){mn=v;tmn=t}}
    return mx===null?null:{mx,tmx,mn,tmn,hasta:Date.parse(d.pasos[d.pasos.length-1].valido_utc)}}catch(e){return null}}
