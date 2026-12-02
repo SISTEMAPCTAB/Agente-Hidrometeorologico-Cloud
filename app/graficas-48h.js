@@ -109,6 +109,9 @@
     stage.style.cssText='position:fixed;left:0;top:0;z-index:-99999;pointer-events:none;overflow:visible;max-width:none;background:#fff;padding:12px;width:'+width+'px';
     const clone=table.cloneNode(true);
     clone.style.width='100%';clone.style.maxWidth='none';
+    // V111gg (2-dic-2026): en iPhone html2canvas no dibuja con la fuente del sistema (system-ui/-apple-system) y mide con otra: salían huecos
+    // como "17.1  °C", "(1997 )" o "12 :00". En la imagen se usa una fuente que existe igual en pantalla y en el lienzo.
+    stage.style.fontFamily=clone.style.fontFamily='"Helvetica Neue",Helvetica,Arial,sans-serif';
     stage.appendChild(clone);document.body.appendChild(stage);
     return window.html2canvas(stage,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false,
       width:stage.scrollWidth,height:stage.scrollHeight,windowWidth:Math.max(window.innerWidth,stage.scrollWidth+30)})
