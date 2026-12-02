@@ -60,7 +60,9 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
   const filas=[];
   for(const [e,v] of Object.entries(D.estaciones)){
    const R=v.records?.[m],P=v.percentiles?.[m]||v.percentiles?.[String(m)],c=v.coord;
-   const bn=D.boletin?.[e],b=bn?B.find(x=>x.estacion===bn):null,bOk=b&&String(b.fecha_hora_mensaje||'').slice(0,10)===hoy();
+   // 2-dic-2026 (Gilberto): Cárdenas viene en el boletín OCFS (Frontera Sur), no en el de CONAGUA Tabasco. Nacajuca y Balancán no tienen
+   // estación en ningún boletín (CONAGUA Tabasco, OCFS) ni temperatura en el SIH: se dice así en vez de dejar la celda en blanco.
+   const bx={'CÁRDENAS':'Cárdenas Cárdenas'}[e],bn=D.boletin?.[e]||bx,b=bn?(bx?(O.bol?.frontera_sur||[]):B).find(x=>x.estacion===bn):null,bOk=b&&String(b.fecha_hora_mensaje||'').slice(0,10)===hoy();
    let w=null;if(c){for(const s of W){const d=km(c[0],c[1],+s.latitude,+s.longitude);const ok=s.temp_dia&&s.temp_dia.fecha===hoy()&&s.temp_dia.desde;if(d<=15&&ok&&(!w||d<w.d))w={s,d}}}
    const td0=w?.s?.temp_dia,tdOk=td0&&td0.fecha===hoy()&&td0.desde,td=tdOk?{...td0,max_c:td0.desde<='11:00'?td0.max_c:null,min_c:td0.desde<='06:30'?td0.min_c:null}:null,now=w&&Number(w.s.age_seconds)<=7200?Math.round(((+w.s.temperature_f)-32)*5/9*10)/10:null;
    const pr=c?pronostico(c[0],c[1],now):null;
@@ -69,7 +71,7 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
    for(const k of dias){const r=bn?H[k]?.[bn]:null;sx.push(r&&Number(r.max)>0?Number(r.max):NaN);sn.push(r&&Number(r.min)>0?Number(r.min):NaN)}
    if(td?.max_c!=null)sx.push(td.max_c);if(pr)sx.push(pr.mx);if(td?.min_c!=null)sn.push(td.min_c);if(pr)sn.push(pr.mn);
    const oC=P?.tx_p95!=null?onda(sx,P.tx_p95,false):null,oF=P?.tn_p05!=null?onda(sn,P.tn_p05,true):null;
-   filas.push({e,R,P,v,bMax:bOk?Number(b.temp_max_c):null,bMin:bOk?Number(b.temp_min_c):null,w,td,pr,oC,oF});
+   filas.push({e,R,P,v,bn,bMax:bOk?Number(b.temp_max_c):null,bMin:bOk?Number(b.temp_min_c):null,w,td,pr,oC,oF});
   }
   const rec=(R,k)=>R?.[k]?R[k][0].toFixed(1)+' °C ('+R[k][1]+(R[k][2]?', v':'')+')':'—';
   const fx=x=>Number.isFinite(x)&&x!==0?x.toFixed(1)+' °C':'—';
@@ -82,8 +84,8 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
    const dud='';   // V111fd-2: sin marca de 'dudoso': los récords son registros oficiales de CONAGUA (Gilberto, 24-nov-2026; p. ej. Nacajuca 48.5 °C)
    const oc=inv?f.oF:f.oC,ocel='<td>'+(oc?.nivel?chip(oc.nivel)+' <small>'+oc.n+' días, '+(inv?'−':'+')+oc.ex.toFixed(1)+' °C</small>':(oc&&oc.n===1?'<small>1 día '+(inv?'≤ P5':'≥ P95')+'</small>':'<small>no</small>'))+'</td>';
    return '<tr><td><b>'+esc(f.e)+'</b>'+(f.v.percentiles_de&&f.v.percentiles_de!==f.e?'<br><small>percentiles de '+esc(f.v.percentiles_de)+'</small>':'')+'</td>'+
-    (inv?'':'<td>'+rec(f.R,'max')+dud+'<br><small>P90 '+fx(f.P?.tx_p90)+' · P99 '+fx(f.P?.tx_p99)+'</small></td><td>'+fx(f.bMax)+' '+chip(cMaxB)+'</td><td>'+(f.td&&f.td.max_c!=null?fx(f.td.max_c)+' <small>'+esc(f.td.max_hora)+'</small> '+chip(cMaxW)+'<br><small>'+esc(f.w.s.nombre)+' ('+f.w.d.toFixed(0)+' km)</small>':'—')+'</td><td>'+(f.pr?fx(f.pr.mx)+' <small>'+esc(hh(f.pr.tmx))+'</small> '+chip(cMaxP):'—')+'</td>')+
-    (inv?'<td>'+rec(f.R,'min')+'<br><small>P10 '+fx(f.P?.tn_p10)+' · P1 '+fx(f.P?.tn_p01)+'</small></td><td>'+fx(f.bMin)+' '+chip(cMinB)+'</td><td>'+(f.td&&f.td.min_c!=null?fx(f.td.min_c)+' <small>'+esc(f.td.min_hora)+'</small> '+chip(cMinW)+'<br><small>'+esc(f.w.s.nombre)+' ('+f.w.d.toFixed(0)+' km)</small>':'—')+'</td><td>'+(f.pr?fx(f.pr.mn)+' <small>'+esc(hh(f.pr.tmn))+'</small> '+chip(cMinP):'—')+'</td>':'')+ocel+'</tr>'}).join('');
+    (inv?'':'<td>'+rec(f.R,'max')+dud+'<br><small>P90 '+fx(f.P?.tx_p90)+' · P99 '+fx(f.P?.tx_p99)+'</small></td><td>'+(Number.isFinite(f.bMax)&&f.bMax!==0?fx(f.bMax)+' '+chip(cMaxB):(f.bn?'<span class="muted">aún sin boletín de hoy</span>':'<span class="muted">sin estación en los boletines</span>'))+'</td><td>'+(f.td&&f.td.max_c!=null?fx(f.td.max_c)+' <small>'+esc(f.td.max_hora)+'</small> '+chip(cMaxW)+'<br><small>'+esc(f.w.s.nombre)+' ('+f.w.d.toFixed(0)+' km)</small>':'—')+'</td><td>'+(f.pr?fx(f.pr.mx)+' <small>'+esc(hh(f.pr.tmx))+'</small> '+chip(cMaxP):'—')+'</td>')+
+    (inv?'<td>'+rec(f.R,'min')+'<br><small>P10 '+fx(f.P?.tn_p10)+' · P1 '+fx(f.P?.tn_p01)+'</small></td><td>'+(Number.isFinite(f.bMin)&&f.bMin!==0?fx(f.bMin)+' '+chip(cMinB):(f.bn?'<span class="muted">aún sin boletín de hoy</span>':'<span class="muted">sin estación en los boletines</span>'))+'</td><td>'+(f.td&&f.td.min_c!=null?fx(f.td.min_c)+' <small>'+esc(f.td.min_hora)+'</small> '+chip(cMinW)+'<br><small>'+esc(f.w.s.nombre)+' ('+f.w.d.toFixed(0)+' km)</small>':'—')+'</td><td>'+(f.pr?fx(f.pr.mn)+' <small>'+esc(hh(f.pr.tmn))+'</small> '+chip(cMinP):'—')+'</td>':'')+ocel+'</tr>'}).join('');
   const thDe=inv=>inv?'<th>Récord de mínima de '+nombreMes+'</th><th>Mínima de ayer (boletín CONAGUA)</th><th>Mínima de hoy (WeatherLink)</th><th>Mínima pronosticada (ECMWF)</th><th>Onda de frío (CENAPRED, P5)</th>':'<th>Récord de máxima de '+nombreMes+'</th><th>Máxima de ayer (boletín CONAGUA)</th><th>Máxima de hoy (WeatherLink, en curso)</th><th>Máxima pronosticada (ECMWF)</th><th>Onda de calor (CENAPRED, P95)</th>';
   const tr=filasDe(invierno),th=thDe(invierno);
   const spDe=s=>{if(!O.sp)return null;let b=null;for(const [e,v] of Object.entries(D.estaciones)){const c=v.coord;if(!c||!O.sp[e])continue;const d=km(c[0],c[1],+s.latitude,+s.longitude);if(d<=40&&(!b||d<b.d))b={e,d}}return b?(O.sp[b.e][m]||O.sp[b.e][String(m)]||null):null};
