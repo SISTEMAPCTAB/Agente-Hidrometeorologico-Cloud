@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-02T08:25:11.855361-06:00",
+  "run_local": "2026-12-02T08:43:17.103307-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-02T06:00:00-06:00",
   "messages_scanned": 28,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 21,
-  "sources_updated": [],
+  "pdfs_skipped_duplicate_content": 20,
+  "sources_updated": [
+    "FUENTE2"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (29 correos)",
-  "max_uid_asunto": 68218,
+  "busqueda": "por asunto (30 correos)",
+  "max_uid_asunto": 68221,
   "asuntos_locales_adicionales": 8,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68221",
+      "fecha": "2026-12-02T08:41",
+      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 8:00 AM",
+      "pdf": [
+        "Boletin del 02 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68218",
       "fecha": "2026-12-02T06:27",
@@ -203,14 +213,6 @@
     {
       "uid": "68041",
       "fecha": "2026-11-29T11:08",
-      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 29-11-2026 (10:30 horas)",
-      "pdf": [
-        "Reporte y Seguimiento Meteorológico 29-11-2026 (10_30 hrs).pdf"
-      ]
-    },
-    {
-      "uid": "68040",
-      "fecha": "2026-11-29T11:07",
       "asunto": "Seguimiento Meteorológico y Reporte Climatológico 29-11-2026 (10:30 horas)",
       "pdf": [
         "Reporte y Seguimiento Meteorológico 29-11-2026 (10_30 hrs).pdf"
