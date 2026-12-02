@@ -101,8 +101,34 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
   const tr=filasDe(invierno),th=thDe(invierno);
   const spDe=s=>{if(!O.sp)return null;let b=null;for(const [e,v] of Object.entries(D.estaciones)){const c=v.coord;if(!c||!O.sp[e])continue;const d=km(c[0],c[1],+s.latitude,+s.longitude);if(d<=40&&(!b||d<b.d))b={e,d}}return b?(O.sp[b.e][m]||O.sp[b.e][String(m)]||null):null};
   const ST=W.map(s=>({s,t:s.temp_dia})).filter(x=>x.t&&x.t.fecha===hoy()&&Number.isFinite(x.t.st_max_c)).map(x=>({...x,c:clsST(x.t.st_max_c,spDe(x.s))})).filter(x=>O.sp?x.c:true).sort((a,b)=>b.t.st_max_c-a.t.st_max_c).slice(0,O.sp?12:6);
+  // V111gh (2-dic-2026, Gilberto: "incluir las mínimas y máximas reportadas por CONAGUA las anteriores 24 horas e identificar si alguna alcanzó
+  // el récord"). Todas las estaciones con temperatura en el boletín de las 8 am (CONAGUA Tabasco; Cárdenas del boletín OCFS Frontera Sur),
+  // máxima Y mínima, contra el récord del mes del DATO (el boletín del día 1 trae el último día del mes anterior). Sólo hay récord para las
+  // estaciones del archivo RECORDSTEMPERATURAS de CONAGUA; las demás se muestran sin comparación.
+  const bolTab=(()=>{try{
+   const MES=['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+   const inv={};for(const [e,bn] of Object.entries(D.boletin||{}))if(bn)inv[bn]=e;
+   const fs=(O.bol?.frontera_sur||[]).find(x=>x.estacion==='Cárdenas Cárdenas');
+   const L=[...((O.bol?.conagua_tabasco)||[]).map(x=>({x,e:inv[x.estacion],n:x.estacion})),...(fs?[{x:fs,e:'CÁRDENAS',n:'Cárdenas (boletín OCFS)'}]:[])]
+    .filter(r=>Number(r.x.temp_max_c)>0||Number(r.x.temp_min_c)>0);
+   if(!L.length)return '';
+   const dia=r=>{const t=Date.parse(r.x.fecha_hora_mensaje||'');return Number.isFinite(t)?new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date(t-86400000)):null};
+   const dd=s=>s?Number(s.slice(8,10))+' '+MES[Number(s.slice(5,7))].slice(0,3):'';
+   const hits=[];let msg=null;
+   const t1=(v,R,k,r)=>{if(!(v>0))return '—';const rr=R?.[k];let s=v.toFixed(1)+' °C';if(!rr)return s;const rec=rr[0],d=k==='max'?v-rec:rec-v;
+    if(d>=0){const t=(d>0?'Supera':'Iguala')+' el récord';hits.push(r.n+': '+(k==='max'?'máxima':'mínima')+' '+v.toFixed(1)+' °C, '+t.toLowerCase()+' ('+rec.toFixed(1)+' °C, '+rr[1]+')');
+     return s+' '+chip(k==='max'?'Récord':'Récord frío')+' <small>'+t+'</small>'}
+    if(d>=-1)return s+' <small style="color:#b7791f">a '+Math.abs(d).toFixed(1)+' °C del récord</small>';return s};
+   const tr=L.map(r=>{const f=dia(r),m=f?Number(f.slice(5,7)):null,R=r.e&&m?D.estaciones?.[r.e]?.records?.[m]:null;if(!msg)msg=r.x.fecha_hora_mensaje;
+    const rec=k=>R?.[k]?R[k][0].toFixed(1)+' °C ('+R[k][1]+')':'<span class="muted">sin récord</span>';
+    return '<tr><td><b>'+esc(r.n)+'</b></td><td>'+t1(Number(r.x.temp_max_c),R,'max',r)+'</td><td>'+rec('max')+'</td><td>'+t1(Number(r.x.temp_min_c),R,'min',r)+'</td><td>'+rec('min')+'</td></tr>'}).join('');
+   const f0=dia(L[0]),deHoy=String(msg||'').slice(0,10)===hoy(),mesD=f0?MES[Number(f0.slice(5,7))]:'';
+   return '<div style="margin:8px 0 4px"><b>Boletín CONAGUA: máximas y mínimas de las 24 h anteriores</b> (dato del '+dd(f0)+', boletín de las 8 am'+(deHoy?'':' · <span style="color:#b7791f">aún sin el boletín de hoy</span>')+') · '+
+    (hits.length?'<b style="color:#b71c1c">'+esc(hits.join(' · '))+'</b>':'<b>ninguna estación alcanzó el récord de '+mesD+'</b>')+'</div>'+
+    '<div class="table-wrap"><table class="small"><tr><th>Estación</th><th>Máxima 24 h</th><th>Récord de máxima de '+mesD+'</th><th>Mínima 24 h</th><th>Récord de mínima de '+mesD+'</th></tr>'+tr+'</table></div>';
+  }catch(e){console.warn('V111gh',e);return ''}})();
   const html='<b>Temperaturas: '+(invierno?'mínimas frente al récord (temporada de frentes fríos)':'máximas frente al récord (estiaje / calor)')+'</b> · '+([...new Set(peor)].length?'<b style="color:#b71c1c">'+esc([...new Set(peor)].slice(0,6).join(' · '))+'</b>':'todas en Normal')+
-   '<div class="table-wrap"><table class="small"><tr><th>Estación</th>'+th+'</tr>'+tr+'</table></div>'+(invierno?'<div style="margin-top:8px"><b>Máximas frente al récord</b> (en temporada de frentes fríos también puede haber días de calor)</div><div class="table-wrap"><table class="small"><tr><th>Estación</th>'+thDe(false)+'</tr>'+filasDe(false)+'</table></div>':'')+
+   bolTab+'<div class="table-wrap"><table class="small"><tr><th>Estación</th>'+th+'</tr>'+tr+'</table></div>'+(invierno?'<div style="margin-top:8px"><b>Máximas frente al récord</b> (en temporada de frentes fríos también puede haber días de calor)</div><div class="table-wrap"><table class="small"><tr><th>Estación</th>'+thDe(false)+'</tr>'+filasDe(false)+'</table></div>':'')+
    '<div style="margin-top:6px"><b>Sensación térmica (índice de calor) · máxima de hoy en WeatherLink</b> '+(O.sp?(ST.length?'':'<span class="muted">· ninguna estación arriba de su percentil 90 local</span>'):'<span class="muted">· niveles locales en cálculo (ERA5-Land); por ahora sólo las más altas, sin nivel</span>')+
    (ST.length?'<div class="table-wrap"><table class="small"><tr><th>Estación</th><th>Sensación máxima</th><th>Hora</th><th>Temp. / humedad</th><th>Nivel</th></tr>'+ST.map(x=>'<tr><td>'+esc(x.s.nombre)+'</td><td><b>'+x.t.st_max_c.toFixed(1)+' °C</b></td><td>'+esc(x.t.st_max_hora||'')+'</td><td>'+(Number.isFinite(x.t.max_c)?x.t.max_c.toFixed(1)+' °C máx.':'')+(x.t.st_hr!=null?' · '+Math.round(x.t.st_hr)+' % HR':'')+'</td><td>'+chipMes(x.c)+'</td></tr>').join('')+'</table></div>':'')+'</div>'+
    '<span class="muted">Semáforo por estación y mes: Normal < percentil 90 · Calor inusual ≥ P90 · Calor extremo ≥ P99 o a ≤ 1 °C del récord · Récord ≥ récord (en invierno, igual con las mínimas: P10, P1). Percentiles: SIH-CONAGUA climas. Récords: CONAGUA Tabasco ("v" = periodo vacacional, récord posiblemente incompleto). El boletín de las 8 am trae la máxima y mínima oficiales de AYER (el informe horario repite esos valores todo el día); la de hoy es de la WeatherLink más cercana (≤ 15 km; si no hay, se indica la más cercana a ≤ 30 km sólo como referencia, sin semáforo; las máximas ocurren entre 12 y 16 h). Pronóstico: ECMWF IFS a 2 m (~27 h) corregido con la WeatherLink. Onda de calor/frío (CENAPRED): días seguidos con la máxima ≥ percentil 95 local (mínima ≤ percentil 5): 2 Preparación · 3 Alarma · 4 o más Afectación; cuenta los días del boletín, hoy (WeatherLink) y mañana (ECMWF). Sensación térmica: índice de calor (fórmula NOAA) contra sus percentiles locales por estación y mes (ERA5-Land 2000-2025): inusual ≥ P90 · muy alta ≥ P95 · extrema ≥ P99 ("para el mes": qué tan fuera de lo normal está para esa época; en el Mapa operativo las clases de NOAA son absolutas).</span>';
