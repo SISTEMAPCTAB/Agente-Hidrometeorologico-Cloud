@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-02T17:22:28.572047-06:00",
+  "run_local": "2026-12-02T18:04:28.487142-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-02T16:00:00-06:00",
   "messages_scanned": 28,
-  "levels_processed_now": 0,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 20,
+  "pdfs_skipped_duplicate_content": 19,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (37 correos)",
-  "max_uid_asunto": 68248,
+  "busqueda": "por asunto (38 correos)",
+  "max_uid_asunto": 68251,
   "asuntos_locales_adicionales": 10,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68251",
+      "fecha": "2026-12-02T18:02",
+      "asunto": "Se envía Informe de Niveles de 18hrs",
+      "pdf": [
+        "Niveles del 02 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68248",
       "fecha": "2026-12-02T16:17",
@@ -207,14 +215,14 @@
       "pdf": [
         "Reporte y Seguimiento Meteorológico 30-11-2026 (10_30 hrs).pdf"
       ]
-    },
-    {
-      "uid": "68099",
-      "fecha": "2026-11-30T10:18",
-      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 10:00 HRS",
-      "pdf": [
-        "Niveles del 30 de Noviembre del 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-02T18:00:00-06:00",
+    "corte": "2026-12-02T18:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
