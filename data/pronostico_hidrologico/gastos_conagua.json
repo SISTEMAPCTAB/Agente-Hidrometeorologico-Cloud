@@ -1,7 +1,7 @@
 {
   "fuente": "CONAGUA OCFS / fuentes ya recolectadas",
   "producto": "Gastos para modelo hidrologico",
-  "generado_utc": "2026-12-03T12:26:40.665502+00:00",
+  "generado_utc": "2026-12-03T13:57:43.089802+00:00",
   "fuente1_fecha_hora": "2026-12-02T09:36:45-06:00",
   "fuente2_fecha_hora": "2026-12-03T06:23:55-06:00",
   "regla": "Q FUENTE2: columna Actual/Gasto verificada por layout del PDF; FUENTE1 respaldo; Peñitas extracción promedio 24 h; ausente=null",
@@ -93,12 +93,12 @@
     {
       "estacion": "Pueblo Nuevo",
       "rio": "La Sierra",
-      "h_anterior_m": 4.0,
-      "q_anterior_m3s": 2.0,
-      "h_actual_m": 167.5,
-      "q_actual_m3s": 3.98,
-      "delta_h_m": 163.5,
-      "delta_q_m3s": 1.98,
+      "h_anterior_m": 4.02,
+      "q_anterior_m3s": 167.5,
+      "h_actual_m": 3.98,
+      "q_actual_m3s": 162.4,
+      "delta_h_m": -0.04,
+      "delta_q_m3s": -5.1,
       "fuente_fecha_hora": "2026-12-02T09:36:45-06:00",
       "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },

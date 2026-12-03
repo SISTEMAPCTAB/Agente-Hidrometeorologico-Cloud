@@ -12,7 +12,9 @@ OUT=Path("data/pronostico_hidrologico/gastos_conagua.json")
 ROWS={"Samaria":("Samaria","Samaria"),"Gonzalez":("González","Carrizal"),"Oxolotan":("Oxolotán","Tacotalpa"),"Tapijulapa":("Tapijulapa","La Sierra"),"Teapa":("Teapa","Teapa"),"Puyacatengo":("Puyacatengo","Puyacatengo"),"San Joaquin":("San Joaquín","Pichucalco"),"Pueblo Nuevo":("Pueblo Nuevo","La Sierra"),"Porvenir":("Porvenir","Grijalva"),"Salto de Agua":("Salto de Agua","Tulijá"),"Macuspana":("Macuspana","Puxcatán"),"Platanar":("Platanar","Platanar"),"Boca del Cerro":("Boca del Cerro","Usumacinta")}  # Boca del Cerro: 12-nov-2026, para el semáforo de estiaje
 
 def norm(s): return "".join(c for c in unicodedata.normalize("NFD",s) if unicodedata.category(c)!="Mn").lower()
-def nums(s): return [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?",s)]
+# 3-dic-2026: el boletín FUENTE1 del 2-dic traía "4..02" en Pueblo Nuevo; se partía en 4 y 2 y desplazaba las columnas
+# (Q = 4 m³/s, h = 167.5 m). Puntos repetidos entre dígitos = un solo punto decimal.
+def nums(s): return [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?",re.sub(r"(?<=\d)\.{2,}(?=\d)",".",s))]
 def item(est,rio): return {"estacion":est,"rio":rio,"h_anterior_m":None,"q_anterior_m3s":None,"h_actual_m":None,"q_actual_m3s":None,"delta_h_m":None,"delta_q_m3s":None,"fuente_fecha_hora":None,"validacion":"sin_q_validado"}
 
 def source_iso(txt):
@@ -136,6 +138,9 @@ def main():
    a=nums(re.sub(r"^AFT\d+\s+","",seg,flags=re.I))
    if len(a)>=6:
     hp,qp,ha,qa=a[1:5]
+    # 3-dic-2026: mismo filtro de rangos que FUENTE2; columnas desplazadas (escala > 60 m o cambio de escala > 5 m en 24 h) = sin Q validado.
+    if not (0<=qp<=20000 and 0<=qa<=20000 and -5<=hp<=150 and -5<=ha<=150 and abs(ha-hp)<=5): a=[]
+   if len(a)>=6:
     d.update(h_anterior_m=hp,q_anterior_m3s=qp,h_actual_m=ha,q_actual_m3s=qa,delta_h_m=round(ha-hp,3),delta_q_m3s=round(qa-qp,3),fuente_fecha_hora=source_iso(t),validacion="columnas_gasto_conagua_dia_anterior_actual")
   newer=tab2.get(norm(key))
   if newer and (source_time(t2) or 0) > (source_time(t) or 0):
