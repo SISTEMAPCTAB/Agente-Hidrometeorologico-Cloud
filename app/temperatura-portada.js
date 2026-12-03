@@ -57,9 +57,8 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
  const hh=t=>new Date(t).toLocaleString('es-MX',{timeZone:'America/Mexico_City',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  function pintar(){
   const D=window.TEMP_RECORDS_V111FD;if(!D)return;const root=document.getElementById('temperatura-root');if(!root)return;
-  let el=document.getElementById('tempV111fd');if(!el){root.innerHTML='';const sec=document.createElement('section');sec.className='panel wide';// V111gi (2-dic-2026, Gilberto): el párrafo final repetía la nota del pie de la tabla y el botón quedaba a media frase;
-  // el enlace a las isotermas pasa al renglón del título.
-  const u=location.pathname.startsWith('/Agente-Hidrometeorologico-Cloud')?'/Mapa-Operativo-Hidrometeorologico-Tabasco/':'/mapa/';sec.innerHTML='<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">Temperatura · récords, onda de calor o frío y sensación térmica</h2><a class="btn" href="'+u+'?isotermas=temp" target="_blank" rel="noopener">Isotermas en el mapa ↗</a></div>';el=document.createElement('div');el.id='tempV111fd';sec.appendChild(el);root.appendChild(sec)}
+  let el=document.getElementById('tempV111fd');if(!el){root.innerHTML='';const sec=document.createElement('section');sec.className='panel wide';// V111gi (2-dic-2026, Gilberto): sin párrafo final (repetía la nota de la tabla) y sin enlace a isotermas: este apartado no tiene mapa.
+  sec.innerHTML='<h2>Temperatura · récords, onda de calor o frío y sensación térmica</h2>';el=document.createElement('div');el.id='tempV111fd';sec.appendChild(el);root.appendChild(sec)}
   const m=mesMX(),invierno=[11,12,1,2].includes(m),W=wl(),B=(O.bol?.conagua_tabasco)||[],nombreMes=['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m];
   const filas=[];
   for(const [e,v] of Object.entries(D.estaciones)){
