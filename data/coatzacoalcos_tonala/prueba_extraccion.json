@@ -1,15 +1,42 @@
 {
-  "checked_at_utc": "2026-12-02T23:10:52.285142+00:00",
+  "checked_at_utc": "2026-12-03T16:48:08.827856+00:00",
   "source_page": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia",
   "discovery": {
     "http": 200,
-    "transport": "reader",
+    "transport": "direct",
     "url": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia",
-    "request_url": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia?_ipcet=1796253052",
-    "candidates": 8,
+    "request_url": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia?_ipcet=1796316488",
+    "candidates": 10,
+    "browser_network_urls": [
+      "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia?_ipcet=1796316491",
+      "https://www.gob.mx/SCByn4i3NE/2iKUpVPJbs/kVY1X1/FFQcdEgB/MVt4/Tixbay1Y",
+      "https://www.gob.mx/SCByn4i3NE/2iKUpVPJbs/kVY1X1/FFQcdEgB/WlM9/FjEZJTEt",
+      "https://www.gob.mx/SCByn4i3NE/2iKUpVPJbs/kVY1X1/FFQcdEgB/DHts/QChleREAAQ",
+      "https://www.gob.mx/SCByn4i3NE/2iKUpVPJbs/kVY1X1/FFQcdEgB/NBhM/dHwGRkoCAQ",
+      "https://www.gob.mx/SCByn4i3NE/2iKUpVPJbs/kVY1X1/FFQcdEgB/TSFL/LxA0NktY",
+      "https://www.gob.mx/SCByn4i3NE/2iKUpVPJbs/kVY1X1/FFQcdEgB/LRV7/RU0wSnkr",
+      "https://www.gob.mx/SCByn4i3NE/2iKUpVPJbs/kVY1X1/FFQcdEgB/fnlT/YjorA3hX",
+      "https://s.go-mpulse.net/boomerang/948VY-ZM68F-X7Y7K-BEYVV-MSV5F",
+      "https://www.gob.mx/_sec/verify?provider=crypto",
+      "https://c.go-mpulse.net/api/config.json?key=948VY-ZM68F-X7Y7K-BEYVV-MSV5F&d=www.gob.mx&t=5987722&v=1.571.0&if=&sl=0&si=f1009zb0ovk-NaN&plugins=AK,ConfigOverride,Continuity,PageParams,IFrameDelay,AutoXHR,SPA,Angular,Backbone,Ember,History,RT,CrossDomain,BW,PaintTiming,NavigationTiming,ResourceTiming,Memory,CACHE_RELOAD,Errors,TPAnalytics,UserTiming,LOGN&acao=",
+      "https://c.go-mpulse.net/api/config.json?key=948VY-ZM68F-X7Y7K-BEYVV-MSV5F&d=www.gob.mx&t=5987722&v=1.571.0&if=&sl=1&si=kd5n9tsngw-tphaoc&plugins=AK,ConfigOverride,Continuity,PageParams,IFrameDelay,AutoXHR,SPA,Angular,Backbone,Ember,History,RT,CrossDomain,BW,PaintTiming,NavigationTiming,ResourceTiming,Memory,CACHE_RELOAD,Errors,TPAnalytics,UserTiming,LOGN&acao="
+    ],
+    "browser_links": [],
+    "browser_matutino_snippets": [],
+    "browser_render": true,
     "publicaciones_selects": [],
     "publicaciones_buttons": [],
-    "filename_probe_windows": [],
+    "filename_probe_windows": [
+      {
+        "date": "2026-12-03",
+        "from": 1119203,
+        "to": 1120287,
+        "predicted": 1119387,
+        "daily_rate": 185,
+        "base_date": "2026-12-02",
+        "base_id": 1119202
+      }
+    ],
     "matutino_candidates": [
       "https://www.gob.mx/cms/uploads/attachment/file/1119202/Mapa_Matutino_02122026.pdf",
       "https://www.gob.mx/cms/uploads/attachment/file/1117533/Informe_Matutino_23112026.pdf",
@@ -30,18 +57,154 @@
       {
         "url": "https://www.gob.mx/cms/uploads/attachment/file/1119202/Mapa_Matutino_02122026.pdf",
         "transport": "direct",
-        "http": 200,
-        "bytes": 1473404,
+        "http": 403,
+        "bytes": 456,
         "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1119202/Mapa_Matutino_02122026.pdf",
-        "pages": 3,
-        "document_header": "COMISIÓN NACIONAL DEL AGUA\nORGANISMO DE CUENCA GOLFO CENTRO\nDIRECCIÓN TÉCNICA\nJEFATURA DE PROYECTO DE HIDROMETEOROLOGÍA\nmiércoles, 2 de diciembre de 2026\nLluvias registradas a las 08:00 h, acumuladas de las 24 h precedentes\nMUNICIPIO ESTACIÓN CUENCA mm\nAgua Dulce, Ver. Agua Dulce Tonalá 80.0\nCoatzacoalcos, Ver. La Cangrejera Coatzacoalcos 25.5\nCoatzacoalcos, Ver. PB3 de La Cangrejera Coatzacoalcos 19.0\nLas Choapas, Ver. Tierra Morada Coatzacoalcos 5.0\nELABORÓ: L.C.A. JÉSSICA I. LUNA LAGUNES",
-        "station_rows": [
-          {
-            "row_text": "Agua Dulce, Ver. Agua Dulce Tonalá 80.0",
-            "page_text_method": "pdfplumber"
-          }
-        ],
-        "extraction_status": "Filas recuperadas; columnas numéricas pendientes de validación"
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1117533/Informe_Matutino_23112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1117533/Informe_Matutino_23112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1117216/Informe_Matutino_20112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1117216/Informe_Matutino_20112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1117020/Informe_Matutino_19112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1117020/Informe_Matutino_19112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1116452/Informe_Matutino_13112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1116452/Informe_Matutino_13112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1115796/Informe_Matutino_11112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1115796/Informe_Matutino_11112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1115578/Informe_Matutino_10112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1115578/Informe_Matutino_10112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1115120/Informe_Matutino_06112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1115120/Informe_Matutino_06112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1114403/Informe_Matutino_04112026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1114403/Informe_Matutino_04112026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1112847/Informe_Matutino_27102026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1112847/Informe_Matutino_27102026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1111285/Informe_Matutino_23102026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1111285/Informe_Matutino_23102026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1108510/Informe_Matutino_13102026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1108510/Informe_Matutino_13102026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1107378/Informe_Matutino_07102026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1107378/Informe_Matutino_07102026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1107114/Informe_Matutino_06102026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1107114/Informe_Matutino_06102026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1106630/Informe_Matutino_02102026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1106630/Informe_Matutino_02102026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1105820/Informe_Matutino_29092026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1105820/Informe_Matutino_29092026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1105531/Informe_Matutino_28092026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1105531/Informe_Matutino_28092026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1105250/Informe_Matutino_25092026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 459,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1105250/Informe_Matutino_25092026.pdf",
+        "error": "No se recibió contenido válido"
+      },
+      {
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/1119201/Informe_Matutino_0212026.pdf",
+        "transport": "direct",
+        "http": 403,
+        "bytes": 458,
+        "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1119201/Informe_Matutino_0212026.pdf",
+        "error": "No se recibió contenido válido"
       }
     ]
   }
