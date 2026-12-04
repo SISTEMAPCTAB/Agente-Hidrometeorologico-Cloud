@@ -1,25 +1,25 @@
 {
-  "checked_at_utc": "2026-12-04T02:24:05.781559+00:00",
+  "checked_at_utc": "2026-12-04T22:08:05.214619+00:00",
   "source_page": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia",
   "discovery": {
     "http": 200,
     "transport": "reader",
     "url": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia",
-    "request_url": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia?_ipcet=1796351045",
+    "request_url": "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia?_ipcet=1796422085",
     "candidates": 8,
     "browser_network_urls": [
-      "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia?_ipcet=1796351050",
+      "https://www.gob.mx/conagua/acciones-y-programas/hidrometeorologia?_ipcet=1796422089",
       "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/C29yPWE/gZzNX",
       "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/fGMvfGV/lKAQt",
       "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/ZhcEaCR/jEiAAAQ",
       "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/cDlZTgw/6ViZZ",
-      "https://s.go-mpulse.net/boomerang/948VY-ZM68F-X7Y7K-BEYVV-MSV5F",
       "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/OTRDHEV/6M2RX",
-      "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/Vig-WzJ/TSR0CAQ",
       "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/KBM5Wzt/cSSos",
-      "https://c.go-mpulse.net/api/config.json?key=948VY-ZM68F-X7Y7K-BEYVV-MSV5F&d=www.gob.mx&t=5987837&v=1.571.0&if=&sl=0&si=xxq13l8xmoh-NaN&plugins=AK,ConfigOverride,Continuity,PageParams,IFrameDelay,AutoXHR,SPA,Angular,Backbone,Ember,History,RT,CrossDomain,BW,PaintTiming,NavigationTiming,ResourceTiming,Memory,CACHE_RELOAD,Errors,TPAnalytics,UserTiming,LOGN&acao=",
-      "https://c.go-mpulse.net/api/config.json?key=948VY-ZM68F-X7Y7K-BEYVV-MSV5F&d=www.gob.mx&t=5987837&v=1.571.0&if=&sl=1&si=p7s4ws49b3-tpi1cb&plugins=AK,ConfigOverride,Continuity,PageParams,IFrameDelay,AutoXHR,SPA,Angular,Backbone,Ember,History,RT,CrossDomain,BW,PaintTiming,NavigationTiming,ResourceTiming,Memory,CACHE_RELOAD,Errors,TPAnalytics,UserTiming,LOGN&acao=",
-      "https://www.gob.mx/_sec/verify?provider=crypto"
+      "https://s.go-mpulse.net/boomerang/948VY-ZM68F-X7Y7K-BEYVV-MSV5F",
+      "https://www.gob.mx/tqtOR1AliDewpNgTIe1ahSUkOxE/DJYVDa/TnYyAQ/Vig-WzJ/TSR0CAQ",
+      "https://www.gob.mx/_sec/verify?provider=crypto",
+      "https://c.go-mpulse.net/api/config.json?key=948VY-ZM68F-X7Y7K-BEYVV-MSV5F&d=www.gob.mx&t=5988074&v=1.571.0&if=&sl=0&si=y0j2l78zbmd-NaN&plugins=AK,ConfigOverride,Continuity,PageParams,IFrameDelay,AutoXHR,SPA,Angular,Backbone,Ember,History,RT,CrossDomain,BW,PaintTiming,NavigationTiming,ResourceTiming,Memory,CACHE_RELOAD,Errors,TPAnalytics,UserTiming,LOGN&acao=",
+      "https://c.go-mpulse.net/api/config.json?key=948VY-ZM68F-X7Y7K-BEYVV-MSV5F&d=www.gob.mx&t=5988074&v=1.571.0&if=&sl=1&si=3cdmhgseise-tpjk5m&plugins=AK,ConfigOverride,Continuity,PageParams,IFrameDelay,AutoXHR,SPA,Angular,Backbone,Ember,History,RT,CrossDomain,BW,PaintTiming,NavigationTiming,ResourceTiming,Memory,CACHE_RELOAD,Errors,TPAnalytics,UserTiming,LOGN&acao="
     ],
     "browser_links": [],
     "browser_matutino_snippets": [],
@@ -27,6 +27,15 @@
     "publicaciones_selects": [],
     "publicaciones_buttons": [],
     "filename_probe_windows": [
+      {
+        "date": "2026-12-04",
+        "from": 1119203,
+        "to": 1120472,
+        "predicted": 1119572,
+        "daily_rate": 185,
+        "base_date": "2026-12-02",
+        "base_id": 1119202
+      },
       {
         "date": "2026-12-03",
         "from": 1119203,
@@ -56,16 +65,16 @@
     "matutino": [
       {
         "url": "https://www.gob.mx/cms/uploads/attachment/file/1119202/Mapa_Matutino_02122026.pdf",
-        "transport": "reader",
-        "http": 403,
-        "bytes": 2663,
+        "transport": "direct",
+        "http": 200,
+        "bytes": 1473404,
         "final_url": "https://www.gob.mx/cms/uploads/attachment/file/1119202/Mapa_Matutino_02122026.pdf",
-        "document_header": "Title: Mapa_Matutino_02122026.pdf  URL Source: http://www.gob.mx/cms/uploads/attachment/file/1119202/Mapa_Matutino_02122026.pdf  Final URL: https://www.gob.mx/cms/uploads/attachment/file/1119202/Mapa_Matutino_02122026.pdf  Published Time: Wed, 02 Dec 2026 21:51:24 GMT  Number of Pages: 3  Markdown Content: ELABORÓ: L.C.A. JÉSSICA I. LUNA LAGUNES  JEFATURA DE PROYECTO DE HIDROMETEOROLOGÍA  miércoles, 2 de diciembre de 2026  COMISIÓN NACIONAL DEL AGUA  ORGANISMO DE CUENCA GOLFO CENTRO  DIRECCIÓN TÉCNICA  Lluvias registradas a las 08:00 h, acumuladas de las 24 h precedentes MUNICIPIO ESTACIÓN CUENCA mm  > Agua Dulce, Ver. Agua Dulce Tonalá 80.0 Coatzacoalcos, Ver. La Cangrejera Coatzacoalcos 25.5 Coatzacoalcos, Ver. PB3 de La Cangrejera Coatzacoalcos 19.0 Las Choapas, Ver. Tierra Morada Coatzacoalcos 5.0  ELABORÓ: L.C.A. JÉSSICA I. LUNA LAGUNES  miércoles, 2 de diciembre de 2026  COMISIÓN NACIONAL DEL AGUA  ORGANISMO DE CUENCA GOLFO CENTRO  DIRECCIÓN TÉCNICA  JEFATURA DE PROYECTO DE HIDROMETEOROLOGÍA  Tem peratura máxima(°C) MUNICIPIO ESTACIÓN CUENCA °C  Tepango de Rodríguez, Pue. Tepango de Rodríguez Tecolutla 33.0 Jalpan, Pue. Apapantilla Cazones 33.0 Venustiano Carranza, Pue. Venustiano Carranza Tecolutla 32.0 Catemaco, Ver. Sontecomapan Papaloapan 32.0 Martínez de la Torre, Ver. Martínez de la Torre Nautla 31.5 Álamo Temapache, Ver. Sombrerete Tuxpan 31.5 Ursulo Galván, Ver. El Naranjillo Actopan 31.0 Ayotoxco de Guerrero, Pue. Rancho Nuevo Tecolutla 31.0 Angel R. Cabada, Ver. Angel Rosario Cabada Papaloapan 31.0 Actopan, Ver. Idolos Actopan 30.5 Isla, Ver. Garro Papaloapan 30.5 ELABORÓ: L.C.A. JÉSSICA I. LUNA LAGUNES  COMISIÓN NACIONAL DEL AGUA  ORGANISMO DE CUENCA GOLFO CENTRO  DIRECCIÓN TÉCNICA  JEFATURA DE PROYECTO DE HIDROMETEOROLOGÍA  miércoles, 2 de diciembre de 2026  Temperatura mínima (°C) MUNICIPIO ESTACIÓN CUENCA °C  Perote, Ver. Zalayeta Alto Balsas -2.0 Tepeyahualco, Pue. Alchichica, Pue. Alto Balsas -1.0 Ixtacamaxtitlán, Pue. Ixtacamaxtitlán Tecolutla 0.0 Huayacocotla, Ver. Huayacocotla Tuxpan 1.0 Tepango de Rodríguez, Pue. Tepango de Rodríguez Tecolutla 2.0 Chignahuapan, Pue. Chignahuapan Tecolutla 2.0 Ahuazotepec, Pue. Ahuazontepec Tecolutla 2.0 Acajete, Ver. La Joya Actopan 2.5 Tlatlauquitepec, Pue. Oyameles Tecolutla 3.0 Poza Rica de Hidalgo, Ver. Poza Rica Cazones 5.0 Santa Catarina Ixtepeji, Oax. Ixtepeji Papaloapan 6.0 San Pedro y San P",
-        "reader_text": true,
+        "pages": 3,
+        "document_header": "COMISIÓN NACIONAL DEL AGUA\nORGANISMO DE CUENCA GOLFO CENTRO\nDIRECCIÓN TÉCNICA\nJEFATURA DE PROYECTO DE HIDROMETEOROLOGÍA\nmiércoles, 2 de diciembre de 2026\nLluvias registradas a las 08:00 h, acumuladas de las 24 h precedentes\nMUNICIPIO ESTACIÓN CUENCA mm\nAgua Dulce, Ver. Agua Dulce Tonalá 80.0\nCoatzacoalcos, Ver. La Cangrejera Coatzacoalcos 25.5\nCoatzacoalcos, Ver. PB3 de La Cangrejera Coatzacoalcos 19.0\nLas Choapas, Ver. Tierra Morada Coatzacoalcos 5.0\nELABORÓ: L.C.A. JÉSSICA I. LUNA LAGUNES",
         "station_rows": [
           {
-            "row_text": "> Agua Dulce, Ver. Agua Dulce Tonalá 80.0 Coatzacoalcos, Ver. La Cangrejera Coatzacoalcos 25.5 Coatzacoalcos, Ver. PB3 de La Cangrejera Coatzacoalcos 19.0 Las Choapas, Ver. Tierra Morada Coatzacoalcos 5.0",
-            "page_text_method": "reader"
+            "row_text": "Agua Dulce, Ver. Agua Dulce Tonalá 80.0",
+            "page_text_method": "pdfplumber"
           }
         ],
         "extraction_status": "Filas recuperadas; columnas numéricas pendientes de validación"
