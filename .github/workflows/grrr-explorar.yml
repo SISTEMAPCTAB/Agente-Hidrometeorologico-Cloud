@@ -1,0 +1,30 @@
+name: GRRR · explorar bucket público de Google (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      prefijo: {description: 'prefijo', default: 'hydrologic_predictions/'}
+permissions: {contents: read}
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          pip install -q gcsfs zarr==2.18.3
+          python - <<'P'
+          import gcsfs, os
+          fs = gcsfs.GCSFileSystem(token='anon')
+          p = 'flood-forecasting/' + os.environ['PRE']
+          def walk(x, d=0):
+              if d > 3: return
+              try: L = fs.ls(x, detail=True)
+              except Exception as e: print('  '*d, 'ERR', x, e); return
+              for i in L[:40]:
+                  print('  '*d, i['type'][0], i['name'], i.get('size'))
+                  if i['type'] == 'directory' and not i['name'].endswith('.zarr'): walk(i['name'], d+1)
+                  elif i['name'].endswith('.zarr'):
+                      try: print('  '*d, '   ', fs.cat(i['name'] + '/.zattrs')[:300])
+                      except Exception: pass
+          walk(p)
+          P
+        env: {PRE: '${{ github.event.inputs.prefijo }}'}
