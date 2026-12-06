@@ -10,7 +10,7 @@ const active=()=>document.querySelector('#nav button.active')?.dataset.section||
 let M=null,L=null,t0=0;
 async function cargar(){if(M&&L&&Date.now()-t0<5*60000)return;t0=Date.now();
  try{M=await (await fetch('../data/modelo_rubio/latest.json?v='+Date.now(),{cache:'no-store'})).json()}catch(e){M=null}
- try{L=L||await (await fetch('../data/usumacinta_arribo/localidades.json?v=20261206',{cache:'no-store'})).json()}catch(e){L=null}}
+ try{L=L||await (await fetch('../data/usumacinta_arribo/localidades.json?v=20261206b',{cache:'no-store'})).json()}catch(e){L=null}}
 function pico(){
  const e=(M?.estaciones||[]).find(x=>/boca del cerro/i.test(x.estacion));const p=String(e?.pico||'');if(!e||!p||/sin ascenso/i.test(p))return null;
  const m=p.match(/([\d.]+)\s*m.*?(\d{1,2})\/(\d{1,2}),\s*(\d{1,2}):(\d{2})/);if(!m)return null;
@@ -25,7 +25,7 @@ function panelHTML(P){
  const fila=x=>'<tr><td><b>'+esc(x.nombre)+'</b></td><td>'+esc(x.municipio)+'</td><td>'+(x.pob?Number(x.pob).toLocaleString('es-MX'):'—')+'</td><td>'+esc(rango(P.t,x.arribo_dias,x.rama))+'<br><small class="muted">~'+String(x.arribo_dias).replace('.',',')+' días después de Boca del Cerro</small></td></tr>';
  const tabla=a=>'<div class="table-wrap"><table><thead><tr><th>Localidad</th><th>Municipio</th><th>Población 2020</th><th>Llegada estimada del pico</th></tr></thead><tbody>'+a.map(fila).join('')+'</tbody></table></div>';
  return '<h2>Usumacinta · llegada estimada del pico a las localidades ribereñas</h2>'+
-  '<p>El Modelo Hidrológico AMH-TAB pronostica un pico en <b>Boca del Cerro</b>: <b>'+esc(P.txt)+'</b>. Abajo, el día aproximado en que ese pico llegaría a cada localidad a la orilla del río. <b>No es un pronóstico de nivel</b>: aguas abajo de Boca del Cerro el río pierde agua hacia la planicie y el Palizada, y no hay escalas con datos diarios para calcular cuánto subiría en cada lugar.</p>'+
+  '<p>El Modelo Hidrológico AMH-TAB pronostica un pico en <b>Boca del Cerro</b>: <b>'+esc(P.txt)+'</b>. Abajo, el día aproximado en que ese pico llegaría a cada localidad a la orilla del río. <b>No es un pronóstico de nivel</b>: aguas abajo de Boca del Cerro el río pierde agua hacia la planicie y sus brazos, y no hay escalas con datos diarios para calcular cuánto subiría en cada lugar.</p>'+
   '<h3 style="margin:10px 0 6px">Cabeceras municipales</h3>'+tabla(cab)+
   '<details style="margin-top:8px"><summary><b>Otras localidades ribereñas ('+otras.length+')</b></summary>'+tabla(otras)+'</details>'+
   '<div class="section-note">Tiempos de traslado: Boca del Cerro → Palizada medido con los niveles del SIH-CONAGUA 2002-2026 (los cambios llegan en ~3 días; los picos, de 2 a 9 días); tramos intermedios (E. Zapata ~1 día, Jonuta ~2, Tres Brazos ~3, Frontera ~3.5) estimados con el modelo de Google y coherentes con lo medido. Localidades: INEGI, Censo 2020, a ≤ 1.5 km del cauce (HydroRIVERS, WWF). En años con la planicie llenándose el pico puede tardar más. Sólo se muestra en crecientes.</div>';
