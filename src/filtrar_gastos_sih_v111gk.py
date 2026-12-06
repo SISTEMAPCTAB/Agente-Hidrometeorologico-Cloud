@@ -26,17 +26,24 @@ def curva(g):
     return lambda n: np.interp(n, x, y, left=np.nan, right=np.nan)
 
 def dudosos(df, codigo):
+    """Dos tipos: 'suelto' = gasto que salta (factor > 2) respecto a los días vecinos sin que el nivel cambie (< 0.5 m), y además se aparta
+    > factor 2 de la curva de su periodo (dato mal capturado: se excluye); 'tramo' = días seguidos fuera de la curva (cambio de curva,
+    histéresis o cero de escala: se revisa, no se excluye automáticamente). Niveles fuera del rango de la curva no se juzgan."""
     g = df[(df.nivel > 0) & (df.gasto > 0)].copy(); g['anio'] = g.index.year
-    out = []
+    g['f'] = np.nan
     for y in sorted(g.anio.unique()):
-        ref = g[(g.anio >= y - 1) & (g.anio <= y + 1)]
-        f = curva(ref)
+        f = curva(g[(g.anio >= y - 1) & (g.anio <= y + 1)])
         if f is None: continue
-        gy = g[g.anio == y]; pred = f(gy.nivel.values); r = np.log2(gy.gasto.values / np.exp(pred))
-        for t, n, q, qc, rr in zip(gy.index, gy.nivel, gy.gasto, np.exp(pred), r):
-            if np.isfinite(rr) and abs(rr) > 1: out.append({'estacion': codigo, 'fecha': str(t.date()), 'nivel_m': round(float(n), 2), 'gasto_sih': round(float(q), 1), 'gasto_curva': round(float(qc), 1), 'factor': round(float(2 ** rr), 2)})
-            elif not np.isfinite(rr) and q > 3 * np.nanmax(np.exp(pred[np.isfinite(pred)]) if np.isfinite(pred).any() else q):
-                out.append({'estacion': codigo, 'fecha': str(t.date()), 'nivel_m': round(float(n), 2), 'gasto_sih': round(float(q), 1), 'gasto_curva': None, 'factor': None})
+        m = g.anio == y; g.loc[m, 'f'] = g.loc[m, 'gasto'].values / np.exp(f(g.loc[m, 'nivel'].values))
+    g = g.asfreq('D')
+    lq, h = np.log2(g.gasto), g.nivel
+    salto = ((lq - lq.shift(1)).abs() > 1) & ((h - h.shift(1)).abs() < 0.5) & ((lq - lq.shift(-1)).abs() > 1) & ((h - h.shift(-1)).abs() < 0.5)
+    fuera = (np.log2(g.f).abs() > 1)
+    out = []
+    for t in g.index[fuera.fillna(False)]:
+        r = g.loc[t]; tipo = 'suelto' if bool(salto.get(t, False)) else 'tramo'
+        out.append({'estacion': codigo, 'fecha': str(t.date()), 'tipo': tipo, 'nivel_m': round(float(r.nivel), 2), 'gasto_sih': round(float(r.gasto), 1),
+                    'gasto_curva': round(float(r.gasto / r.f), 1), 'factor': round(float(r.f), 2)})
     return out
 
 if __name__ == '__main__':
@@ -50,7 +57,8 @@ if __name__ == '__main__':
     todo = []
     for c, df in series.items():
         d = dudosos(df, c); todo += d
-        print(f'{c}: {len(d)} días dudosos')
-        for x in sorted(d, key=lambda x: -(x['factor'] or 99))[:15]: print('   ', x)
+        su = [x for x in d if x['tipo'] == 'suelto']; tr = [x for x in d if x['tipo'] == 'tramo']
+        print(f'{c}: {len(su)} gastos sueltos (se excluyen) · {len(tr)} días en tramos fuera de la curva (revisar)')
+        for x in sorted(su, key=lambda x: -abs(np.log2(x['factor'])))[:12]: print('   ', x)
     o = Path(__file__).resolve().parent / 'resultados'; o.mkdir(exist_ok=True)
     (o / 'gastos_dudosos_v111gk.json').write_text(json.dumps(todo, ensure_ascii=False, indent=1), encoding='utf-8')
