@@ -1,0 +1,12 @@
+name: arXiv · leer resumen (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: 'id arXiv', default: '2612.04563'}
+permissions: {contents: read}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -s "http://export.arxiv.org/api/query?id_list=${{ github.event.inputs.id }}" | sed -n '/<entry>/,/<\/entry>/p' | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 4000
