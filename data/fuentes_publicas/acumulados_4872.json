@@ -1,31 +1,31 @@
 {
-  "generated_utc": "2026-12-06T15:46:26.769460+00:00",
+  "generated_utc": "2026-12-06T16:46:29.528401+00:00",
   "regla": "48 h y 72 h sólo se forman con ventanas de 24 h asociadas a cortes fuente distintos de INSIVUMEH, separados aproximadamente 24 h. La hora de consulta del agente nunca sustituye al corte fuente. Si falta una ventana verificable, se conserva s/d.",
   "tolerancia_historica_min": 120,
-  "insivumeh_corte_fuente_actual": "05/Dec/2026 20:00",
+  "insivumeh_corte_fuente_actual": "06/Dec/2026 10:00",
   "insivumeh_corte_fuente_valido": true,
   "insivumeh": [
     {
       "codigo": "INS142201AT",
       "estacion": "Playa Grande Met (Ixcan)",
-      "precipitacion_24h_mm": 24.5,
+      "precipitacion_24h_mm": 0.0,
       "precipitacion_48h_mm": 24.5,
       "precipitacion_72h_mm": 24.5,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
-          "mm": 24.5
-        },
-        "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
           "mm": 0.0
         },
+        "menos_24h": {
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
+          "mm": 24.5
+        },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
           "mm": 0.0
         }
       }
@@ -38,19 +38,19 @@
       "precipitacion_72h_mm": 0.0,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
           "mm": 0.0
         },
         "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
           "mm": 0.0
         },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
           "mm": 0.0
         }
       }
@@ -63,19 +63,19 @@
       "precipitacion_72h_mm": 0.0,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
           "mm": 0.0
         },
         "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
           "mm": 0.0
         },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
           "mm": 0.0
         }
       }
@@ -85,147 +85,147 @@
       "estacion": "El Tigre",
       "precipitacion_24h_mm": 0.0,
       "precipitacion_48h_mm": 0.0,
-      "precipitacion_72h_mm": 0.2,
+      "precipitacion_72h_mm": 0.0,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
           "mm": 0.0
         },
         "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
           "mm": 0.0
         },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
-          "mm": 0.2
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
+          "mm": 0.0
         }
       }
     },
     {
       "codigo": "INS171001AT",
       "estacion": "El Porvenir",
-      "precipitacion_24h_mm": 0.2,
+      "precipitacion_24h_mm": 0.0,
       "precipitacion_48h_mm": 0.2,
-      "precipitacion_72h_mm": 2.6,
+      "precipitacion_72h_mm": 0.2,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
-          "mm": 0.2
-        },
-        "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
           "mm": 0.0
         },
+        "menos_24h": {
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
+          "mm": 0.2
+        },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
-          "mm": 2.4
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
+          "mm": 0.0
         }
       }
     },
     {
       "codigo": "INS171301AT",
       "estacion": "Bethel",
-      "precipitacion_24h_mm": 0.4,
-      "precipitacion_48h_mm": 0.6,
+      "precipitacion_24h_mm": 0.0,
+      "precipitacion_48h_mm": 0.4,
       "precipitacion_72h_mm": 0.6,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
-          "mm": 0.4
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
+          "mm": 0.0
         },
         "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
-          "mm": 0.2
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
+          "mm": 0.4
         },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
-          "mm": 0.0
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
+          "mm": 0.2
         }
       }
     },
     {
       "codigo": "INS171201AT",
       "estacion": "Machaquilá",
-      "precipitacion_24h_mm": 0.0,
-      "precipitacion_48h_mm": 0.0,
-      "precipitacion_72h_mm": 14.6,
+      "precipitacion_24h_mm": 0.3,
+      "precipitacion_48h_mm": 0.3,
+      "precipitacion_72h_mm": 0.3,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
-          "mm": 0.0
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
+          "mm": 0.3
         },
         "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
           "mm": 0.0
         },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
-          "mm": 14.6
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
+          "mm": 0.0
         }
       }
     },
     {
       "codigo": "INS170401AT",
       "estacion": "Mactún",
-      "precipitacion_24h_mm": 0.0,
-      "precipitacion_48h_mm": 0.0,
-      "precipitacion_72h_mm": 4.6,
+      "precipitacion_24h_mm": 6.8,
+      "precipitacion_48h_mm": 6.8,
+      "precipitacion_72h_mm": 6.8,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
-          "mm": 0.0
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
+          "mm": 6.8
         },
         "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
           "mm": 0.0
         },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
-          "mm": 4.6
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
+          "mm": 0.0
         }
       }
     },
     {
       "codigo": "INS161301AT",
       "estacion": "Chixoy Hidro",
-      "precipitacion_24h_mm": 0.0,
-      "precipitacion_48h_mm": 0.0,
-      "precipitacion_72h_mm": 0.0,
+      "precipitacion_24h_mm": 0.6,
+      "precipitacion_48h_mm": 0.6,
+      "precipitacion_72h_mm": 0.6,
       "componentes": {
         "actual": {
-          "corte_fuente": "05/Dec/2026 20:00",
-          "corte_utc": "2026-12-06T02:00:00+00:00",
-          "consultado_utc": "2026-12-06T02:01:54.240875+00:00",
-          "mm": 0.0
+          "corte_fuente": "06/Dec/2026 10:00",
+          "corte_utc": "2026-12-06T16:00:00+00:00",
+          "consultado_utc": "2026-12-06T16:01:45.575240+00:00",
+          "mm": 0.6
         },
         "menos_24h": {
-          "corte_fuente": "04/Dec/2026 20:00",
-          "corte_utc": "2026-12-05T02:00:00+00:00",
+          "corte_fuente": "05/Dec/2026 10:00",
+          "corte_utc": "2026-12-05T16:00:00+00:00",
           "mm": 0.0
         },
         "menos_48h": {
-          "corte_fuente": "03/Dec/2026 20:00",
-          "corte_utc": "2026-12-04T02:00:00+00:00",
+          "corte_fuente": "04/Dec/2026 10:00",
+          "corte_utc": "2026-12-04T16:00:00+00:00",
           "mm": 0.0
         }
       }
