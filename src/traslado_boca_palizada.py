@@ -8,9 +8,11 @@ def sih(c):
     s = pd.Series(pd.to_numeric(df[nc], errors='coerce').values, index=pd.to_datetime(df[fc], errors='coerce')).dropna(); s = s[s > 0]
     return s[~s.index.duplicated()].sort_index().asfreq('D')
 b = sih('BDCTB'); p = sih('PLZCA')
+p = p.where((p > 0.3) & (p < 9)); b = b.where((b > 5) & (b < 30))   # Palizada trae valores de cientos de metros (no son nivel): fuera
+p = p.where(p.diff().abs() < 1); b = b.where(b.diff().abs() < 3)   # saltos sueltos
 db, dp = b.diff(), p.diff()
 print('Correlación de los CAMBIOS diarios de nivel (Boca hoy contra Palizada k días después), 2002-2026:')
-for k in range(0, 9):
+for k in range(0, 12):
     j = pd.concat([db, dp.shift(-k)], axis=1).dropna(); print(f'  k={k} d  r={j.iloc[:,0].corr(j.iloc[:,1]):.3f}  n={len(j)}')
 print('Desfase entre picos anuales (Palizada - Boca, días), temporadas con datos:')
 for y in range(2002, 2026):
