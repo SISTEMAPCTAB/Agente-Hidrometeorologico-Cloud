@@ -22,9 +22,10 @@ EST = {'Tapijulapa': 'Tapijulapa', 'Teapa · Teapa': 'Teapa', 'San Joaquín': 'S
        'Gaviotas': 'Gaviotas', 'El Muelle': 'El Muelle', 'Salto de Agua': 'Salto de Agua', 'Macuspana': 'Macuspana'}
 # Corridas emitidas con gastos de entrada erróneos: no cuentan en la verificación ni en la corrección de sesgo (V107o).
 #  - 29/30-oct-2026: gastos_conagua.json con 0.0 m³/s en todas las estaciones (Q0 = 0; ver V107z2 del modelo).
+#    (desde las 16:33 del 29-oct, no 18:00: la corrida de las 16:47 ya los usó; San Joaquín crudo 40.23 m. Auditoría 6-dic-2026)
 #  - 13/14-nov-2026: gastos detenidos en el boletín del 12-nov 11:06 (la verificación del flujo esperaba 13 estaciones y
 #    eran 14 desde que se agregó Boca del Cerro); del primer boletín que no se publicó (13-nov 06:32) a la corrección (14-nov 09:13).
-EXCLUIR = [(dt.datetime(2026, 10, 29, 18, tzinfo=TZ), dt.datetime(2026, 10, 30, 10, tzinfo=TZ), 'gastos en 0'),
+EXCLUIR = [(dt.datetime(2026, 10, 29, 16, tzinfo=TZ), dt.datetime(2026, 10, 30, 10, tzinfo=TZ), 'gastos en 0'),
            (dt.datetime(2026, 11, 13, 6, 32, tzinfo=TZ), dt.datetime(2026, 11, 14, 9, 13, tzinfo=TZ), 'gastos del 12-nov sin actualizar')]
 
 
