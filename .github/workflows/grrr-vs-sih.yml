@@ -8,7 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: src/grrr_vs_sih.py}
-      - run: pip install -q gcsfs "zarr<3" xarray pandas numpy
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q gcsfs zarr==2.18.3 xarray pandas numpy
       - run: python src/grrr_vs_sih.py
       - uses: actions/upload-artifact@v4
         if: always()
