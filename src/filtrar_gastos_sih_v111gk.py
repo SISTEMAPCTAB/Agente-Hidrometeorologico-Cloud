@@ -26,8 +26,8 @@ def curva(g):
     return lambda n: np.interp(n, x, y, left=np.nan, right=np.nan)
 
 def dudosos(df, codigo):
-    """Dos tipos: 'suelto' = gasto que salta (factor > 2) respecto a los días vecinos sin que el nivel cambie (< 0.5 m), y además se aparta
-    > factor 2 de la curva de su periodo (dato mal capturado: se excluye); 'tramo' = días seguidos fuera de la curva (cambio de curva,
+    """Dos tipos: 'suelto' = gasto que se aparta >= 4 veces de la curva de su periodo, o > 2 veces y además salta respecto a los días vecinos
+    sin que el nivel cambie (< 0.5 m) (dato mal capturado: se excluye); 'tramo' = días seguidos fuera de la curva (cambio de curva,
     histéresis o cero de escala: se revisa, no se excluye automáticamente). Niveles fuera del rango de la curva no se juzgan."""
     g = df[(df.nivel > 0) & (df.gasto > 0)].copy(); g['anio'] = g.index.year
     g['f'] = np.nan
@@ -41,7 +41,7 @@ def dudosos(df, codigo):
     fuera = (np.log2(g.f).abs() > 1)
     out = []
     for t in g.index[fuera.fillna(False)]:
-        r = g.loc[t]; tipo = 'suelto' if bool(salto.get(t, False)) else 'tramo'
+        r = g.loc[t]; tipo = 'suelto' if (bool(salto.get(t, False)) or abs(np.log2(r.f)) >= 2) else 'tramo'   # salto aislado o factor >= 4
         out.append({'estacion': codigo, 'fecha': str(t.date()), 'tipo': tipo, 'nivel_m': round(float(r.nivel), 2), 'gasto_sih': round(float(r.gasto), 1),
                     'gasto_curva': round(float(r.gasto / r.f), 1), 'factor': round(float(r.f), 2)})
     return out
