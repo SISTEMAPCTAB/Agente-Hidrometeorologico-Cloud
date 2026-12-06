@@ -1,0 +1,13 @@
+name: Filtro de gastos SIH dudosos (diagnóstico, manual)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: src/filtrar_gastos_sih_v111gk.py}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pandas numpy requests && python src/filtrar_gastos_sih_v111gk.py --sih SAACP MACTB TAPTB OXOTB TEATB PUYTB PNVTB
