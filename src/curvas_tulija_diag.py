@@ -5,7 +5,8 @@ S = requests.Session(); S.headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_6
 def sih(c):
     t = S.get(f'https://sih.conagua.gob.mx/basedatos/Hidros/{c}.csv', timeout=180).content.decode('latin-1').splitlines()
     h = next(i for i, l in enumerate(t) if re.search('fecha', l, re.I)); df = pd.read_csv(io.StringIO('\n'.join(t[h:])), skipinitialspace=True)
-    df.columns = ['fecha', 'nivel', 'gasto'][:len(df.columns)] + list(df.columns[3:]); df['fecha'] = pd.to_datetime(df.fecha, errors='coerce')
+    fc = next(x for x in df.columns if 'fecha' in x.lower()); nc = next(x for x in df.columns if 'nivel' in x.lower()); gc = next(x for x in df.columns if 'gasto' in x.lower())
+    df = df.rename(columns={fc: 'fecha', nc: 'nivel', gc: 'gasto'}); df['fecha'] = pd.to_datetime(df.fecha, errors='coerce')
     for k in ('nivel', 'gasto'): df[k] = pd.to_numeric(df[k], errors='coerce')
     return df.dropna(subset=['fecha']).set_index('fecha')[['nivel', 'gasto']]
 AREA = {'SAACP': 3276, 'MACTB': None, 'TAPTB': 2792}
