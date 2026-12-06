@@ -60,3 +60,9 @@ for c, (n, la, lo) in EST.items():
     print(c, n, json.dumps(res[c], ensure_ascii=False)[:900]); sys.stdout.flush()
 import os; os.makedirs('grrr_resultados', exist_ok=True)
 json.dump(res, open('grrr_resultados/grrr_vs_sih.json', 'w'), ensure_ascii=False, indent=1)
+print('\n== Mejor punto por estación (máx. NSE contra el SIH; empate -> más cercano)')
+for c, v in res.items():
+    cs = [k for k in v['candidatos'] if k['met']]
+    if not cs: print('MEJOR|', c, v['nombre'], 'sin comparación'); continue
+    b = max(cs, key=lambda k: (k['met']['NSE'], -k['dist_km']))
+    print('MEJOR|', c, v['nombre'], b['id'], b['dist_km'], 'km Qm', b['q_media'], 'obs', v['obs_media'], 'NSE', b['met']['NSE'], 'r', b['met']['r'])
