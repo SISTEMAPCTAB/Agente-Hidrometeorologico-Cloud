@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-06T10:11:07.760886-06:00",
+  "run_local": "2026-12-06T10:33:07.465446-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-06T08:00:00-06:00",
-  "messages_scanned": 31,
-  "levels_processed_now": 0,
+  "messages_scanned": 30,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 20,
+  "pdfs_skipped_duplicate_content": 19,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (35 correos)",
-  "max_uid_asunto": 68467,
+  "busqueda": "por asunto (36 correos)",
+  "max_uid_asunto": 68468,
   "asuntos_locales_adicionales": 9,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68468",
+      "fecha": "2026-12-06T10:30",
+      "asunto": "INFORME DE NIVELES DE RIOS Y PRESAS DE 10 HRS",
+      "pdf": [
+        "Niveles del 06 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68467",
       "fecha": "2026-12-06T10:07",
@@ -207,14 +215,14 @@
       "pdf": [
         "Boletin del 04 de Diciembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "68317",
-      "fecha": "2026-12-03T23:58",
-      "asunto": "Resumen climatológico Octubre 2026",
-      "pdf": [
-        "Resumen Climatológico Mensual OCTUBRE 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-06T10:00:00-06:00",
+    "corte": "2026-12-06T10:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
