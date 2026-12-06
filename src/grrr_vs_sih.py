@@ -9,7 +9,7 @@ EST = {'BDCTB': ('Boca del Cerro', 17.4333, -91.4833), 'PNVTB': ('Pueblo Nuevo',
        'GABTB': ('Gaviotas', 17.9667, -92.9167), 'SAMTB': ('Samaria', 17.9969, -93.2756), 'GONTB': ('González', 17.975, -93.0)}
 fs = gcsfs.GCSFileSystem(token='anon')
 def abrir(p):
-    return xr.open_zarr(fs.get_mapper(B + p), consolidated=None)
+    return xr.open_zarr('gs://' + B + p, storage_options={'token': 'anon'}, consolidated=None)
 loc = abrir('subhybas_outlet_locations_UNOFFICIAL.zarr'); print(loc)
 q = abrir('reanalysis/streamflow.zarr'); print(q)
 lat = next(v for v in list(loc.data_vars) + list(loc.coords) if 'lat' in v.lower()); lon = next(v for v in list(loc.data_vars) + list(loc.coords) if 'lon' in v.lower())
