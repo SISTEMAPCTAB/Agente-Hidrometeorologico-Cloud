@@ -1,0 +1,14 @@
+name: GRRR bajo Usumacinta (diagnóstico, manual)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: src/grrr_usumacinta_bajo.py}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q gcsfs zarr xarray pandas numpy requests && python -c "import zarr;print(zarr.__version__)"
+      - run: python src/grrr_usumacinta_bajo.py
