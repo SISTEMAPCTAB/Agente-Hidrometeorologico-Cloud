@@ -10,4 +10,4 @@ jobs:
         with: {sparse-checkout: src/filtrar_gastos_sih_v111gk.py}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q pandas numpy requests && python src/filtrar_gastos_sih_v111gk.py --sih SAACP MACTB TAPTB OXOTB TEATB PUYTB PNVTB
+      - run: pip install -q pandas numpy requests && python src/filtrar_gastos_sih_v111gk.py --sih SAACP MACTB TAPTB OXOTB TEATB PUYTB PNVTB && python -c "import json;[print(x) for x in json.load(open('src/resultados/gastos_dudosos_v111gk.json')) if x['fecha'][:7] in ('2020-11','2006-11','2021-01') and x['estacion'] in ('SAACP','MACTB')]"
