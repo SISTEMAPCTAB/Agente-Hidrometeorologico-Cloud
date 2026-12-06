@@ -1,0 +1,15 @@
+name: GRRR contra el SIH (diagnóstico, manual)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: src/grrr_vs_sih.py}
+      - run: pip install -q gcsfs "zarr<3" xarray pandas numpy
+      - run: python src/grrr_vs_sih.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: grrr_resultados, path: grrr_resultados/}
