@@ -3,11 +3,9 @@ Diagnóstico (6-dic-2026)."""
 import io, re, requests, numpy as np, pandas as pd, xarray as xr
 B = 'gs://flood-forecasting/hydrologic_predictions/distributed_model_2026_11/'
 r = xr.open_zarr(B + 'reforecast/streamflow.zarr', storage_options={'token': 'anon'}, consolidated=None)
-print(r)
 GID = 'subhybas_7120857630'
 gdim = [d for d in r.dims if 'gauge' in d][0]
 x = r[list(r.data_vars)[0]].sel({gdim: GID}).load()
-print(x)
 R = requests.Session(); R.headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/152'; R.get('https://sih.conagua.gob.mx/hidros.html', timeout=60)
 t = R.get('https://sih.conagua.gob.mx/basedatos/Hidros/BDCTB.csv', timeout=180).content.decode('latin-1').splitlines()
 h = next(i for i, l in enumerate(t) if re.search('fecha', l, re.I)); df = pd.read_csv(io.StringIO('\n'.join(t[h:])), skipinitialspace=True)
@@ -19,7 +17,7 @@ print('dims', idim, ldim, x[ldim].values[:12])
 rows = []
 iss = pd.to_datetime(x[idim].values)
 for j, L in enumerate(x[ldim].values):
-    Ld = int(pd.to_timedelta(L).days) if not np.issubdtype(type(L), np.integer) and not isinstance(L, (int, np.integer)) else int(L)
+    Ld = int(pd.to_timedelta(np.timedelta64(L, 'ns') if isinstance(L, (int, np.integer)) else L).days)
     v = pd.Series(x.isel({ldim: j}).values, index=(iss + pd.Timedelta(days=Ld)).normalize())
     v = v[~v.index.duplicated()]
     jj = pd.concat([o, v], axis=1, keys=['o', 'f']).dropna()
