@@ -10,7 +10,7 @@ if($('#map')){
 }
 if(!$('#content'))return;
 document.title='Modelo Hidrológico AMH-TAB · Tabasco';
-const banner=element('div','ui-preview');banner.innerHTML='<span class="up-t"><strong>Modelo Hidrológico AMH-TAB</strong><small>Pronóstico automático de ríos</small><small>Grijalva · Usumacinta · Tonalá</small></span>';
+const banner=element('div','ui-preview');banner.innerHTML='<span class="up-t"><strong>Modelo Hidrológico AMH-TAB</strong><small>Pronóstico Grijalva-Usumacinta</small><small>y seguimiento Tonalá</small></span>';
 $('.main').prepend(banner);
 const skip=element('a','ui-skip','Saltar al contenido');skip.href='#content';document.body.prepend(skip);$('#content').tabIndex=-1;
 const sidebar=$('#sidebar'),menu=$('#menuBtn');menu.setAttribute('aria-controls','sidebar');
