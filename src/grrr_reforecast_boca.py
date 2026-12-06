@@ -15,6 +15,7 @@ o = pd.Series(pd.to_numeric(df[gc], errors='coerce').values, index=pd.to_datetim
 dims = [d for d in x.dims]; idim = next(d for d in dims if 'issue' in d or d == 'time' or 'init' in d); ldim = next(d for d in dims if d != idim)
 print('dims', idim, ldim, x[ldim].values[:12])
 rows = []
+f0 = pd.Series(x.isel({ldim: 0}).values, index=pd.to_datetime(x[idim].values).normalize()); f0 = f0[~f0.index.duplicated()]
 iss = pd.to_datetime(x[idim].values)
 for j, L in enumerate(x[ldim].values):
     Ld = int(pd.to_timedelta(np.timedelta64(L, 'ns') if isinstance(L, (int, np.integer)) else L).days)
@@ -29,6 +30,8 @@ for j, L in enumerate(x[ldim].values):
     # subidas: días en que Boca sube > 1,000 m³/s respecto al día de emisión
     sube = (jj.o - p.reindex(jj.index)) > 1000; fs = (jj.f - p.reindex(jj.index)) > 500
     pod = (sube & fs).sum() / max(sube.sum(), 1); far = (~sube & fs).sum() / max(fs.sum(), 1)
-    rows.append((Ld, len(jj), round(jj.o.corr(jj.f), 3), round(nse, 3), round(nsep, 3), round(100 * (jj.f.mean() / jj.o.mean() - 1), 1), int(sube.sum()), round(pod, 2), round(far, 2)))
-print('\nplazo_d  n  r  NSE  NSE_persistencia  sesgo_%  subidas>1000  POD  FAR')
+    fa = p + (jj.f - pd.Series(f0.reindex(jj.index - pd.Timedelta(days=Ld)).values, index=jj.index))   # anclado: observado al emitir + cambio pronosticado
+    qa = pd.concat([jj.o, fa], axis=1).dropna(); nsea = 1 - ((qa.iloc[:, 1] - qa.iloc[:, 0]) ** 2).sum() / ((qa.iloc[:, 0] - qa.iloc[:, 0].mean()) ** 2).sum()
+    rows.append((Ld, round(nsea, 3), len(jj), round(jj.o.corr(jj.f), 3), round(nse, 3), round(nsep, 3), round(100 * (jj.f.mean() / jj.o.mean() - 1), 1), int(sube.sum()), round(pod, 2), round(far, 2)))
+print('\nplazo_d NSE_anclado  n  r  NSE  NSE_persistencia  sesgo_%  subidas>1000  POD  FAR')
 for z in rows: print(*z)
