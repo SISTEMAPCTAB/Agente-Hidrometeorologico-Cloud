@@ -1,0 +1,14 @@
+name: Traslado Boca-Palizada (diagnóstico, manual)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: src/traslado_boca_palizada.py}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pandas numpy requests
+      - run: python src/traslado_boca_palizada.py
