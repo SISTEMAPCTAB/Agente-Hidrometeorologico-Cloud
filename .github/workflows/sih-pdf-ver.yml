@@ -1,0 +1,22 @@
+name: SIH · ver texto del PDF de 24 h (diagnóstico, manual)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q pypdf requests
+          python - <<'P'
+          import io, requests, re
+          from pypdf import PdfReader
+          r = requests.get('https://sih.conagua.gob.mx/docs/precipitacion24horas.pdf', headers={'User-Agent': 'Mozilla/5.0'}, timeout=60)
+          t = '\n'.join((p.extract_text() or '') for p in PdfReader(io.BytesIO(r.content)).pages)
+          print('bytes', len(r.content), 'paginas', len(PdfReader(io.BytesIO(r.content)).pages))
+          print(t[:1500]); print('...')
+          for k in ('Tab.', 'Tabasco', 'Chis.', 'Chiapas'): print(k, t.count(k))
+          i = t.find('Tabasco'); print(t[i-300:i+500] if i >= 0 else 'sin Tabasco')
+          P
