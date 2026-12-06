@@ -22,15 +22,23 @@ const chip=mm=>{const v=Number(mm);const [t,b,c]=!(v>=0)?['s/d','#edf0f2','#5e64
  return '<span class="rain-intensity" style="background:'+b+';color:'+c+'">'+t+'</span>'};
 let data=null,loadedAt=0,busy=false;
 
+// 6-dic-2026 (Gilberto): misma tabla por cuenca y por día que había con el ensamble, ahora con la lluvia pública (ECMWF IFS / WeatherNext 2)
+// que exporta el modelo (V111gi, lluvia_diaria). Ya no repite lo observado ni la carga de la cuenca, que están en "Pronóstico del modelo".
+const CAT=[[250,'Extraordinarias','#eee6ff','#5b2a86'],[150,'Torrenciales','#fde2e2','#9a1f1f'],[75,'Intensas','#ffe6cc','#9a4a00'],[50,'Muy fuertes','#fff4b8','#6f5b00'],[25,'Fuertes','#e3eeff','#174a7a'],[5,'Chubascos','#edf0f2','#4d5358'],[0.1,'Aisladas','#f5f5f5','#6d7276']];
+const chipD=mm=>{const v=Number(mm);if(!(v>=0))return 's/d';const c=CAT.find(x=>v>=x[0]);return c?'<span class="rain-intensity" style="background:'+c[2]+';color:'+c[3]+'">'+c[1]+'</span>':'<span class="muted">Sin lluvia</span>'};
+const diaTxt=k=>{const d=new Date(k+'T12:00:00Z');return d.toLocaleDateString('es-MX',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'})};
 function html(d){
- const A=d.lluvia_acumulada||{},R=A.rios||[];
+ const L=d.lluvia_diaria;
  const ageH=(Date.now()-Date.parse(d.calculado_utc))/3600000,vieja=Number.isFinite(ageH)&&ageH>6;
- const rows=R.map(r=>'<tr><td><b>'+esc(r.rio)+'</b></td><td>'+chip(r.pronosticada_96h_mm)+'<br><b>'+num(r.pronosticada_96h_mm)+' mm</b></td><td>'+num(r.observada_mm)+' mm<br><small class="muted">'+num(r.dias_obs)+' días</small></td><td class="celda-lectura">'+cargaHtml(r)+'</td></tr>').join('');
- return '<h2>Lluvia pronosticada por cuenca · próximas 96 h</h2>'+
+ const dias=(L.dias||[]).filter(k=>(L.rios||[]).some(r=>(r.dias?.[k]?.horas||0)>=6)).slice(0,5); // sin días con menos de 6 h de pronóstico
+ const head='<tr><th>Río · cuenca</th>'+dias.map(k=>'<th>'+esc(diaTxt(k))+'<br><small class="muted">08–08 h</small></th>').join('')+'</tr>';
+ const rows=(L.rios||[]).filter(r=>r.dias).map(r=>'<tr><td><b>'+esc(r.rio)+'</b></td>'+dias.map(k=>{const v=r.dias[k];if(!v)return '<td>s/d</td>';
+   return '<td>'+chipD(v.mm)+'<br><b>'+num(v.mm)+' mm</b>'+(v.horas<24?'<br><small class="muted">'+v.horas+' h del día</small>':'')+'</td>'}).join('')+'</tr>').join('');
+ return '<h2>Lluvia pronosticada por cuenca · día por día</h2>'+
   '<div class="maturity-row"><span class="badge '+(vieja?'warn':'ok')+'">Corrida del modelo '+esc(fecha(d.calculado_utc))+'</span>'+(vieja?'<span class="badge warn">Más de 6 h</span>':'')+'</div>'+
-  '<p>Lluvia <b>media</b> de cada cuenca que entra al modelo hidrológico para las próximas 96 h, junto a la ya caída en los últimos días (SIH-CONAGUA). La última columna compara el acumulado con la lluvia de las crecidas más grandes registradas en cada río.</p>'+
-  '<div class="table-wrap"><table><thead><tr><th>Río · estación</th><th>Pronóstico 96 h</th><th>Observada</th><th>Carga de la cuenca</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-  '<div class="section-note">Fuente: pronóstico ECMWF IFS y WeatherNext 2 (Google) vía Earth Engine; observada: SIH-CONAGUA. Promedio por cuenca, no el punto más lluvioso; la categoría oficial de lluvia es la del pronóstico del SMN.</div>';
+  '<p>Lluvia <b>media</b> de cada cuenca que entra al modelo hidrológico, repartida por día hidrológico (08:00 a 08:00), con la escala de 24 h del SMN aplicada al promedio.</p>'+
+  '<div class="table-wrap"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
+  '<div class="section-note">Fuente: pronóstico ECMWF IFS y WeatherNext 2 (Google) vía Earth Engine, procesado por el Modelo Hidrológico AMH-TAB. Promedio por cuenca, no el punto más lluvioso; la categoría oficial de lluvia es la del pronóstico del SMN.</div>';
 }
 
 async function render(){
@@ -46,7 +54,7 @@ async function render(){
    const r=await fetch(SRC+'?v='+Date.now(),{cache:'no-store'});
    data=r.ok?await r.json():null;loadedAt=Date.now();
   }
-  if(!data||!Array.isArray(data.lluvia_acumulada?.rios)||!data.lluvia_acumulada.rios.length){document.getElementById(ID)?.remove();return}
+  if(!data||!Array.isArray(data.lluvia_diaria?.rios)||!data.lluvia_diaria.rios.some(r=>r.dias)){document.getElementById(ID)?.remove();return}
   let panel=document.getElementById(ID);
   if(!panel){panel=document.createElement('section');panel.id=ID;panel.className='panel wide'}
   panel.innerHTML=html(data);
