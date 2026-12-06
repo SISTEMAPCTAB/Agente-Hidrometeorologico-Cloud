@@ -1,0 +1,13 @@
+name: Curvas nivel-gasto Tulijá–Puxcatán (diagnóstico, manual)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: src/curvas_tulija_diag.py}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pandas numpy requests && python src/curvas_tulija_diag.py
