@@ -10,7 +10,12 @@
       j('../data/niveles/Lluvia_CONAGUA/Estado_Lluvia_CONAGUA.json'),
       j('../data/fuentes_publicas/Estado_Fuentes_Publicas.json')
     ]);
-    meta={ne:ne||{},we:we||{},ce:ce||{},fp:fp||{}}; scheduleRender();
+    // 6-dic-2026: el corte de niveles es la lectura real más reciente del resumen vigente (lo publica el respaldo Gmail/boletín),
+    // no la última ejecución del recolector Estado_Niveles_Cloud (puede tener días sin correr).
+    const res=await j('../data/niveles/Ultimo_Corte/ultimo_resumen.json');
+    let ult='';(Array.isArray(res)?res:[]).forEach(r=>{const v=r.ultima_actualizacion_real||r.fecha_hora||'';if(v>ult)ult=v});
+    const neo=Object.assign({},ne||{});if(ult)neo.cut=ult.replace('T',' ').slice(0,16)+' (lectura real más reciente)';
+    meta={ne:neo,we:we||{},ce:ce||{},fp:fp||{}}; scheduleRender();
   }
   function cut(o){return o.cut||o.corte||o.fecha_hora||o.run_local||o.generated_at||o.generated_local||o.updated_at||'s/d'}
   function tag(source,period,state,time){return `<div class="trace-line" data-trace-managed="1"><span><b>Fuente:</b> ${esc(source)}</span><span><b>Periodo:</b> ${esc(period||'según producto')}</span><span><b>Dato:</b> ${esc(state||'observado')}</span><span><b>Corte:</b> ${esc(time||'s/d')}</span></div>`}
