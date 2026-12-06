@@ -64,7 +64,8 @@ def main():
                     continue
                 h0 = next((obs[(est, run - dt.timedelta(hours=b))] for b in range(15) if (est, run - dt.timedelta(hours=b)) in obs), None)
                 pares.append({'est': est, 'h': H, 'emitido': run.isoformat(), 'objetivo': obj.isoformat(), 'pron': f, 'obs': o,
-                              'h0': h0, 'version': L.get('version')})
+                              'h0': h0, 'version': L.get('version'),
+                              'pub': c.get('nivel_m')})   # 6-dic-2026 (auditoría H03): también el valor PUBLICADO, para medir ambos
     pares.sort(key=lambda p: (p['est'], p['h'], p['objetivo'], p['emitido']))
     doc = {'producto': 'Verificación Modelo Rubio/SegAMH: pronóstico (crudo) vs nivel observado CONAGUA',
            'generado_utc': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'corridas': corridas,

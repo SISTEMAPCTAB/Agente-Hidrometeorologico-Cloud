@@ -63,7 +63,7 @@ El Word no es el medio principal de consulta diaria.
 
 - No almacenar contraseñas, tokens o claves en el repositorio.
 - Las credenciales se configuran exclusivamente como GitHub Actions Secrets.
-- El repositorio debe permanecer privado.
+- El repositorio es público desde el 17-oct-2026 (decisión de Gilberto). Por eso no se suben datos de CFE, del ensamble del FTP del SMN ni crudos (1-dic-2026); esos viven sólo en el repositorio privado del modelo.
 
 ## Operación cloud
 

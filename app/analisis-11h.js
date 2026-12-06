@@ -62,7 +62,7 @@
       const cutLabel=cut?new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(cut):'sin corte identificable';
       const wordOk=wordState?.verified===true && (!useChat || wordState?.source_path==='data/analysis/chat/latest.md' && wordState?.cut?.startsWith(chatCut.toISOString().slice(0,16)));
       content.innerHTML=`<div class="grid" data-analysis-view="true"><article class="panel wide analysis-shell">
-        <div class="analysis-head"><div><h2>Análisis hidrometeorológico · 11:00 h</h2><p>${useChat?'Informe íntegro publicado desde el chat.':'Último análisis operativo integrado disponible en GitHub Cloud.'}</p></div><div class="analysis-cut ${stale?'stale':'current'}"><span>${stale?'No vigente':'Vigente'}</span><strong>${esc(cutLabel)}</strong></div></div>
+        <div class="analysis-head"><div><h2>Análisis hidrometeorológico · 11:00 h</h2><p>${useChat?'Informe íntegro publicado desde el chat.':'Último análisis operativo integrado disponible en el portal.'}</p></div><div class="analysis-cut ${stale?'stale':'current'}"><span>${stale?'No vigente':'Vigente'}</span><strong>${esc(cutLabel)}</strong></div></div>
         ${stale?'<div class="analysis-warning"><strong>Análisis 11:00 h no disponible para el corte actual.</strong> Se muestra el último análisis localizado sólo como antecedente y no debe interpretarse como situación vigente.</div>':''}
         <div class="analysis-body">${markdown(md)}</div>
         <div class="analysis-actions"><button class="btn" id="analysisRefreshBtn" type="button">Actualizar análisis</button>${wordOk?`<a class="btn secondary" href="${WORD_URL}" download>Word actual (opcional)</a>`:''}</div>
@@ -70,7 +70,7 @@
       </article></div>`;
       document.querySelector('#analysisRefreshBtn')?.addEventListener('click',()=>renderAnalysis(true));
     }catch(e){
-      content.innerHTML='<div class="grid" data-analysis-view="true"><div class="panel wide"><div class="analysis-warning"><strong>Análisis 11:00 h no disponible para el corte actual.</strong> No fue posible cargar el último análisis desde GitHub Cloud.</div></div></div>';
+      content.innerHTML='<div class="grid" data-analysis-view="true"><div class="panel wide"><div class="analysis-warning"><strong>Análisis 11:00 h no disponible para el corte actual.</strong> No fue posible cargar el último análisis del portal.</div></div></div>';
     }finally{rendering=false;}
   }
 

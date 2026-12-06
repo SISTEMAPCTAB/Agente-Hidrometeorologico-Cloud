@@ -30,25 +30,25 @@ const g=gmailInfo(gmail);const cutMins=ageMinutes(cut);const best=g.valid?{sourc
 // La fecha principal representa el boletín, NO la hora de ejecución del colector.
 // Nunca reemplazar un corte nuevo por la revisión más antigua de Gmail/Carbonio.
 if(main&&cut){main.textContent=fmt(cut);main.dataset.hydroCut=cut;}
-let cls='bad',label='Recolección sin revisión reciente',cloud='GitHub Cloud · revisar niveles';
+let cls='bad',label='Recolección sin revisión reciente',cloud='Recolección automática · revisar niveles';
 if(op.mode==='pause'){
-  cls='ok';label='Pausa nocturna programada';cloud='GitHub Cloud · niveles en pausa nocturna';
+  cls='ok';label='Pausa nocturna programada';cloud='Recolección automática · niveles en pausa nocturna';
   line.className=`niveles-agent-state ${cls}`;line.textContent=label;
   detail.textContent=best?`Última revisión Gmail: ${fmt(best.time)} · Gmail (niveles horarios) · último corte recibido: ${cut?fmt(cut):'s/d'} · primera revisión prevista 06:45`:'Recolección pausada · primera revisión prevista a las 06:45 (GitHub Actions)';
   const cloudEl=document.getElementById('cloudState');if(cloudEl)cloudEl.textContent=cloud;return true;
 }
 if(op.mode==='startup'){
-  cls='warn';label='Reanudando recolección · ventana operativa';cloud='GitHub Cloud · iniciando niveles';
+  cls='warn';label='Reanudando recolección · ventana operativa';cloud='Recolección automática · iniciando niveles';
   line.className=`niveles-agent-state ${cls}`;line.textContent=label;
   detail.textContent=best?`Última revisión Gmail: ${fmt(best.time)} · Gmail (niveles horarios) · último corte recibido: ${cut?fmt(cut):'s/d'} · primera revisión programada 06:45; refuerzo 07:15 y 07:45`:'Ventana iniciada a las 06:00 · primer disparo programado 06:45; no implica ejecución confirmada';
   const cloudEl=document.getElementById('cloudState');if(cloudEl)cloudEl.textContent=cloud;return true;
 }
 const gmailFresh=g.valid&&g.mins<=ACTIVE_MIN;
-if(gmailFresh){cls='ok';label='Recolección Gmail activa';cloud='GitHub Cloud · Gmail niveles';}
-else if(best&&best.mins<=ALERT_MIN){cls='ok';label='Última revisión Gmail disponible';cloud='GitHub Cloud · Gmail niveles';}
-else if(cutMins!==null&&cutMins<=ALERT_MIN){cls='warn';label='Corte hidrométrico vigente · revisión Gmail anterior';cloud='GitHub Cloud · niveles publicados';}
-else if(best){cls='bad';label='Revisión Gmail atrasada';cloud='GitHub Cloud · verificar Gmail';}
-else{cls='bad';label='Sin estado de revisión Gmail';cloud='GitHub Cloud · verificar Gmail';}
+if(gmailFresh){cls='ok';label='Recolección Gmail activa';cloud='Recolección automática · Gmail niveles';}
+else if(best&&best.mins<=ALERT_MIN){cls='ok';label='Última revisión Gmail disponible';cloud='Recolección automática · Gmail niveles';}
+else if(cutMins!==null&&cutMins<=ALERT_MIN){cls='warn';label='Corte hidrométrico vigente · revisión Gmail anterior';cloud='Recolección automática · niveles publicados';}
+else if(best){cls='bad';label='Revisión Gmail atrasada';cloud='Recolección automática · verificar Gmail';}
+else{cls='bad';label='Sin estado de revisión Gmail';cloud='Recolección automática · verificar Gmail';}
 line.className=`niveles-agent-state ${cls}`;line.textContent=label;
 if(best){detail.textContent=`Última revisión Gmail: ${fmt(best.time)} · hace ${best.mins} min · Gmail (niveles horarios) · último corte recibido: ${cut?fmt(cut):'s/d'}`;}else{const parts=[];if(gmail?.run_local)parts.push(`Gmail ${fmt(gmail.run_local)}`);detail.textContent=parts.length?`Sin revisión Gmail válida · ${parts.join(' · ')}`:'Estado de recolección no disponible';}
 const cloudEl=document.getElementById('cloudState');if(cloudEl)cloudEl.textContent=cloud;return true;}
