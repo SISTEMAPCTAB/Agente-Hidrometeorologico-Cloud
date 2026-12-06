@@ -27,7 +27,7 @@ def curva(g):
 
 def dudosos(df, codigo):
     """Dos tipos: 'suelto' = gasto que se aparta >= 4 veces de la curva de su periodo, o > 2 veces y además salta respecto a los días vecinos
-    sin que el nivel cambie (< 0.5 m) (dato mal capturado: se excluye); 'tramo' = días seguidos fuera de la curva (cambio de curva,
+    sin que el nivel cambie (< 0.5 m), y en 1 o 2 días aislados (dato mal capturado: se excluye); 'tramo' = días seguidos fuera de la curva (cambio de curva,
     histéresis o cero de escala: se revisa, no se excluye automáticamente). Niveles fuera del rango de la curva no se juzgan."""
     g = df[(df.nivel > 0) & (df.gasto > 0)].copy(); g['anio'] = g.index.year
     g['f'] = np.nan
@@ -39,9 +39,10 @@ def dudosos(df, codigo):
     lq, h = np.log2(g.gasto), g.nivel
     salto = ((lq - lq.shift(1)).abs() > 1) & ((h - h.shift(1)).abs() < 0.5) & ((lq - lq.shift(-1)).abs() > 1) & ((h - h.shift(-1)).abs() < 0.5)
     fuera = (np.log2(g.f).abs() > 1)
+    fz = fuera.fillna(False).astype(int); run = fz.groupby((fz != fz.shift()).cumsum()).transform('sum') * fz   # largo del tramo
     out = []
     for t in g.index[fuera.fillna(False)]:
-        r = g.loc[t]; tipo = 'suelto' if (bool(salto.get(t, False)) or abs(np.log2(r.f)) >= 2) else 'tramo'   # salto aislado o factor >= 4
+        r = g.loc[t]; tipo = 'suelto' if run[t] <= 2 and (bool(salto.get(t, False)) or abs(np.log2(r.f)) >= 2) else 'tramo'   # 1-2 días aislados; 3+ seguidos = tramo
         out.append({'estacion': codigo, 'fecha': str(t.date()), 'tipo': tipo, 'nivel_m': round(float(r.nivel), 2), 'gasto_sih': round(float(r.gasto), 1),
                     'gasto_curva': round(float(r.gasto / r.f), 1), 'factor': round(float(r.f), 2)})
     return out
