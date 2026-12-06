@@ -1,0 +1,16 @@
+name: Usumacinta · localidades ribereñas y arribo del pico (manual)
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q requests && python src/usumacinta_arribo.py
+      - run: |
+          git config user.name "Agente Hidrometeorologico"; git config user.email "actions@users.noreply.github.com"
+          git add data/usumacinta_arribo/localidades.json
+          git diff --cached --quiet || { git commit -q -m "Usumacinta: localidades ribereñas y arribo del pico [skip ci]"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done; }
