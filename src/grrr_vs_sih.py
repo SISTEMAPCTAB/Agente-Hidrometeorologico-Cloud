@@ -19,7 +19,11 @@ dq = [d for d in q.dims if d != 'time' and 'time' not in d.lower()][0]; tdim = [
 var = list(q.data_vars)[0]; print('variable', var, 'dims', q[var].dims)
 def km(a, b, c, d): return np.hypot((b - d) * 111.32 * np.cos(np.radians((a + c) / 2)), (a - c) * 110.57)
 def sih(c):
-    t = urllib.request.urlopen(f'https://sih.conagua.gob.mx/basedatos/Hidros/{c}.csv', timeout=120).read().decode('latin-1')
+    import requests
+    S = requests.Session(); S.headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/152'
+    S.get('https://sih.conagua.gob.mx/hidros.html', timeout=60)
+    t = S.get(f'https://sih.conagua.gob.mx/basedatos/Hidros/{c}.csv', timeout=180).content.decode('latin-1')
+    if c == 'BDCTB': print(t[:600])
     L = t.splitlines(); h = next(i for i, l in enumerate(L) if re.search(r'fecha', l, re.I))
     df = pd.read_csv(io.StringIO('\n'.join(L[h:])), skipinitialspace=True)
     fc = next(c for c in df.columns if 'fecha' in c.lower()); gc = next((c for c in df.columns if 'gasto' in c.lower()), None)
@@ -38,15 +42,19 @@ def met(o, m):
         if len(jj) > 60: ev[y] = [round(float(jj.o.max())), round(float(jj.m.max())), int((jj.m.idxmax() - jj.o.idxmax()).days)]
     return {'n': len(j), 'desde': str(j.index[0].date()), 'hasta': str(j.index[-1].date()), 'sesgo_%': round(100 * (m.mean() / o.mean() - 1), 1),
             'r': round(r, 3), 'NSE': round(nse, 3), 'KGE': round(kge, 3), 'picos_obs_mod_desfase': ev}
+import os; os.makedirs('grrr_resultados', exist_ok=True)
 res = {}
 for c, (n, la, lo) in EST.items():
     d = km(la, lo, LA, LO); cand = np.argsort(d)[:8]; cand = [i for i in cand if d[i] <= 10]
-    try: o = sih(c)
+    try:
+        o = sih(c)
+        if o is not None: o.to_csv(f'grrr_resultados/sih_{c}.csv')
     except Exception as e: print(c, 'SIH:', e); o = None
     out = []
     for i in cand:
         s = q[var].sel({dq: ids[i]}).to_series(); s.index = pd.to_datetime(s.index).normalize()
         s = s.groupby(level=0).mean()
+        s.to_csv(f'grrr_resultados/grrr_{c}_{ids[i]}.csv')
         out.append({'id': str(ids[i]), 'dist_km': round(float(d[i]), 2), 'q_media': round(float(s.mean()), 1), 'met': met(o, s) if o is not None else None})
     res[c] = {'nombre': n, 'obs_media': round(float(o.mean()), 1) if o is not None else None, 'candidatos': out}
     print(c, n, json.dumps(res[c], ensure_ascii=False)[:900]); sys.stdout.flush()

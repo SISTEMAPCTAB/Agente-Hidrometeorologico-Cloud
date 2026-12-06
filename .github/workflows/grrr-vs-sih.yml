@@ -10,7 +10,7 @@ jobs:
         with: {sparse-checkout: src/grrr_vs_sih.py}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q gcsfs zarr xarray pandas numpy && python -c "import zarr;print(zarr.__version__)"
+      - run: pip install -q gcsfs zarr xarray pandas numpy requests && python -c "import zarr;print(zarr.__version__)"
       - run: python src/grrr_vs_sih.py
       - uses: actions/upload-artifact@v4
         if: always()
