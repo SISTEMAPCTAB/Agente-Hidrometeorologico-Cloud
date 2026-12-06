@@ -66,5 +66,5 @@ html,body{margin:0;min-height:100%;background:#f4f2ee;color:#262626;font-family:
 (function(){function f(){const e=document.getElementById('refrescoPortada');if(!e||!window.__refrescoPortada)return;const m=Math.floor((Date.now()-window.__refrescoPortada)/60000);
 e.textContent='Datos revisados '+(m<1?'hace menos de 1 min':'hace '+m+' min')+' · se actualiza sola'}setInterval(f,30000);setTimeout(f,3000);document.addEventListener('visibilitychange',()=>setTimeout(f,1500))})();
 </script>
-</body>
+<script src="traduccion.js?v=1" defer></script></body>
 </html>
