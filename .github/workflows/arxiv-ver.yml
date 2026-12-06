@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: curl -s "http://export.arxiv.org/api/query?id_list=${{ github.event.inputs.id }}" | sed -n '/<entry>/,/<\/entry>/p' | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 4000
+      - run: curl -sL -A Mozilla/5.0 "https://arxiv.org/abs/${{ github.event.inputs.id }}" | grep -iE "citation_title|citation_author|citation_date|citation_abstract|og:description|<title>" | head -20 | cut -c1-2500
