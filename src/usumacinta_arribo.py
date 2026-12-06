@@ -5,7 +5,16 @@ Google y coherentes con lo MEDIDO Boca -> Palizada: cambios a 3 días, picos 2-9
 import json, math, requests
 BBOX = (17.30, -92.75, 18.75, -91.20)
 q = f'[out:json][timeout:120];(way["waterway"="river"]["name"~"Usumacinta|Palizada|San Pedro y San Pablo|Grijalva"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]}););out geom;'
-d = requests.post('https://overpass-api.de/api/interpreter', data={'data': q}, timeout=180, headers={'User-Agent': 'AMH-TAB/1.0'}).json()
+import time
+d = None
+for u in ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'):
+    for k in range(3):
+        try:
+            rr = requests.post(u, data={'data': q}, timeout=180, headers={'User-Agent': 'AMH-TAB/1.0 (modelo hidrologico Tabasco)'})
+            d = rr.json(); break
+        except Exception as e:
+            print('Overpass', u, rr.status_code if 'rr' in dir() else '', str(e)[:80]); time.sleep(20)
+    if d: break
 ways = [(w['tags'].get('name', ''), [(p['lat'], p['lon']) for p in w['geometry']]) for w in d['elements'] if w.get('geometry')]
 print('tramos OSM:', len(ways), sorted({n for n, _ in ways}))
 km = lambda a, b: math.hypot((a[1] - b[1]) * 111.32 * math.cos(math.radians((a[0] + b[0]) / 2)), (a[0] - b[0]) * 110.57)
