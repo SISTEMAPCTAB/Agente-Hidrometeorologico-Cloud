@@ -3,7 +3,8 @@ Diagnóstico (6-dic-2026)."""
 import io, re, requests, numpy as np, pandas as pd, xarray as xr
 B = 'gs://flood-forecasting/hydrologic_predictions/distributed_model_2026_11/'
 r = xr.open_zarr(B + 'reforecast/streamflow.zarr', storage_options={'token': 'anon'}, consolidated=None)
-GID = 'subhybas_7120857630'
+import os
+GID = os.environ.get('GID', 'subhybas_7120858060')   # V111gg-2 (7-dic-2026): punto fijo de Boca del Cerro; antes subhybas_7120857630
 gdim = [d for d in r.dims if 'gauge' in d][0]
 x = r[list(r.data_vars)[0]].sel({gdim: GID}).load()
 R = requests.Session(); R.headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/152'; R.get('https://sih.conagua.gob.mx/hidros.html', timeout=60)
