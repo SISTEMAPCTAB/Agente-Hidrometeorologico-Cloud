@@ -113,6 +113,63 @@ def conservar_lecturas_recientes(rows):
    rows[i]=anterior
  return rows
 
+# 6-dic-2026 (diagnóstico semanal, Gilberto: "adelante con los cambios"): desde el boletín del 4-dic el gasto de Tapijulapa
+# bajó de 91 a 15 m³/s con la escala casi igual (16.37 -> 16.34 m) y quedó MENOR que el de Oxolotán (41 m³/s), que está aguas
+# arriba (Tapijulapa = Oxolotán + Amatán, CLAUDE.md). Eso es físicamente imposible: dato erróneo del boletín, y el modelo
+# arrancaba la Sierra con Q0 = 12 m³/s. Regla: si Q Tapijulapa < Q Oxolotán, se estima con la última pareja (escala, gasto)
+# válida de los boletines archivados (<= 10 días) más la pendiente local dQ/dh de los mismos boletines (mediana de los pares
+# del día anterior/actual con |dh| >= 0.03 m, ~100 m³/s por m en 16.3-17.2 m), y nunca por debajo de Oxolotán. Se marca en
+# "validacion" y se guarda el valor del boletín en "q_boletin_m3s". Respaldo: CORREGIR_TAPIJULAPA=False.
+CORREGIR_TAPIJULAPA=True
+ARCHIVO=Path("data/archive")
+
+def _fila_aft(txt,key):
+ for line in (x.strip() for x in txt.splitlines() if x.strip()):
+  for part in re.split(r"(?=AFT\d+\s+)",line):
+   if re.match(r"AFT\d+\s+",part,re.I) and norm(key) in norm(part):
+    seg=re.split(r"\s+(?:ACNA|AFC|AFT)\d+\s+",part,maxsplit=1,flags=re.I)[0]
+    a=nums(re.sub(r"^AFT\d+\s+","",seg,flags=re.I))
+    if len(a)>=6:
+     hp,qp,ha,qa=a[1:5]
+     if 0<qp<=20000 and 0<qa<=20000 and abs(ha-hp)<=5:return hp,qp,ha,qa
+    return None
+ return None
+
+def corregir_tapijulapa(rows):
+ if not CORREGIR_TAPIJULAPA:return rows
+ by={r["estacion"]:r for r in rows}
+ tp,ox=by.get("Tapijulapa"),by.get("Oxolotán")
+ if not tp or not ox:return rows
+ qt,qo,ht=tp.get("q_actual_m3s"),ox.get("q_actual_m3s"),tp.get("h_actual_m")
+ if qt is None or qo is None or ht is None or qt>=qo:return rows
+ hoy=(tp.get("fuente_fecha_hora") or "")[:10]
+ pares=[];ultimo=None
+ for f in sorted(ARCHIVO.glob("*/FUENTE1.txt"))[-30:]:
+  dia=f.parent.name
+  if hoy and dia>=hoy:continue
+  try:txt=f.read_text(encoding="utf-8",errors="replace")
+  except OSError:continue
+  a,b=_fila_aft(txt,"Tapijulapa"),_fila_aft(txt,"Oxolotan")
+  if not a:continue
+  hp,qp,ha,qa=a
+  if b and qa<b[3]:continue  # mismo error en ese boletín: no sirve de referencia
+  if abs(ha-hp)>=0.03:pares.append((qa-qp)/(ha-hp))
+  ultimo=(dia,ha,qa)
+ if not ultimo:return rows
+ try:
+  if (datetime.fromisoformat(hoy)-datetime.fromisoformat(ultimo[0])).days>10:return rows
+ except ValueError:return rows
+ pend=sorted(p for p in pares if 20<=p<=400)
+ dqdh=pend[len(pend)//2] if pend else 100.0
+ q=max(qo,round(ultimo[2]+dqdh*(ht-ultimo[1]),1))
+ tp.update(q_boletin_m3s=qt,q_actual_m3s=q,validacion=(tp.get("validacion") or "")+
+  f"|q_menor_que_oxolotan_estimado_con_boletin_{ultimo[0]}_dqdh_{round(dqdh)}")
+ qpo,hpt=ox.get("q_anterior_m3s"),tp.get("h_anterior_m")
+ if tp.get("q_anterior_m3s") is not None and qpo is not None and tp["q_anterior_m3s"]<qpo:
+  tp["q_anterior_m3s"]=max(qpo,round(ultimo[2]+dqdh*(hpt-ultimo[1]),1)) if hpt is not None else None
+ tp["delta_q_m3s"]=round(q-tp["q_anterior_m3s"],3) if tp.get("q_anterior_m3s") is not None else None
+ return rows
+
 def source_time_from_iso(s):
  try:return datetime.fromisoformat(s).timestamp() if s else None
  except (ValueError,TypeError):return None
@@ -166,6 +223,7 @@ def main():
   d.update(q_actual_m3s=q,fuente_fecha_hora=source_iso_value,validacion=validation)
  out.append(d)
  out=conservar_lecturas_recientes(out)
+ out=corregir_tapijulapa(out)
 
  payload={
   "fuente":"CONAGUA OCFS / fuentes ya recolectadas",

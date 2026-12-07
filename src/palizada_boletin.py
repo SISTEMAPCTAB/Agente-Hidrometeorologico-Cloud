@@ -79,7 +79,13 @@ def lecturas(text):
         ant = act = None
         if con_gasto:
             par = lambda k: r[k] if len(r) > k + 1 and r[k + 1] > 20 and (ok(r[k]) or r[k] > 100) else None
+            # 6-dic-2026 (diagnóstico semanal; Gilberto: "adelante con los cambios"): desde el 5-dic el OCFS publica el nivel del
+            # día SIN gasto ("3.58 283.20 3.56 0.0 32.0 25.0" el 5-dic; "3.56 3.56 0.0 33.0 24.0" el 6-dic) y Palizada se dejaba
+            # de guardar desde el 4-dic. El nivel sí es válido: se guarda (sólo nivel; el gasto no lo usa nadie del histórico).
+            #   6 números = par anterior + nivel actual sin gasto + clima · 5 con r[1] en rango de nivel = dos niveles sin gasto + clima.
             if len(r) in (7, 4):  ant, act = par(0), par(2)          # dos pares (+ clima)
+            elif len(r) == 6 and r[1] > 20 and ok(r[2]): ant, act = par(0), r[2]   # par anterior + nivel actual (sin gasto) + clima
+            elif len(r) == 5 and ok(r[0]) and ok(r[1]):  ant, act = r[0], r[1]     # dos niveles sin gasto + clima
             elif len(r) == 5:     act = par(0)                       # un par + clima = actual
             elif len(r) == 2:     ant = par(0)                       # fila cortada: sólo el día anterior
             else:                 continue
