@@ -161,6 +161,10 @@ def fetch_station(station):
         "temperature_f": parse_float(data.get("temperature")),
         "humidity_pct": parse_float(data.get("humidity")),
         "wind_mph": parse_float(data.get("windSpeed")),
+        # 7-dic-2026 (V111gz, viento en la costa): dirección y ráfaga si la página pública las trae (nombres según la versión de WeatherLink).
+        "wind_dir_deg": next((parse_float(data.get(k)) for k in ("windDirection", "windDir", "windDirectionDeg", "windDirDeg", "windDirectionLast") if parse_float(data.get(k)) is not None), None),
+        "wind_gust_mph": next((parse_float(data.get(k)) for k in ("windGust", "windGustSpeed", "hiWindSpeed", "windSpeedHi", "gust") if parse_float(data.get(k)) is not None), None),
+        "wind_dir_text": next((data.get(k) for k in ("windDirectionText", "windDirText", "windCompass") if isinstance(data.get(k), str)), None),
         "barometer_inhg": parse_float(data.get("barometer")),
         "source_url": url,
     }
