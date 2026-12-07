@@ -34,9 +34,16 @@ jobs:
         # 23-nov-2026: los ERDDAP de NOAA a veces no responden o bloquean por un rato las IP compartidas de GitHub (HTTP 403 "blacklist").
         # Eso no es falla del Agente: se avisa como advertencia, se conserva el último latest.json y se reintenta en el siguiente ciclo (6 h).
         run: |
+          # 7-dic-2026: si además el oleaje publicado tiene más de 13 h (dos ciclos perdidos, sin que el respaldo del VPS lo haya
+          # actualizado), el workflow termina en ERROR para que se note; antes quedaba "exitoso" aunque no bajara nada.
           if ! python src/oleaje_ww3.py; then
-            echo "::warning::ERDDAP de NOAA sin respuesta; se conserva el oleaje anterior y se reintenta en el siguiente ciclo."
+            EDAD=$(python -c "import json,datetime as d;g=json.load(open('data/oleaje/latest.json'))['generado_utc'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(g)).total_seconds()//3600))" 2>/dev/null || echo 99)
             echo "OMITIR=1" >> "$GITHUB_ENV"
+            if [ "$EDAD" -gt 13 ]; then
+              echo "::error::ERDDAP de NOAA sin respuesta y el oleaje publicado tiene ${EDAD} h (ni GitHub ni el respaldo del VPS lo han podido bajar)."
+              exit 1
+            fi
+            echo "::warning::ERDDAP de NOAA sin respuesta; el oleaje publicado tiene ${EDAD} h; se reintenta en el siguiente ciclo (y el VPS cada hora)."
           fi
       - name: Verificar producto
         if: env.OMITIR != '1'
