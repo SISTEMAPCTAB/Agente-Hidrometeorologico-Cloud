@@ -16,7 +16,10 @@ from pathlib import Path
 import urllib.request, urllib.parse, urllib.error
 
 OUT = Path('data/oleaje')
-SERVIDORES = ['https://coastwatch.pfeg.noaa.gov/erddap', 'https://upwell.pfeg.noaa.gov/erddap']
+# 7-dic-2026: también el ERDDAP de PacIOOS (Universidad de Hawái), que es quien PRODUCE este WAVEWATCH III global; los de NOAA son copias.
+# Mismo modelo y mismas variables; sirve cuando los ERDDAP de NOAA no responden (7-dic-2026: timeout y HTTP 403 todo el día).
+SERVIDORES = [('https://coastwatch.pfeg.noaa.gov/erddap', 'NWW3_Global_Best'), ('https://upwell.pfeg.noaa.gov/erddap', 'NWW3_Global_Best'),
+              ('https://pae-paha.pacioos.hawaii.edu/erddap', 'ww3_global')]
 DS = 'NWW3_Global_Best'
 VARS = ['Thgt', 'Tper', 'Tdir', 'whgt']
 CAJA = (17.5, 19.5, 265.0, 268.5)      # lat0, lat1, lon0, lon1 (0-360) = -95.0 a -91.5
@@ -33,12 +36,12 @@ UA = {'User-Agent': 'IPCET-Hidromet/1.0 (Agente Hidrometeorologico; oleaje)'}
 
 def pedir(consulta):
     ult = None
-    for base in SERVIDORES:
-        url = f'{base}/griddap/{DS}.csv?' + urllib.parse.quote(consulta, safe='=&,:*')   # ERDDAP pide [ ] ( ) codificados
-        for i in range(3):
+    for base, ds in SERVIDORES:
+        url = f'{base}/griddap/{ds}.csv?' + urllib.parse.quote(consulta, safe='=&,:*')   # ERDDAP pide [ ] ( ) codificados
+        for i in range(2):
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-                    return r.read().decode('utf-8'), base
+                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                    return r.read().decode('utf-8'), f'{base} ({ds})'
             except urllib.error.HTTPError as e:
                 cuerpo = e.read().decode('utf-8', 'ignore')[:300]
                 ult = f'{base}: HTTP {e.code} {cuerpo}'; print('   ', ult, file=sys.stderr)
@@ -98,7 +101,7 @@ def main():
         act = min(serie, key=lambda x: abs(dt.datetime.fromisoformat(x['t'].replace('Z', '+00:00')) - ahora)) if serie else None
         puntos[n] = {'costa': TRAMOS[n], 'celda': [c[0], round(c[1], 2)], 'actual': act, 'max72': mx,
                      'serie': [[x['t'], x['Hs'], x['Tp'], x['Dir'], x['Hw']] for x in serie]}
-    doc = {'generado_utc': ahora.isoformat(), 'fuente': f'NOAA WAVEWATCH III global 0.5° (PacIOOS/Universidad de Hawái), ERDDAP {base}, dataset {DS}',
+    doc = {'generado_utc': ahora.isoformat(), 'fuente': f'NOAA WAVEWATCH III global 0.5° (PacIOOS/Universidad de Hawái), ERDDAP {base}',
            'fin_pronostico': fin, 'campos_serie': ['tiempo_utc', 'Hs_m', 'Tp_s', 'dir_grados_desde', 'Hs_viento_m'], 'tramos': puntos}
     (OUT / 'latest.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     # referencias (una vez)
