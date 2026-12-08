@@ -18,8 +18,10 @@ import urllib.request, urllib.parse, urllib.error
 OUT = Path('data/oleaje')
 # 7-dic-2026: también el ERDDAP de PacIOOS (Universidad de Hawái), que es quien PRODUCE este WAVEWATCH III global; los de NOAA son copias.
 # Mismo modelo y mismas variables; sirve cuando los ERDDAP de NOAA no responden (7-dic-2026: timeout y HTTP 403 todo el día).
-SERVIDORES = [('https://coastwatch.pfeg.noaa.gov/erddap', 'NWW3_Global_Best'), ('https://upwell.pfeg.noaa.gov/erddap', 'NWW3_Global_Best'),
-              ('https://pae-paha.pacioos.hawaii.edu/erddap', 'ww3_global')]
+# 8-dic-2026: PacIOOS PRIMERO (los NOAA tardaban > 4 min en fallar y el respaldo del VPS se cortaba antes de llegar a PacIOOS), 45 s por
+# intento, y el servidor que responda se queda para el resto de las consultas de la corrida.
+SERVIDORES = [('https://pae-paha.pacioos.hawaii.edu/erddap', 'ww3_global'), ('https://coastwatch.pfeg.noaa.gov/erddap', 'NWW3_Global_Best'),
+              ('https://upwell.pfeg.noaa.gov/erddap', 'NWW3_Global_Best')]
 DS = 'NWW3_Global_Best'
 VARS = ['Thgt', 'Tper', 'Tdir', 'whgt']
 CAJA = (17.5, 19.5, 265.0, 268.5)      # lat0, lat1, lon0, lon1 (0-360) = -95.0 a -91.5
@@ -36,12 +38,14 @@ UA = {'User-Agent': 'IPCET-Hidromet/1.0 (Agente Hidrometeorologico; oleaje)'}
 
 def pedir(consulta):
     ult = None
-    for base, ds in SERVIDORES:
+    for base, ds in sorted(SERVIDORES, key=lambda s: s[0] != getattr(pedir, 'bueno', None)):
         url = f'{base}/griddap/{ds}.csv?' + urllib.parse.quote(consulta, safe='=&,:*')   # ERDDAP pide [ ] ( ) codificados
         for i in range(2):
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
-                    return r.read().decode('utf-8'), f'{base} ({ds})'
+                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+                    txt = r.read().decode('utf-8')
+                pedir.bueno = base
+                return txt, f'{base} ({ds})'
             except urllib.error.HTTPError as e:
                 cuerpo = e.read().decode('utf-8', 'ignore')[:300]
                 ult = f'{base}: HTTP {e.code} {cuerpo}'; print('   ', ult, file=sys.stderr)
