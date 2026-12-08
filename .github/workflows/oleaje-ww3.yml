@@ -4,7 +4,7 @@ name: Oleaje WW3 (costa de Tabasco)
 # Lo lee el modelo hidrológico (bloque V111bq). Cada 6 h: el dataset se actualiza unas 4 veces al día.
 on:
   schedule:
-    - cron: '23 1,7,13,19 * * *'
+    - cron: '23 */2 * * *'   # 8-dic-2026: GitHub se saltó las de 07:23 y 13:23 UTC; cada 2 h para no depender de una sola
   workflow_dispatch:
   push:
     branches: [main]
