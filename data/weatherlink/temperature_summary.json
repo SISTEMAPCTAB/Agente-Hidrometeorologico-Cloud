@@ -1,6 +1,6 @@
 {
   "date_local": "2026-12-08",
-  "updated_local": "2026-12-08T14:41:47.463067-06:00",
+  "updated_local": "2026-12-08T15:11:46.275296-06:00",
   "units": {
     "temperature": "°C",
     "heat_index": "°C"
@@ -16,6 +16,10 @@
       "motivo": "edad_mayor_2h"
     },
     {
+      "estacion": "Cipat Chiapas",
+      "motivo": "edad_mayor_2h"
+    },
+    {
       "estacion": "CitrusMax IP Gateway S2",
       "motivo": "edad_mayor_2h"
     },
@@ -26,10 +30,6 @@
     {
       "estacion": "IGeofisica-M2",
       "motivo": "edad_mayor_2h"
-    },
-    {
-      "estacion": "Impulsora",
-      "motivo": "sin_temperatura"
     },
     {
       "estacion": "La Pampa",
@@ -63,7 +63,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Tabasco",
       "ubicacion": "Dos Montes, Tab., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:10 PM",
       "latitude": 17.99313,
       "longitude": -92.81804,
       "nivel_riesgo_max": "Peligro"
@@ -77,7 +77,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Guatemala · Alto Usumacinta",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:10 PM",
       "latitude": 15.93269,
       "longitude": -90.54966,
       "nivel_riesgo_max": "Peligro"
@@ -91,7 +91,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Guatemala · Alto Usumacinta",
-      "last_valid_time": "Dec 08, 2026/ 2:00 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 16.17732,
       "longitude": -90.25323,
       "nivel_riesgo_max": "Peligro"
@@ -99,13 +99,13 @@
     {
       "estacion": "INSIVUMEH PETÉN",
       "max_temp_c": 32.2,
-      "max_temp_time": "Dec 08, 2026/ 2:41 PM",
+      "max_temp_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_index_c": 41.2,
       "max_heat_index_time": "Dec 08, 2026/ 1:11 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · San Pedro",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 16.91936,
       "longitude": -89.88395,
       "nivel_riesgo_max": "Peligro"
@@ -113,13 +113,13 @@
     {
       "estacion": "San Andres 2",
       "max_temp_c": 32.2,
-      "max_temp_time": "Dec 08, 2026/ 2:41 PM",
+      "max_temp_time": "Dec 08, 2026/ 3:10 PM",
       "max_heat_index_c": 41.1,
       "max_heat_index_time": "Dec 08, 2026/ 2:41 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · San Pedro",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:10 PM",
       "latitude": 16.97019,
       "longitude": -89.9117,
       "nivel_riesgo_max": "Peligro"
@@ -128,14 +128,28 @@
       "estacion": "LAS CRUCES 2 (PETEN)",
       "max_temp_c": 32.8,
       "max_temp_time": "Dec 08, 2026/ 2:40 PM",
-      "max_heat_index_c": 40.4,
-      "max_heat_index_time": "Dec 08, 2026/ 2:40 PM",
+      "max_heat_index_c": 40.8,
+      "max_heat_index_time": "Dec 08, 2026/ 3:10 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Las Cruces, Petén, Guatemala",
-      "last_valid_time": "Dec 08, 2026/ 2:40 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:10 PM",
       "latitude": 16.65839,
       "longitude": -90.2873,
+      "nivel_riesgo_max": "Peligro"
+    },
+    {
+      "estacion": "Sinai",
+      "max_temp_c": 31.1,
+      "max_temp_time": "Dec 08, 2026/ 3:00 PM",
+      "max_heat_index_c": 39.8,
+      "max_heat_index_time": "Dec 08, 2026/ 3:00 PM",
+      "max_heat_basis": "Índice de calor",
+      "territory": "Otra ubicación",
+      "ubicacion": "Palenque, Chis., Mexico",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
+      "latitude": 17.5475674,
+      "longitude": -91.9684445,
       "nivel_riesgo_max": "Peligro"
     },
     {
@@ -147,7 +161,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · La Pasión (Sayaxché)",
-      "last_valid_time": "Dec 08, 2026/ 2:00 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 16.06636,
       "longitude": -90.01305,
       "nivel_riesgo_max": "Peligro"
@@ -161,9 +175,37 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Tabasco",
       "ubicacion": "Villahermosa, Tab., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.98955,
       "longitude": -92.92012,
+      "nivel_riesgo_max": "Precaución extrema"
+    },
+    {
+      "estacion": "Urrutia",
+      "max_temp_c": 30.0,
+      "max_temp_time": "Dec 08, 2026/ 3:11 PM",
+      "max_heat_index_c": 38.8,
+      "max_heat_index_time": "Dec 08, 2026/ 3:11 PM",
+      "max_heat_basis": "Índice de calor",
+      "territory": "Guatemala/Petén",
+      "ubicacion": "Petén, Guatemala",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
+      "latitude": 16.89566,
+      "longitude": -91.03716,
+      "nivel_riesgo_max": "Precaución extrema"
+    },
+    {
+      "estacion": "SAN FRANCISCO",
+      "max_temp_c": 31.1,
+      "max_temp_time": "Dec 08, 2026/ 3:11 PM",
+      "max_heat_index_c": 38.8,
+      "max_heat_index_time": "Dec 08, 2026/ 3:11 PM",
+      "max_heat_basis": "Índice de calor",
+      "territory": "Guatemala/Petén",
+      "ubicacion": "San Francisco, Petén, Guatemala",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
+      "latitude": 16.80079,
+      "longitude": -89.93436,
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
@@ -175,7 +217,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Campeche",
       "ubicacion": "Cd. del Carmen, Camp. · costa",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 18.650475403961536,
       "longitude": -91.84057899276517,
       "nivel_riesgo_max": "Precaución extrema"
@@ -189,35 +231,21 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · La Pasión (Sayaxché)",
-      "last_valid_time": "Dec 08, 2026/ 2:00 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 16.13543,
       "longitude": -90.08037,
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
-      "estacion": "SAN FRANCISCO",
-      "max_temp_c": 30.6,
-      "max_temp_time": "Dec 08, 2026/ 1:41 PM",
-      "max_heat_index_c": 38.5,
-      "max_heat_index_time": "Dec 08, 2026/ 1:41 PM",
-      "max_heat_basis": "Índice de calor",
-      "territory": "Guatemala/Petén",
-      "ubicacion": "San Francisco, Petén, Guatemala",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
-      "latitude": 16.80079,
-      "longitude": -89.93436,
-      "nivel_riesgo_max": "Precaución extrema"
-    },
-    {
       "estacion": "ETM Bertollini",
       "max_temp_c": 31.1,
-      "max_temp_time": "Dec 08, 2026/ 2:41 PM",
+      "max_temp_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_index_c": 38.2,
       "max_heat_index_time": "Dec 08, 2026/ 2:12 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Tabasco",
       "ubicacion": "Emiliano Zapata, Tabasco, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.87247370428699,
       "longitude": -91.69870955795814,
       "nivel_riesgo_max": "Precaución extrema"
@@ -225,57 +253,43 @@
     {
       "estacion": "PALENQUE PCIVILCHIAPAS",
       "max_temp_c": 31.1,
-      "max_temp_time": "Dec 08, 2026/ 2:41 PM",
+      "max_temp_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_index_c": 38.2,
       "max_heat_index_time": "Dec 08, 2026/ 1:41 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Chiapas",
       "ubicacion": "Palenque, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.509318552164686,
       "longitude": -91.99415231356635,
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
-      "estacion": "Sinai",
+      "estacion": "SEMAR E.I.O. Cd. del Carmen.",
       "max_temp_c": 30.6,
-      "max_temp_time": "Dec 08, 2026/ 2:30 PM",
+      "max_temp_time": "Dec 08, 2026/ 2:40 PM",
       "max_heat_index_c": 37.9,
-      "max_heat_index_time": "Dec 08, 2026/ 2:30 PM",
+      "max_heat_index_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_basis": "Índice de calor",
-      "territory": "Otra ubicación",
-      "ubicacion": "Palenque, Chis., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:30 PM",
-      "latitude": 17.5475674,
-      "longitude": -91.9684445,
+      "territory": "Campeche",
+      "ubicacion": "Ciudad del Carmen, Camp., Mexico",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
+      "latitude": 18.63216,
+      "longitude": -91.83083,
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
       "estacion": "SANTA ANA 2",
-      "max_temp_c": 30.6,
-      "max_temp_time": "Dec 08, 2026/ 1:10 PM",
+      "max_temp_c": 31.1,
+      "max_temp_time": "Dec 08, 2026/ 3:10 PM",
       "max_heat_index_c": 37.6,
       "max_heat_index_time": "Dec 08, 2026/ 1:10 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Santa Ana, Petén, Guatemala",
-      "last_valid_time": "Dec 08, 2026/ 2:40 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:10 PM",
       "latitude": 16.80904,
       "longitude": -89.82333,
-      "nivel_riesgo_max": "Precaución extrema"
-    },
-    {
-      "estacion": "Urrutia",
-      "max_temp_c": 28.9,
-      "max_temp_time": "Dec 08, 2026/ 1:11 PM",
-      "max_heat_index_c": 37.4,
-      "max_heat_index_time": "Dec 08, 2026/ 1:11 PM",
-      "max_heat_basis": "Índice de calor",
-      "territory": "Guatemala/Petén",
-      "ubicacion": "Petén, Guatemala",
-      "last_valid_time": "Dec 08, 2026/ 1:16 PM",
-      "latitude": 16.89566,
-      "longitude": -91.03716,
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
@@ -293,20 +307,6 @@
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
-      "estacion": "SEMAR E.I.O. Cd. del Carmen.",
-      "max_temp_c": 30.6,
-      "max_temp_time": "Dec 08, 2026/ 2:40 PM",
-      "max_heat_index_c": 37.0,
-      "max_heat_index_time": "Dec 08, 2026/ 2:40 PM",
-      "max_heat_basis": "Índice de calor",
-      "territory": "Campeche",
-      "ubicacion": "Ciudad del Carmen, Camp., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:40 PM",
-      "latitude": 18.63216,
-      "longitude": -91.83083,
-      "nivel_riesgo_max": "Precaución extrema"
-    },
-    {
       "estacion": "Corocito / Hame",
       "max_temp_c": 30.0,
       "max_temp_time": "Dec 08, 2026/ 1:30 PM",
@@ -315,7 +315,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · La Pasión (Sayaxché)",
-      "last_valid_time": "Dec 08, 2026/ 2:30 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 16.1385,
       "longitude": -90.04509,
       "nivel_riesgo_max": "Precaución extrema"
@@ -324,14 +324,28 @@
       "estacion": "SALTO DE AGUA PCIVILCHIAPAS",
       "max_temp_c": 30.6,
       "max_temp_time": "Dec 08, 2026/ 2:41 PM",
-      "max_heat_index_c": 36.4,
-      "max_heat_index_time": "Dec 08, 2026/ 2:41 PM",
+      "max_heat_index_c": 36.7,
+      "max_heat_index_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Chiapas",
       "ubicacion": "Salto de Agua, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.557477002667454,
       "longitude": -92.33318002586083,
+      "nivel_riesgo_max": "Precaución extrema"
+    },
+    {
+      "estacion": "Chiquibul / Finca TBL",
+      "max_temp_c": 30.0,
+      "max_temp_time": "Dec 08, 2026/ 3:00 PM",
+      "max_heat_index_c": 36.3,
+      "max_heat_index_time": "Dec 08, 2026/ 3:00 PM",
+      "max_heat_basis": "Índice de calor",
+      "territory": "Guatemala/Petén",
+      "ubicacion": "Guatemala · Alto Usumacinta",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
+      "latitude": 16.12173290317917,
+      "longitude": -90.38307342678308,
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
@@ -343,7 +357,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Sayaxché, Petén, Guatemala",
-      "last_valid_time": "Dec 08, 2026/ 2:00 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 16.28594,
       "longitude": -90.1160883,
       "nivel_riesgo_max": "Precaución extrema"
@@ -357,35 +371,21 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · Machaquilá–La Pasión",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 16.19771,
       "longitude": -89.44189,
       "nivel_riesgo_max": "Precaución extrema"
     },
     {
-      "estacion": "Chiquibul / Finca TBL",
-      "max_temp_c": 29.4,
-      "max_temp_time": "Dec 08, 2026/ 2:30 PM",
-      "max_heat_index_c": 35.3,
-      "max_heat_index_time": "Dec 08, 2026/ 2:30 PM",
-      "max_heat_basis": "Índice de calor",
-      "territory": "Guatemala/Petén",
-      "ubicacion": "Guatemala · Alto Usumacinta",
-      "last_valid_time": "Dec 08, 2026/ 2:30 PM",
-      "latitude": 16.12173290317917,
-      "longitude": -90.38307342678308,
-      "nivel_riesgo_max": "Precaución extrema"
-    },
-    {
       "estacion": "ACALA PCIVILCHIAPAS",
       "max_temp_c": 31.1,
-      "max_temp_time": "Dec 08, 2026/ 2:41 PM",
-      "max_heat_index_c": 34.6,
-      "max_heat_index_time": "Dec 08, 2026/ 2:41 PM",
+      "max_temp_time": "Dec 08, 2026/ 3:11 PM",
+      "max_heat_index_c": 34.8,
+      "max_heat_index_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_basis": "Índice de calor",
       "territory": "Chiapas",
       "ubicacion": "Acala, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 16.551563869309945,
       "longitude": -92.80764908985248,
       "nivel_riesgo_max": "Precaución extrema"
@@ -399,7 +399,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Tabasco",
       "ubicacion": "Los Ídolos, Tab., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 18.32033,
       "longitude": -92.68096,
       "nivel_riesgo_max": "Precaución extrema"
@@ -427,7 +427,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Chiapas",
       "ubicacion": "Pichucalco, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.512046894474906,
       "longitude": -93.12037257077688,
       "nivel_riesgo_max": "Precaución"
@@ -441,7 +441,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Chiapas",
       "ubicacion": "Ixhuatán, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.29237731295197,
       "longitude": -93.00811449381138,
       "nivel_riesgo_max": "Precaución"
@@ -455,7 +455,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Otra ubicación",
       "ubicacion": "Alvarado, Ver., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 18.7656,
       "longitude": -95.75812,
       "nivel_riesgo_max": "Precaución"
@@ -469,7 +469,7 @@
       "max_heat_basis": "Índice de calor",
       "territory": "Chiapas",
       "ubicacion": "Chilón, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.105451400172726,
       "longitude": -92.27173945410061,
       "nivel_riesgo_max": "Precaución"
@@ -483,7 +483,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Benito Juárez Garcia Poblado C-21, Tab., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:00 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 18.09037,
       "longitude": -93.55308,
       "nivel_riesgo_max": "Normal"
@@ -497,7 +497,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Tabasco, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:30 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 18.20651,
       "longitude": -93.5336,
       "nivel_riesgo_max": "Normal"
@@ -525,7 +525,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Ingenio Presidente Benito Juárez, Tab., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:00 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 18.0004,
       "longitude": -93.58645,
       "nivel_riesgo_max": "Normal"
@@ -539,7 +539,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Juárez, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.61211421477377,
       "longitude": -93.17341726520368,
       "nivel_riesgo_max": "Normal"
@@ -553,7 +553,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Ingenio Presidente Benito Juárez, Tab., Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:00 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:00 PM",
       "latitude": 17.95535,
       "longitude": -93.71245,
       "nivel_riesgo_max": "Normal"
@@ -567,9 +567,23 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Coatzacoalcos, Ver. · costa",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 18.14999,
       "longitude": -94.41187,
+      "nivel_riesgo_max": "Normal"
+    },
+    {
+      "estacion": "CitrusMax LTE AI S1",
+      "max_temp_c": 24.4,
+      "max_temp_time": "Dec 08, 2026/ 3:10 PM",
+      "max_heat_index_c": 24.4,
+      "max_heat_index_time": "Dec 08, 2026/ 3:10 PM",
+      "max_heat_basis": "Temperatura del aire",
+      "territory": "Otra ubicación",
+      "ubicacion": "Las Choapas, Ver. · Tonalá",
+      "last_valid_time": "Dec 08, 2026/ 3:10 PM",
+      "latitude": 17.76771,
+      "longitude": -94.05488,
       "nivel_riesgo_max": "Normal"
     },
     {
@@ -581,7 +595,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Amatán, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.371240846687854,
       "longitude": -92.82057290344933,
       "nivel_riesgo_max": "Normal"
@@ -595,7 +609,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Berriozábal, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 16.80090689524171,
       "longitude": -93.2648986889818,
       "nivel_riesgo_max": "Normal"
@@ -615,29 +629,15 @@
       "nivel_riesgo_max": "Normal"
     },
     {
-      "estacion": "CitrusMax LTE AI S1",
-      "max_temp_c": 23.9,
-      "max_temp_time": "Dec 08, 2026/ 12:10 AM",
-      "max_heat_index_c": 23.9,
-      "max_heat_index_time": "Dec 08, 2026/ 12:10 AM",
-      "max_heat_basis": "Temperatura del aire",
-      "territory": "Otra ubicación",
-      "ubicacion": "Las Choapas, Ver. · Tonalá",
-      "last_valid_time": "Dec 08, 2026/ 2:40 PM",
-      "latitude": 17.76771,
-      "longitude": -94.05488,
-      "nivel_riesgo_max": "Normal"
-    },
-    {
       "estacion": "OSTUACÁN PCIVILCHIAPAS",
       "max_temp_c": 23.3,
-      "max_temp_time": "Dec 08, 2026/ 2:41 PM",
+      "max_temp_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_index_c": 23.3,
-      "max_heat_index_time": "Dec 08, 2026/ 2:41 PM",
+      "max_heat_index_time": "Dec 08, 2026/ 3:11 PM",
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Ostuacán, Chiapas, Mexico",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 17.405632171522726,
       "longitude": -93.33725558941109,
       "nivel_riesgo_max": "Normal"
@@ -665,7 +665,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Huehuetenango · Ixcán → Lacantún",
-      "last_valid_time": "Dec 08, 2026/ 2:41 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:11 PM",
       "latitude": 15.80186,
       "longitude": -91.31472,
       "nivel_riesgo_max": "Normal"
@@ -707,7 +707,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Huehuetenango · Ixcán → Lacantún",
-      "last_valid_time": "Dec 08, 2026/ 2:40 PM",
+      "last_valid_time": "Dec 08, 2026/ 3:10 PM",
       "latitude": 15.829761731671608,
       "longitude": -91.4767506171592,
       "nivel_riesgo_max": "Normal"
@@ -731,6 +731,14 @@
       "nivel_riesgo": "Peligro"
     },
     {
+      "territorio": "Otra ubicación",
+      "estaciones": 7,
+      "max_temp_c": 31.1,
+      "max_heat_index_c": 39.8,
+      "estacion_mas_caliente": "Sinai",
+      "nivel_riesgo": "Peligro"
+    },
+    {
       "territorio": "Campeche",
       "estaciones": 3,
       "max_temp_c": 31.7,
@@ -744,14 +752,6 @@
       "max_temp_c": 31.1,
       "max_heat_index_c": 38.2,
       "estacion_mas_caliente": "PALENQUE PCIVILCHIAPAS",
-      "nivel_riesgo": "Precaución extrema"
-    },
-    {
-      "territorio": "Otra ubicación",
-      "estaciones": 7,
-      "max_temp_c": 30.6,
-      "max_heat_index_c": 37.9,
-      "estacion_mas_caliente": "Sinai",
       "nivel_riesgo": "Precaución extrema"
     }
   ],
