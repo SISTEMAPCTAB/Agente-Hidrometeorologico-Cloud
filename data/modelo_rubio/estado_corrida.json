@@ -1,20 +1,20 @@
 {
  "producto": "Modelo Hidrológico AMH-TAB: último intento no publicado",
- "intento_utc": "2026-12-08T08:47:30.998Z",
- "intento_local": "2026-12-08T02:47-06:00",
+ "intento_utc": "2026-12-08T09:47:26.563Z",
+ "intento_local": "2026-12-08T03:47-06:00",
  "publicada": false,
- "motivo": "lectura de nivel de hace 12.8 h (máximo 6 h)",
+ "motivo": "lectura de nivel de hace 13.8 h (máximo 6 h)",
  "calidad_entrada": {
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 12.8,
-   "Teapa": 12.8,
-   "San Joaquín": 8.8,
-   "Puyacatengo": 8.8,
-   "Pueblo Nuevo": 8.8
+   "Tapijulapa": 13.8,
+   "Teapa": 13.8,
+   "San Joaquín": 9.8,
+   "Puyacatengo": 9.8,
+   "Pueblo Nuevo": 9.8
   },
-  "edad_max_h": 12.8,
+  "edad_max_h": 13.8,
   "sin_lectura": [],
   "heredadas": [
    "Tapijulapa (heredado)",
@@ -22,48 +22,48 @@
   ],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 8.8,
+    "nivel_h": 9.8,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 8.8,
+    "nivel_h": 9.8,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 8.8,
+    "nivel_h": 9.8,
     "estado": "observado",
-    "gasto_h": 16
+    "gasto_h": 17
    },
    "González": {
-    "nivel_h": 8.8,
+    "nivel_h": 9.8,
     "estado": "observado",
-    "gasto_h": 16
+    "gasto_h": 17
    },
    "Boca del Cerro": {
-    "nivel_h": 8.8,
+    "nivel_h": 9.8,
     "estado": "observado",
-    "gasto_h": 16
+    "gasto_h": 17
    },
    "Salto de Agua": {
-    "nivel_h": 8.8,
+    "nivel_h": 9.8,
     "estado": "observado",
-    "gasto_h": 16
+    "gasto_h": 17
    },
    "Macuspana": {
-    "nivel_h": 8.8,
+    "nivel_h": 9.8,
     "estado": "observado",
-    "gasto_h": 16
+    "gasto_h": 17
    }
   },
   "version_codigo": "V111gx",
   "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-12-07 18 UTC · Tulijá: WeatherNext 2 · Puxcatán: ensamble SMN corregido · corrida 2026-12-07; respaldo ensamble SMN / NOAA",
   "lluvia_de_respaldo": false,
   "apta": false,
-  "motivo": "lectura de nivel de hace 12.8 h (máximo 6 h)"
+  "motivo": "lectura de nivel de hace 13.8 h (máximo 6 h)"
  },
  "regla": "V111ac: no se publica si algún nivel de la Sierra o Pueblo Nuevo tiene más de 6 h o no es válido",
- "_subido_epoch": 1796719663.5118937,
- "_clave": "lectura de nivel de hace 12.8 h (máximo 6 h)"
+ "_subido_epoch": 1796723259.127406,
+ "_clave": "lectura de nivel de hace 13.8 h (máximo 6 h)"
 }
