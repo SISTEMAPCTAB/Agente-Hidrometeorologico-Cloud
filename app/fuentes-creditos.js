@@ -6,8 +6,11 @@
     ['CONAGUA · Organismo de Cuenca Golfo Centro','Informe matutino de niveles de Coatzacoalcos–Tonalá (San José del Carmen).','https://www.gob.mx/conagua'],
     ['INSIVUMEH, Guatemala','Boletín hidrológico de niveles y caudales (BHVGM) y saturación de suelos de las cuencas altas que drenan hacia México.','https://insivumeh.gob.gt/hidrologia-aplicada-sub-menu/'],
     ['WeatherLink (Davis Instruments)','Estaciones meteorológicas automáticas; la App conserva fuente, hora y calidad del dato.','https://www.weatherlink.com/'],
-    ['NOAA · WAVEWATCH III (ERDDAP de NOAA CoastWatch)','Altura significante del oleaje frente a la costa de Tabasco; el Modelo Hidrológico AMH-TAB lo consulta cuatro veces al día.','https://coastwatch.pfeg.noaa.gov/erddap/griddap/NWW3_Global_Best.html'],
-    ['Instituto Nacional de Estadística y Geografía (INEGI)','Cartografía, subcuencas y red hidrográfica 1:50,000; localidades del Censo 2020.','https://www.inegi.org.mx/'],
+    ['NOAA · WAVEWATCH III (PacIOOS, Universidad de Hawái; copias en NOAA CoastWatch)','Altura significante del oleaje frente a la costa de Tabasco, comparada con el Frente Frío No. 2; se consulta cada 2 h (nueva corrida del modelo cada 6 h).','https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html'],
+    ['ECMWF · IFS (viento a 10 m)','Viento pronosticado frente a la costa, junto al oleaje en el Mapa operativo.','https://www.ecmwf.int/'],
+    ['Instituto Nacional de Estadística y Geografía (INEGI)','Cartografía, límites municipales, subcuencas y red hidrográfica 1:50,000; localidades del Censo de Población y Vivienda 2020 y sus indicadores (ITER), con los que el modelo calcula la vulnerabilidad social por localidad.','https://www.inegi.org.mx/'],
+    ['SEDATU · Viviendas dañadas por las inundaciones de 2020 (mapa RMGIR, CENAPRED)','Daño por localidad usado para validar los listados de localidades del modelo.','https://www.gob.mx/sedatu'],
+    ['NASA · SMAP L4 (humedad del suelo, vía el modelo)','Humedad del suelo con que el modelo ajusta la respuesta del río Tulijá.','https://smap.jpl.nasa.gov/'],
     ['Google DeepMind · WeatherNext 2 y ECMWF · IFS (vía el modelo)','Lluvia pronosticada con que el modelo calcula los ríos de la Sierra y el Tulijá (WeatherNext 2, IA; ECMWF IFS de respaldo), mostrada en el apartado del modelo.','https://deepmind.google/science/weathernext/'],
     ['Modelo Hidrológico Grijalva-Usumacinta','Pronóstico experimental 0–72 h del Modelo Hidrológico AMH-TAB, calculado con los datos que integra este portal.','']
   ];
