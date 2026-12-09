@@ -51,7 +51,7 @@
   render = function(){
     if(state.current==='pronostico'){
       const d=state.data.fuentesPublicas||{};
-      $('#pageTitle').textContent='Pronóstico SMN 96 / 360 h';
+      $('#pageTitle').textContent='Pronóstico de lluvia';
       $('#content').innerHTML=`<div class="grid">${smn96Panel(d)}${smn360Panel(d)}${liveStatusPanel()}</div>`;
       return;
     }

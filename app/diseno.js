@@ -33,7 +33,7 @@ document.body.dataset.section=section;
  if(!$('.ui-context',c)){
  const box=element('div','ui-context'+(section==='modelo'||section==='pronostico'?' forecast':''));
  if(section==='modelo'){box.innerHTML='<strong>◇ Pronóstico experimental · H+24 / H+36 / H+72</strong><small>Son horizontes del modelo, no observaciones actuales. Consulta la fecha de corrida, su vigencia y las fuentes que aparecen debajo. Nivel: m · Gasto: m³/s.</small>'}
- else if(section==='pronostico'){box.innerHTML='<strong>◇ Pronósticos meteorológicos</strong><small>Las ventanas y fechas de validez pertenecen a cada producto del SMN. No son lluvia observada.</small>'}
+ else if(section==='pronostico'){box.innerHTML='<strong>◇ Pronóstico de lluvia</strong><small>SMN (96 y 360 h) y lluvia por cuenca de ECMWF IFS / WeatherNext 2 que usa el modelo. Cada producto tiene su propia ventana y fecha de validez. No es lluvia observada.</small>'}
  else if(section==='resumen'){box.innerHTML='<strong>● Observaciones y seguimiento operativo</strong><small>Consulta la fecha de cada lectura; las estaciones pueden tener horas distintas. «Sin datos» no significa nivel cero ni ausencia de lluvia.</small>'}
  else{box.textContent='Consulta la fecha, fuente y calidad de cada registro. Los avisos de vigencia se conservan en cada apartado.'}
  c.prepend(box);
