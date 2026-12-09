@@ -1,7 +1,7 @@
 (() => {
   const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   function clean(){
-    if(document.getElementById('pageTitle')?.textContent?.trim()!=='Resumen operativo')return;
+    if(document.getElementById('pageTitle')?.textContent?.trim()!=='Datos hidrometeorológicos')return;
     const content=document.getElementById('content');
     if(!content)return;
     content.querySelector('#timeline12h')?.remove();

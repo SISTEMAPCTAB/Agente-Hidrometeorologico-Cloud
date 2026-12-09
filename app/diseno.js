@@ -40,7 +40,7 @@ document.body.dataset.section=section;
  }
  if(false&&section==='resumen'&&!$('.ui-intro',c)){
  const hero=element('section','ui-intro');hero.innerHTML='<div class="ui-kicker">AMH · Sección Tabasco</div><h2>Seguimiento hidrológico</h2><p>Grijalva · Usumacinta · Tonalá. Niveles, tendencias y lluvia para la consulta operativa.</p>';
- const links=element('div','ui-links');for(const [id,label] of [['mapa','◎ Mapa operativo'],['weather','☂ Lluvia observada'],['modelo','◇ Pronóstico H+24 · 36 · 72']]){const b=element('button','',label);b.onclick=()=>navigate(id);links.append(b)}hero.append(links);c.prepend(hero);
+ const links=element('div','ui-links');for(const [id,label] of [['mapa','◎ Mapa situacional'],['weather','☂ Lluvia observada'],['modelo','◇ Pronóstico H+24 · 36 · 72']]){const b=element('button','',label);b.onclick=()=>navigate(id);links.append(b)}hero.append(links);c.prepend(hero);
  }
  for(const wrap of c.querySelectorAll('.table-wrap,.op-table-wrap,.analysis-table-wrap')){
  if(wrap.dataset.uiReady)continue;wrap.dataset.uiReady='1';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tabla de información hidrológica; desplazamiento horizontal disponible');

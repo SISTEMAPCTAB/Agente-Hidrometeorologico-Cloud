@@ -7,7 +7,7 @@
     ['INSIVUMEH, Guatemala','Boletín hidrológico de niveles y caudales (BHVGM) y saturación de suelos de las cuencas altas que drenan hacia México.','https://insivumeh.gob.gt/hidrologia-aplicada-sub-menu/'],
     ['WeatherLink (Davis Instruments)','Estaciones meteorológicas automáticas; la App conserva fuente, hora y calidad del dato.','https://www.weatherlink.com/'],
     ['NOAA · WAVEWATCH III (PacIOOS, Universidad de Hawái; copias en NOAA CoastWatch)','Altura significante del oleaje frente a la costa de Tabasco, comparada con el Frente Frío No. 2; se consulta cada 2 h (nueva corrida del modelo cada 6 h).','https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.html'],
-    ['ECMWF · IFS (viento a 10 m)','Viento pronosticado frente a la costa, junto al oleaje en el Mapa operativo.','https://www.ecmwf.int/'],
+    ['ECMWF · IFS (viento a 10 m)','Viento pronosticado frente a la costa, junto al oleaje en el Mapa situacional.','https://www.ecmwf.int/'],
     ['Instituto Nacional de Estadística y Geografía (INEGI)','Cartografía, límites municipales, subcuencas y red hidrográfica 1:50,000; localidades del Censo de Población y Vivienda 2020 y sus indicadores (ITER), con los que el modelo calcula la vulnerabilidad social por localidad.','https://www.inegi.org.mx/'],
     ['SEDATU · Viviendas dañadas por las inundaciones de 2020 (mapa RMGIR, CENAPRED)','Daño por localidad usado para validar los listados de localidades del modelo.','https://www.gob.mx/sedatu'],
     ['NASA · SMAP L4 (humedad del suelo, vía el modelo)','Humedad del suelo con que el modelo ajusta la respuesta del río Tulijá.','https://smap.jpl.nasa.gov/'],

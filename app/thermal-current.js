@@ -10,7 +10,7 @@
     return [...document.querySelectorAll('#content .op-alert')].find(el=>/Mayor (señal térmica|temperatura)/i.test(el.textContent||''))||null;
   }
   function render(data){
-    if(document.getElementById('pageTitle')?.textContent?.trim()!=='Resumen operativo')return;
+    if(document.getElementById('pageTitle')?.textContent?.trim()!=='Datos hidrometeorológicos')return;
     const rows=(data?.stations||[]).filter(validTabasco).map(s=>({...s,_c:f2c(s.temperature_f)})).filter(s=>Number.isFinite(s._c)).sort((a,b)=>b._c-a._c);
     const top=rows[0],card=findThermalCard();
     if(!top||!card)return;

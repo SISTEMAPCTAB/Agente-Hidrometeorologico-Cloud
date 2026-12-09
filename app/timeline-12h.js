@@ -9,7 +9,7 @@
     return `<article class="timeline-card ${cls(s.evolucion_operativa_12h)}"><div class="timeline-head"><strong>${esc(s.sistema)}</strong><span>${esc(s.evolucion_operativa_12h||'s/d')}</span></div><div class="timeline-counts"><span>↑ ${Number(h.ascendentes||0)} asc.</span><span>→ ${Number(h.estables||0)} est.</span><span>↓ ${Number(h.descendentes||0)} desc.</span></div>${stations.length?`<div class="timeline-stations">${stations.map(x=>`<div><b>${esc(x.estacion)}</b><span>${Number(x.delta_m)>=0?'+':''}${Number(x.delta_m).toFixed(2)} m · ${esc(x.tendencia_12h)}</span><small>${esc(x.inicio)} → ${esc(x.fin)}</small></div>`).join('')}</div>`:'<p class="muted">Sin dos observaciones reales comparables en la ventana.</p>'}</article>`;
   }
   function render(){
-    if(document.getElementById('pageTitle')?.textContent?.trim()!=='Resumen operativo'||!payload)return;
+    if(document.getElementById('pageTitle')?.textContent?.trim()!=='Datos hidrometeorológicos'||!payload)return;
     const content=document.getElementById('content'); if(!content)return;
     content.querySelector('#timeline12h')?.remove();
     const el=document.createElement('section'); el.id='timeline12h'; el.className='panel wide timeline-panel';
@@ -17,5 +17,5 @@
     const grid=content.querySelector('.grid'); (grid||content).append(el);
   }
   async function load(){try{const r=await fetch(URL,{cache:'no-store'});if(r.ok)payload=await r.json();render()}catch(e){console.warn('Timeline 12 h no disponible',e)}}
-  document.addEventListener('DOMContentLoaded',()=>{load();const t=document.getElementById('pageTitle'),c=document.getElementById('content');if(t)new MutationObserver(()=>setTimeout(render,0)).observe(t,{childList:true,subtree:true});if(c)new MutationObserver(()=>{if(document.getElementById('pageTitle')?.textContent?.trim()==='Resumen operativo'&&!c.querySelector('#timeline12h'))setTimeout(render,0)}).observe(c,{childList:true});setInterval(()=>{if(!document.hidden)load()},60000)});
+  document.addEventListener('DOMContentLoaded',()=>{load();const t=document.getElementById('pageTitle'),c=document.getElementById('content');if(t)new MutationObserver(()=>setTimeout(render,0)).observe(t,{childList:true,subtree:true});if(c)new MutationObserver(()=>{if(document.getElementById('pageTitle')?.textContent?.trim()==='Datos hidrometeorológicos'&&!c.querySelector('#timeline12h'))setTimeout(render,0)}).observe(c,{childList:true});setInterval(()=>{if(!document.hidden)load()},60000)});
 })();
