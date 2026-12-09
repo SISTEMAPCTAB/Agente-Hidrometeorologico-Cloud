@@ -218,9 +218,21 @@ def mark_legacy_rollovers(events):
     return ordered
 
 
+def fuera_de_ventana(e, ini_utc):
+    """9-dic-2026 (Gilberto: San Cayetano Consola salía con 51.3 mm "de hoy" que no eran de hoy). Un incremento que llegó después de un hueco
+    de datos (intervalo_incierto) pudo haber caído ANTES del inicio de la ventana: si su lectura anterior ('desde') es anterior al inicio,
+    o si no se sabe (eventos viejos sin 'desde' que vinieron de un reinicio diario sin puente), no se cuenta en esa ventana."""
+    if not e.get("intervalo_incierto"):
+        return False
+    d = iso_to_dt(e.get("desde"))
+    if d is None:
+        return e.get("metodo") in ("rollover_sin_puente", "inicio_sin_referencia")
+    return d < ini_utc
+
+
 def window_sum(events, now_utc, hours):
     cutoff = now_utc - timedelta(hours=hours)
-    return r1(sum(float(e["mm"]) for e in events if iso_to_dt(e.get("ts")) and iso_to_dt(e["ts"]) > cutoff))
+    return r1(sum(float(e["mm"]) for e in events if iso_to_dt(e.get("ts")) and iso_to_dt(e["ts"]) > cutoff and not fuera_de_ventana(e, cutoff)))
 
 
 def since_08_local(events, now_utc, coverage_hours):
@@ -234,7 +246,7 @@ def since_08_local(events, now_utc, coverage_hours):
     if coverage_hours < horas:
         return None, None
     ini_utc = ini.astimezone(timezone.utc)
-    v = r1(sum(float(e["mm"]) for e in events if iso_to_dt(e.get("ts")) and iso_to_dt(e["ts"]) > ini_utc))
+    v = r1(sum(float(e["mm"]) for e in events if iso_to_dt(e.get("ts")) and iso_to_dt(e["ts"]) > ini_utc and not fuera_de_ventana(e, ini_utc)))
     return v, ini.isoformat()
 
 
@@ -249,7 +261,7 @@ def corte_08_local(events, now_utc, coverage_hours):
     if coverage_hours < (now_local - ini).total_seconds() / 3600:
         return None, None
     a, b = ini.astimezone(timezone.utc), fin.astimezone(timezone.utc)
-    v = r1(sum(float(e["mm"]) for e in events if iso_to_dt(e.get("ts")) and a < iso_to_dt(e["ts"]) <= b))
+    v = r1(sum(float(e["mm"]) for e in events if iso_to_dt(e.get("ts")) and a < iso_to_dt(e["ts"]) <= b and not fuera_de_ventana(e, a)))
     return v, fin.isoformat()
 
 
@@ -342,6 +354,7 @@ def main():
                         "metodo": increment_method,
                         "rollover_incierto": rollover_uncertain,
                         "intervalo_incierto": prev_obs is None or (observed-prev_obs).total_seconds()>3600,
+                        "desde": prev_obs.isoformat() if prev_obs else None,
                     })
 
                 month_key = observed_local.strftime("%Y-%m")
