@@ -1,11 +1,11 @@
 {
   "fuente": "INSIVUMEH",
   "producto": "BHVGM · estaciones Alto Usumacinta",
-  "consultado_utc": "2026-12-10T00:11:35.520361+00:00",
+  "consultado_utc": "2026-12-10T02:11:43.574712+00:00",
   "url_pdf": "https://insivumeh.gob.gt/hidrologia/hidro/niveles/BHVGM.pdf",
   "fecha": "09/12/2026",
-  "hora": "14:00",
-  "boletin": "1029-2026",
+  "hora": "20:00",
+  "boletin": "1030-2026",
   "estaciones": [
     {
       "estacion": "El Tigre",
@@ -15,11 +15,11 @@
       "nivel_referencia_max_m": 10.0,
       "caudal_referencia_min_m3s": 486.87,
       "caudal_referencia_max_m3s": 2856.43,
-      "nivel_instantaneo_m": 6.05,
-      "caudal_instantaneo_m3s": 1139.04,
+      "nivel_instantaneo_m": 6.09,
+      "caudal_instantaneo_m3s": 1156.43,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 14:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     },
     {
       "estacion": "El Porvenir",
@@ -33,7 +33,7 @@
       "caudal_instantaneo_m3s": 266.87,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 14:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     },
     {
       "estacion": "Machaquilá",
@@ -47,7 +47,7 @@
       "caudal_instantaneo_m3s": 0.54,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 14:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     },
     {
       "estacion": "San Pedro Mactún",
@@ -57,11 +57,11 @@
       "nivel_referencia_max_m": 2.0,
       "caudal_referencia_min_m3s": 6.49,
       "caudal_referencia_max_m3s": 64.24,
-      "nivel_instantaneo_m": 1.43,
-      "caudal_instantaneo_m3s": 22.56,
+      "nivel_instantaneo_m": 1.42,
+      "caudal_instantaneo_m3s": 22.12,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 14:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     },
     {
       "estacion": "San Agustín Chixoy",
@@ -71,11 +71,11 @@
       "nivel_referencia_max_m": 3.0,
       "caudal_referencia_min_m3s": 121.4,
       "caudal_referencia_max_m3s": 904.28,
-      "nivel_instantaneo_m": 0.7,
-      "caudal_instantaneo_m3s": 265.39,
+      "nivel_instantaneo_m": 0.75,
+      "caudal_instantaneo_m3s": 279.28,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 14:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     },
     {
       "estacion": "Playa Grande",
@@ -85,12 +85,11 @@
       "nivel_referencia_max_m": 1.9,
       "caudal_referencia_min_m3s": 178.87,
       "caudal_referencia_max_m3s": 633.81,
-      "nivel_instantaneo_m": 0.05,
-      "caudal_instantaneo_m3s": 206.35,
-      "estado_dato": "heredado",
+      "nivel_instantaneo_m": -0.02,
+      "caudal_instantaneo_m3s": 193.49,
+      "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 08:00",
-      "heredado_en_utc": "2026-12-10T00:11:35.520361+00:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     },
     {
       "estacion": "San Luis Ixcán",
@@ -102,10 +101,9 @@
       "caudal_referencia_max_m3s": 76.39,
       "nivel_instantaneo_m": 0.45,
       "caudal_instantaneo_m3s": 41.83,
-      "estado_dato": "heredado",
+      "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 08:00",
-      "heredado_en_utc": "2026-12-10T00:11:35.520361+00:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     },
     {
       "estacion": "Puente Chocox",
@@ -115,17 +113,17 @@
       "nivel_referencia_max_m": 2.33,
       "caudal_referencia_min_m3s": 7.9,
       "caudal_referencia_max_m3s": 110.1,
-      "nivel_instantaneo_m": 0.65,
-      "caudal_instantaneo_m3s": 10.0,
+      "nivel_instantaneo_m": 0.64,
+      "caudal_instantaneo_m3s": 9.75,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "09/12/2026 14:00"
+      "ultima_observacion_fuente": "09/12/2026 20:00"
     }
   ],
   "errors": [],
   "nota": "Se prioriza dato estructurado del BHVGM; si falta una lectura, se conserva el último valor válido y se marca heredado. Ausencia nunca equivale a cero.",
-  "observadas": 6,
-  "heredadas": 2,
+  "observadas": 8,
+  "heredadas": 0,
   "sin_dato": 0,
   "estado": "ok"
 }
