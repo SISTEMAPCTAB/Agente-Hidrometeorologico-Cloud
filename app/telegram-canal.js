@@ -16,13 +16,13 @@
   if(cerrado||document.querySelector('.tg-aviso'))return;
   const ref=document.getElementById('statusStrip')||document.getElementById('content');if(!ref)return;
   const d=document.createElement('div');d.className='tg-aviso';d.setAttribute('translate','no');
-  d.innerHTML=`<span style="font-size:20px">📲</span><span class="tg-txt"><b>Alertas en Telegram:</b> lluvia intensa, ríos cerca del NAMO o subiendo rápido y oleaje como el del Frente Frío No. 2, con el mapa de isoyetas y niveles cada mañana.<small>Información de apoyo del Modelo Hidrológico AMH-TAB; no sustituye los avisos oficiales de CONAGUA, SMN ni Protección Civil (IPCET).</small></span><a class="tg-btn" href="${URL_CANAL}" target="_blank" rel="noopener">Unirse al canal</a><button class="tg-x" type="button" aria-label="Cerrar aviso">×</button>`;
+  d.innerHTML=`<span style="font-size:20px">📲</span><span class="tg-txt"><b>Avisos en Telegram:</b> lluvia intensa, ríos cerca del NAMO o subiendo rápido y oleaje como el del Frente Frío No. 2, con el mapa de isoyetas y niveles cada mañana.<small>Información de apoyo del Modelo Hidrológico AMH-TAB; no sustituye los avisos oficiales de CONAGUA, SMN ni Protección Civil (IPCET).</small></span><a class="tg-btn" href="${URL_CANAL}" target="_blank" rel="noopener">Unirse al canal</a><button class="tg-x" type="button" aria-label="Cerrar aviso">×</button>`;
   d.querySelector('.tg-x').onclick=()=>{d.remove();try{localStorage.setItem(CLAVE,'1')}catch(e){}};
   ref.insertAdjacentElement(ref.id==='statusStrip'?'afterend':'beforebegin',d);
  }
  function menu(){
   const s=document.getElementById('sidebar');if(!s||s.querySelector('.tg-menu'))return;
-  const a=document.createElement('a');a.className='tg-menu';a.href=URL_CANAL;a.target='_blank';a.rel='noopener';a.textContent='📲 Alertas en Telegram';
+  const a=document.createElement('a');a.className='tg-menu';a.href=URL_CANAL;a.target='_blank';a.rel='noopener';a.textContent='📲 Avisos en Telegram';
   (document.getElementById('nav')||s).insertAdjacentElement('afterend',a);
  }
  function poner(){aviso();menu()}
