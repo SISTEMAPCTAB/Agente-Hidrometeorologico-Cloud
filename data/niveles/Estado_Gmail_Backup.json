@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-11T15:23:26.400651-06:00",
+  "run_local": "2026-12-11T16:04:07.408044-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-11T14:00:00-06:00",
-  "messages_scanned": 28,
-  "levels_processed_now": 0,
+  "messages_scanned": 29,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 20,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (37 correos)",
-  "max_uid_asunto": 68772,
+  "busqueda": "por asunto (38 correos)",
+  "max_uid_asunto": 68779,
   "asuntos_locales_adicionales": 13,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68779",
+      "fecha": "2026-12-11T16:02",
+      "asunto": "Informe de Niveles de las 16 hr",
+      "pdf": [
+        "Niveles del 11 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68772",
       "fecha": "2026-12-11T14:15",
@@ -207,14 +215,14 @@
       "pdf": [
         "Niveles del 09 de Diciembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "68631",
-      "fecha": "2026-12-09T08:30",
-      "asunto": "Se envía Boletín de Hidrometría y Climatología de 8 am",
-      "pdf": [
-        "Boletin del 09 de Diciembre del 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-11T16:00:00-06:00",
+    "corte": "2026-12-11T16:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
