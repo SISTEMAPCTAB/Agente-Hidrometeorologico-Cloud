@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-11T09:22:34.935414-06:00",
+  "run_local": "2026-12-11T10:00:15.981769-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-11T08:00:00-06:00",
-  "messages_scanned": 29,
+  "messages_scanned": 30,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 21,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (31 correos)",
-  "max_uid_asunto": 68749,
+  "busqueda": "por asunto (32 correos)",
+  "max_uid_asunto": 68755,
   "asuntos_locales_adicionales": 11,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68755",
+      "fecha": "2026-12-11T09:56",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas 11-12-2026",
+      "pdf": [
+        "Boletin 11-12-2026.pdf"
+      ]
+    },
     {
       "uid": "68749",
       "fecha": "2026-12-11T08:24",
@@ -206,14 +216,6 @@
       "asunto": "INFORME DE NIVELES DE RIOS Y PRESAS DE 12 HRS",
       "pdf": [
         "Niveles del 08 de Diciembre del 2026..pdf"
-      ]
-    },
-    {
-      "uid": "68581",
-      "fecha": "2026-12-08T10:49",
-      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 08-12-2026 (10:30 horas)",
-      "pdf": [
-        "Reporte y Seguimiento Meteorológico 08-12-2026 (10_30 hrs).pdf"
       ]
     }
   ]
