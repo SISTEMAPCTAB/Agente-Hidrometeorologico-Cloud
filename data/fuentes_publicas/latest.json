@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-12T16:11:38.210951+00:00",
+  "generated_utc": "2026-12-12T16:41:33.185312+00:00",
   "smn96": {
     "fuente": "SMN",
     "producto": "Pronóstico especial por cuencas 96 h",
-    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1797091898",
+    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1797093694",
     "aviso": "346",
     "fecha": "12 de Diciembre del 2026.",
     "emision": "10:00h",
@@ -104,9 +104,9 @@
           "max_mm": 25.0
         },
         "Bajo Grijalva-Ríos de la Sierra": {
-          "texto": "25 a 50",
-          "min_mm": 25.0,
-          "max_mm": 50.0
+          "texto": "50 a 75",
+          "min_mm": 50.0,
+          "max_mm": 75.0
         },
         "Usumacinta": {
           "texto": "25 a 50",
@@ -141,9 +141,9 @@
           "max_mm": 5.0
         },
         "Bajo Grijalva-Ríos de la Sierra": {
-          "texto": "50 a 75",
-          "min_mm": 50.0,
-          "max_mm": 75.0
+          "texto": "75 a 150",
+          "min_mm": 75.0,
+          "max_mm": 150.0
         },
         "Usumacinta": {
           "texto": "50 a 75",
@@ -161,7 +161,7 @@
     "http": {
       "status_code": 200,
       "etag": null,
-      "last_modified": "Sat, 12 Dec 2026 16:11:38 GMT",
+      "last_modified": "Sat, 12 Dec 2026 16:41:33 GMT",
       "cache_control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
     },
     "resumen": "El ingreso de aire húmedo del océano Pacífico y golfo de México, ocasionará intervalos de chubascos en la cuenca de Bajo Grijalva; así como lluvias aisladas en las cuencas de Peñitas, Malpaso, Chicoasén, La Angostura, Usumacinta y Juan Sabines.",
@@ -316,7 +316,7 @@
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Bajo Grijalva-Ríos de la Sierra": {
-          "precipitacion_mm": "25 a 50",
+          "precipitacion_mm": "50 a 75",
           "temperatura_max_c": "31 a 33",
           "temperatura_min_c": "22 a 24",
           "viento_sostenido_kmh": "N 10 a 25",
@@ -374,7 +374,7 @@
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Bajo Grijalva-Ríos de la Sierra": {
-          "precipitacion_mm": "50 a 75",
+          "precipitacion_mm": "75 a 150",
           "temperatura_max_c": "26 a 28",
           "temperatura_min_c": "21 a 23",
           "viento_sostenido_kmh": "N 40 a 50",
@@ -446,7 +446,7 @@
       {
         "ventana": "24-48",
         "cuenca": "Bajo Grijalva-Ríos de la Sierra",
-        "extraido_detalle": "25 a 50",
+        "extraido_detalle": "50 a 75",
         "validado": "5 a 25"
       },
       {
@@ -470,8 +470,8 @@
       {
         "ventana": "48-72",
         "cuenca": "Bajo Grijalva-Ríos de la Sierra",
-        "extraido_detalle": "50 a75",
-        "validado": "25 a 50"
+        "extraido_detalle": "75 a 150",
+        "validado": "50 a 75"
       },
       {
         "ventana": "48-72",
@@ -579,7 +579,7 @@
     "http": {
       "status_code": 200,
       "etag": null,
-      "last_modified": "Sat, 12 Dec 2026 16:11:38 GMT",
+      "last_modified": "Sat, 12 Dec 2026 16:41:34 GMT",
       "cache_control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
     }
   },
