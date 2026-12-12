@@ -1,6 +1,6 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-12T11:02:43.763220-06:00",
+  "run_local": "2026-12-12T11:16:12.344776-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-12T10:00:00-06:00",
@@ -8,16 +8,22 @@
   "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 20,
-  "sources_updated": [
-    "FUENTE1"
-  ],
+  "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (32 correos)",
-  "max_uid_asunto": 68817,
-  "asuntos_locales_adicionales": 8,
+  "busqueda": "por asunto (33 correos)",
+  "max_uid_asunto": 68819,
+  "asuntos_locales_adicionales": 9,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68819",
+      "fecha": "2026-12-12T11:14",
+      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 12-12-2026 (10:30 horas)",
+      "pdf": [
+        "Reporte y Seguimiento Meteorológico 12-12-2026 (10_30 hrs).pdf"
+      ]
+    },
     {
       "uid": "68817",
       "fecha": "2026-12-12T11:00",
@@ -206,14 +212,6 @@
       "uid": "68663",
       "fecha": "2026-12-09T16:25",
       "asunto": "INFORME DE NIVELES DE RIOS Y PRESAS DE 16 HRS",
-      "pdf": [
-        "Niveles del 09 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "68651",
-      "fecha": "2026-12-09T14:20",
-      "asunto": "INFORME DE NIVELES DE RIOS Y PRESAS DE 14 HRS",
       "pdf": [
         "Niveles del 09 de Diciembre del 2026.pdf"
       ]
