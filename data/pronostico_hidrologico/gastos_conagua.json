@@ -1,8 +1,8 @@
 {
   "fuente": "CONAGUA OCFS / fuentes ya recolectadas",
   "producto": "Gastos para modelo hidrologico",
-  "generado_utc": "2026-12-13T15:46:25.786443+00:00",
-  "fuente1_fecha_hora": "2026-12-12T11:00:38-06:00",
+  "generado_utc": "2026-12-13T15:54:15.586412+00:00",
+  "fuente1_fecha_hora": "2026-12-13T09:50:31-06:00",
   "fuente2_fecha_hora": "2026-12-13T08:28:28-06:00",
   "regla": "Q FUENTE2: columna Actual/Gasto verificada por layout del PDF; FUENTE1 respaldo; Peñitas extracción promedio 24 h; ausente=null",
   "estaciones": [
@@ -15,8 +15,8 @@
       "q_actual_m3s": 698.0,
       "delta_h_m": -0.06,
       "delta_q_m3s": -10.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "González",
@@ -27,8 +27,8 @@
       "q_actual_m3s": 116.0,
       "delta_h_m": 0.42,
       "delta_q_m3s": 22.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Oxolotán",
@@ -39,8 +39,8 @@
       "q_actual_m3s": 318.0,
       "delta_h_m": -1.18,
       "delta_q_m3s": -118.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Tapijulapa",
@@ -51,8 +51,8 @@
       "q_actual_m3s": 318.0,
       "delta_h_m": -0.18,
       "delta_q_m3s": -118.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto|q_menor_que_oxolotan_estimado_con_boletin_2026-12-03_dqdh_100",
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual|q_menor_que_oxolotan_estimado_con_boletin_2026-12-03_dqdh_100",
       "q_boletin_m3s": 62.0
     },
     {
@@ -64,8 +64,8 @@
       "q_actual_m3s": 98.0,
       "delta_h_m": -0.38,
       "delta_q_m3s": -52.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Puyacatengo",
@@ -76,8 +76,8 @@
       "q_actual_m3s": 69.0,
       "delta_h_m": -0.16,
       "delta_q_m3s": -16.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "San Joaquín",
@@ -88,8 +88,8 @@
       "q_actual_m3s": 36.0,
       "delta_h_m": -0.51,
       "delta_q_m3s": -46.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Pueblo Nuevo",
@@ -100,8 +100,8 @@
       "q_actual_m3s": 246.0,
       "delta_h_m": -0.8,
       "delta_q_m3s": -80.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Porvenir",
@@ -112,8 +112,8 @@
       "q_actual_m3s": 476.0,
       "delta_h_m": 0.1,
       "delta_q_m3s": 13.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Salto de Agua",
@@ -124,8 +124,8 @@
       "q_actual_m3s": 329.0,
       "delta_h_m": -2.63,
       "delta_q_m3s": -129.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Macuspana",
@@ -136,8 +136,8 @@
       "q_actual_m3s": 388.0,
       "delta_h_m": 0.12,
       "delta_q_m3s": 12.0,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "fuente2_layout_columnas_actual_gasto"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
     },
     {
       "estacion": "Platanar",
@@ -169,11 +169,11 @@
       "h_anterior_m": null,
       "q_anterior_m3s": null,
       "h_actual_m": null,
-      "q_actual_m3s": 632.08,
+      "q_actual_m3s": 611.16,
       "delta_h_m": null,
       "delta_q_m3s": null,
-      "fuente_fecha_hora": "2026-12-13T08:28:28-06:00",
-      "validacion": "extraccion_promedio_24h_penitas_fuente2"
+      "fuente_fecha_hora": "2026-12-13T09:50:31-06:00",
+      "validacion": "extraccion_promedio_ot_penitas_fuente1"
     }
   ]
 }
