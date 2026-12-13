@@ -2,7 +2,7 @@
   const BASE='..';
   const MAP={
     'Presas–Mezcalapa–Samaria y Carrizal':{id:'presas',rivers:[['Mezcalapa',['Mezcalapa']],['Samaria',['Samaria']],['Carrizal',['González','Carrizal']]]},
-    'Ríos Serranos–Grijalva':{id:'serranos',rivers:[['Oxolotán',['Oxolotán']],['Tacotalpa',['Tapijulapa']],['Teapa',['Teapa']],['Puyacatengo',['Puyacatengo']],['La Sierra',['Pueblo Nuevo','Ríos de la Sierra','San Joaquín']],['Pichucalco',['Pichucalco']]]},
+    'Ríos Serranos–Grijalva':{id:'serranos',rivers:[['Oxolotán',['Oxolotán']],['Tacotalpa',['Tapijulapa']],['Teapa',['Teapa']],['Puyacatengo',['Puyacatengo']],['La Sierra',['Pueblo Nuevo']],['Pichucalco',['San Joaquín','Pichucalco']]]},
     'Tulijá–Puxcatán–Chilapa':{id:'tulija',rivers:[['Tulijá',['Salto de Agua']],['Puxcatán',['Puxcatán']],['Chilapa',['Chilapa']]]},
     'Usumacinta':{id:'usumacinta',rivers:[['Usumacinta',['Boca del Cerro']]]}
   };

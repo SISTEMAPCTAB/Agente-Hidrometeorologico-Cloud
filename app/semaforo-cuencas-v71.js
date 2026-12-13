@@ -9,7 +9,7 @@
   };
   const LEVEL_STATION={
     'Oxolotán':['Oxolotán'],'Tacotalpa':['Tapijulapa'],'Teapa':['Teapa'],'Puyacatengo':['Puyacatengo'],
-    'La Sierra':['Pueblo Nuevo','Ríos de la Sierra'],'Pichucalco':['Pichucalco'],'Tulijá':['Salto de Agua'],
+    'La Sierra':['Pueblo Nuevo'],'Pichucalco':['San Joaquín','Pichucalco'],'Tulijá':['Salto de Agua'],
     'Puxcatán':['Puxcatán'],'Chilapa':['Chilapa'],'Usumacinta':['Boca del Cerro'],'Mezcalapa':['Mezcalapa'],
     'Samaria':['Samaria'],'Carrizal':['González']
   };
