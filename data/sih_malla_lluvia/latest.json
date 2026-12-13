@@ -2,65 +2,65 @@
  "fuente": "SIH-CONAGUA, docs/precdia.asc (malla nacional 0.02°, lluvia 24 h interpolada de estaciones)",
  "version": "V110j",
  "uso": "contraste observado; no impulsa el pronóstico hasta validarse",
- "fecha": "2026-12-12",
- "publicada_local": "2026-12-12T11:29-06:00",
- "consultada_utc": "2026-12-12T17:39+00:00",
- "sha1": "052b5553e495b3ae",
- "fecha_fuente_pdf_24h": "2026-12-11",
+ "fecha": "2026-12-13",
+ "publicada_local": "2026-12-13T11:09-06:00",
+ "consultada_utc": "2026-12-13T17:31+00:00",
+ "sha1": "e3ead49c174692de",
+ "fecha_fuente_pdf_24h": "2026-12-12",
  "periodo": "lluvia acumulada en las 24 h previas al corte de la mañana (mismo producto que el reporte SIH de 24 h)",
  "cuencas": {
   "Oxolotán": {
-   "mm": 18.15,
-   "mm_max": 48.0,
+   "mm": 0.0,
+   "mm_max": 0.0,
    "frac_valida": 1.0,
    "area_km2": 2499.7,
    "completa": true
   },
   "Tapijulapa": {
-   "mm": 16.86,
-   "mm_max": 48.0,
+   "mm": 0.0,
+   "mm_max": 0.0,
    "frac_valida": 1.0,
    "area_km2": 2791.7,
    "completa": true
   },
   "Teapa": {
-   "mm": 6.82,
-   "mm_max": 10.2,
+   "mm": 0.18,
+   "mm_max": 0.6,
    "frac_valida": 1.0,
    "area_km2": 409.3,
    "completa": true
   },
   "Puyacatengo": {
-   "mm": 4.06,
-   "mm_max": 5.5,
+   "mm": 0.08,
+   "mm_max": 0.3,
    "frac_valida": 1.0,
    "area_km2": 158.7,
    "completa": true
   },
   "San Joaquín": {
-   "mm": 5.82,
-   "mm_max": 10.2,
+   "mm": 0.45,
+   "mm_max": 1.2,
    "frac_valida": 1.0,
    "area_km2": 331.3,
    "completa": true
   },
   "Pueblo Nuevo": {
-   "mm": 13.18,
-   "mm_max": 48.0,
+   "mm": 0.03,
+   "mm_max": 0.7,
    "frac_valida": 1.0,
    "area_km2": 3965.5,
    "completa": true
   },
   "Macuspana": {
-   "mm": 11.94,
-   "mm_max": 37.2,
+   "mm": 0.0,
+   "mm_max": 0.0,
    "frac_valida": 1.0,
    "area_km2": 1442.1,
    "completa": true
   },
   "Salto de Agua": {
-   "mm": 9.36,
-   "mm_max": 30.4,
+   "mm": 0.0,
+   "mm_max": 0.0,
    "frac_valida": 1.0,
    "area_km2": 3276.2,
    "completa": true
@@ -68,43 +68,43 @@
  },
  "recuadros": {
   "sierra_tapijulapa": {
-   "mm": 9.75,
-   "mm_max": 48.0,
+   "mm": 0.12,
+   "mm_max": 1.5,
    "frac_valida": 1.0
   },
   "sierra_teapa": {
-   "mm": 4.95,
-   "mm_max": 37.4,
+   "mm": 0.18,
+   "mm_max": 1.5,
    "frac_valida": 1.0
   },
   "sierra_pichucalco": {
-   "mm": 10.98,
-   "mm_max": 74.2,
+   "mm": 0.14,
+   "mm_max": 1.5,
    "frac_valida": 1.0
   },
   "sierra_puyacatengo": {
-   "mm": 8.63,
-   "mm_max": 74.2,
+   "mm": 0.16,
+   "mm_max": 1.5,
    "frac_valida": 1.0
   },
   "tulija": {
-   "mm": 5.18,
-   "mm_max": 48.0,
+   "mm": 0.0,
+   "mm_max": 0.0,
    "frac_valida": 0.998
   },
   "puxcatan": {
-   "mm": 6.42,
-   "mm_max": 48.0,
+   "mm": 0.06,
+   "mm_max": 1.5,
    "frac_valida": 1.0
   },
   "penitas_cuenca_libre": {
-   "mm": 16.77,
-   "mm_max": 74.2,
+   "mm": 0.06,
+   "mm_max": 0.6,
    "frac_valida": 1.0
   },
   "guatemala_proxy": {
-   "mm": 2.5,
-   "mm_max": 31.8,
+   "mm": 0.35,
+   "mm_max": 5.3,
    "frac_valida": 0.429
   }
  }
