@@ -1,23 +1,23 @@
 {
-  "generated_utc": "2026-12-12T19:11:32.301671+00:00",
+  "generated_utc": "2026-12-13T16:12:01.866232+00:00",
   "smn96": {
     "fuente": "SMN",
     "producto": "Pronóstico especial por cuencas 96 h",
-    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1797102692",
-    "aviso": "346",
-    "fecha": "12 de Diciembre del 2026.",
+    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1797178322",
+    "aviso": "347",
+    "fecha": "13 de Diciembre del 2026.",
     "emision": "10:00h",
     "ventanas": {
       "0-24": {
         "Peñitas": {
-          "texto": "0.1 a 5",
-          "min_mm": 0.1,
-          "max_mm": 5.0
+          "texto": "Sin lluvia",
+          "min_mm": null,
+          "max_mm": null
         },
         "Malpaso": {
-          "texto": "0.1 a 5",
-          "min_mm": 0.1,
-          "max_mm": 5.0
+          "texto": "Sin lluvia",
+          "min_mm": null,
+          "max_mm": null
         },
         "Chicoasén": {
           "texto": "0.1 a 5",
@@ -35,54 +35,17 @@
           "max_mm": 25.0
         },
         "Usumacinta": {
-          "texto": "0.1 a 5",
-          "min_mm": 0.1,
-          "max_mm": 5.0
+          "texto": "5 a 25",
+          "min_mm": 5.0,
+          "max_mm": 25.0
         },
         "Presa Juan Sabines": {
-          "texto": "0.1 a 5",
-          "min_mm": 0.1,
-          "max_mm": 5.0
+          "texto": "Sin lluvia",
+          "min_mm": null,
+          "max_mm": null
         }
       },
       "24-48": {
-        "Peñitas": {
-          "texto": "Sin lluvia",
-          "min_mm": null,
-          "max_mm": null
-        },
-        "Malpaso": {
-          "texto": "Sin lluvia",
-          "min_mm": null,
-          "max_mm": null
-        },
-        "Chicoasén": {
-          "texto": "0.1 a 5",
-          "min_mm": 0.1,
-          "max_mm": 5.0
-        },
-        "La Angostura": {
-          "texto": "0.1 a 5",
-          "min_mm": 0.1,
-          "max_mm": 5.0
-        },
-        "Bajo Grijalva-Ríos de la Sierra": {
-          "texto": "5 a 25",
-          "min_mm": 5.0,
-          "max_mm": 25.0
-        },
-        "Usumacinta": {
-          "texto": "5 a 25",
-          "min_mm": 5.0,
-          "max_mm": 25.0
-        },
-        "Presa Juan Sabines": {
-          "texto": "Sin lluvia",
-          "min_mm": null,
-          "max_mm": null
-        }
-      },
-      "48-72": {
         "Peñitas": {
           "texto": "25 a 50",
           "min_mm": 25.0,
@@ -109,9 +72,46 @@
           "max_mm": 75.0
         },
         "Usumacinta": {
+          "texto": "50 a 75",
+          "min_mm": 50.0,
+          "max_mm": 75.0
+        },
+        "Presa Juan Sabines": {
+          "texto": "0.1 a 5",
+          "min_mm": 0.1,
+          "max_mm": 5.0
+        }
+      },
+      "48-72": {
+        "Peñitas": {
+          "texto": "50 a 75",
+          "min_mm": 50.0,
+          "max_mm": 75.0
+        },
+        "Malpaso": {
           "texto": "25 a 50",
           "min_mm": 25.0,
           "max_mm": 50.0
+        },
+        "Chicoasén": {
+          "texto": "0.1 a 5",
+          "min_mm": 0.1,
+          "max_mm": 5.0
+        },
+        "La Angostura": {
+          "texto": "5 a 25",
+          "min_mm": 5.0,
+          "max_mm": 25.0
+        },
+        "Bajo Grijalva-Ríos de la Sierra": {
+          "texto": "75 a 150",
+          "min_mm": 75.0,
+          "max_mm": 150.0
+        },
+        "Usumacinta": {
+          "texto": "75 a 150",
+          "min_mm": 75.0,
+          "max_mm": 150.0
         },
         "Presa Juan Sabines": {
           "texto": "0.1 a 5",
@@ -121,14 +121,14 @@
       },
       "72-96": {
         "Peñitas": {
-          "texto": "25 a 50",
-          "min_mm": 25.0,
-          "max_mm": 50.0
+          "texto": "5 a 25",
+          "min_mm": 5.0,
+          "max_mm": 25.0
         },
         "Malpaso": {
-          "texto": "25 a 50",
-          "min_mm": 25.0,
-          "max_mm": 50.0
+          "texto": "5 a 25",
+          "min_mm": 5.0,
+          "max_mm": 25.0
         },
         "Chicoasén": {
           "texto": "0.1 a 5",
@@ -141,14 +141,14 @@
           "max_mm": 5.0
         },
         "Bajo Grijalva-Ríos de la Sierra": {
-          "texto": "75 a 150",
-          "min_mm": 75.0,
-          "max_mm": 150.0
+          "texto": "5 a 25",
+          "min_mm": 5.0,
+          "max_mm": 25.0
         },
         "Usumacinta": {
-          "texto": "50 a 75",
-          "min_mm": 50.0,
-          "max_mm": 75.0
+          "texto": "5 a 25",
+          "min_mm": 5.0,
+          "max_mm": 25.0
         },
         "Presa Juan Sabines": {
           "texto": "0.1 a 5",
@@ -161,73 +161,15 @@
     "http": {
       "status_code": 200,
       "etag": null,
-      "last_modified": "Sat, 12 Dec 2026 19:11:32 GMT",
+      "last_modified": "Sun, 13 Dec 2026 16:12:02 GMT",
       "cache_control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
     },
-    "resumen": "El ingreso de aire húmedo del océano Pacífico y golfo de México, ocasionará intervalos de chubascos en la cuenca de Bajo Grijalva; así como lluvias aisladas en las cuencas de Peñitas, Malpaso, Chicoasén, La Angostura, Usumacinta y Juan Sabines.",
+    "resumen": "El ingreso de humedad del océano Pacífico y golfo de México, ocasionará intervalos de chubascos en las cuencas de Bajo Grijalva y Usumacinta; así como lluvias aisladas en las cuencas de Chicoasén y La Angostura; sin pronóstico de lluvias en las cuencas de Peñitas, Malpaso y Juan Sabines.",
     "detalle_ventanas": {
       "0-24": {
         "Peñitas": {
-          "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "26 a 28",
-          "temperatura_min_c": "18 a 20",
-          "viento_sostenido_kmh": "N 10 a 15",
-          "rachas_kmh": "30",
-          "precipitacion_fuente": "smn96.ventanas_validada"
-        },
-        "Malpaso": {
-          "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "28 a 30",
-          "temperatura_min_c": "17 a 19",
-          "viento_sostenido_kmh": "N 10 a 15",
-          "rachas_kmh": "30",
-          "precipitacion_fuente": "smn96.ventanas_validada"
-        },
-        "Chicoasén": {
-          "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "29 a 31",
-          "temperatura_min_c": "16 a 18",
-          "viento_sostenido_kmh": "N 10 a 15",
-          "rachas_kmh": "30",
-          "precipitacion_fuente": "smn96.ventanas_validada"
-        },
-        "La Angostura": {
-          "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "30 a 32",
-          "temperatura_min_c": "17 a 19",
-          "viento_sostenido_kmh": "Variable 10 a 20",
-          "rachas_kmh": "35",
-          "precipitacion_fuente": "smn96.ventanas_validada"
-        },
-        "Bajo Grijalva-Ríos de la Sierra": {
-          "precipitacion_mm": "5 a 25",
-          "temperatura_max_c": "28 a 30",
-          "temperatura_min_c": "20 a 22",
-          "viento_sostenido_kmh": "E 10 a 20",
-          "rachas_kmh": "35",
-          "precipitacion_fuente": "smn96.ventanas_validada"
-        },
-        "Usumacinta": {
-          "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "28 a 30",
-          "temperatura_min_c": "18 a 20",
-          "viento_sostenido_kmh": "E 10 a 15",
-          "rachas_kmh": "35",
-          "precipitacion_fuente": "smn96.ventanas_validada"
-        },
-        "Presa Juan Sabines": {
-          "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "25 a 27",
-          "temperatura_min_c": "16 a 18",
-          "viento_sostenido_kmh": "SE 10 a 20",
-          "rachas_kmh": "30",
-          "precipitacion_fuente": "smn96.ventanas_validada"
-        }
-      },
-      "24-48": {
-        "Peñitas": {
           "precipitacion_mm": "Sin lluvia",
-          "temperatura_max_c": "28 a 30",
+          "temperatura_max_c": "29 a 31",
           "temperatura_min_c": "20 a 22",
           "viento_sostenido_kmh": "NE 10 a 20",
           "rachas_kmh": "35",
@@ -235,75 +177,75 @@
         },
         "Malpaso": {
           "precipitacion_mm": "Sin lluvia",
-          "temperatura_max_c": "29 a 31",
-          "temperatura_min_c": "19 a 21",
+          "temperatura_max_c": "28 a 30",
+          "temperatura_min_c": "18 a 20",
           "viento_sostenido_kmh": "SO 10 a 20",
           "rachas_kmh": "35",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Chicoasén": {
           "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "30 a 32",
-          "temperatura_min_c": "17 a 19",
-          "viento_sostenido_kmh": "NO 10 a 15",
-          "rachas_kmh": "30",
+          "temperatura_max_c": "29 a 31",
+          "temperatura_min_c": "16 a 18",
+          "viento_sostenido_kmh": "SO 10 a 20",
+          "rachas_kmh": "35",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "La Angostura": {
           "precipitacion_mm": "0.1 a 5",
           "temperatura_max_c": "30 a 32",
-          "temperatura_min_c": "18 a 20",
-          "viento_sostenido_kmh": "SO 10 a 20",
-          "rachas_kmh": "35",
+          "temperatura_min_c": "17 a 19",
+          "viento_sostenido_kmh": "SO 15 a 25",
+          "rachas_kmh": "40",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Bajo Grijalva-Ríos de la Sierra": {
           "precipitacion_mm": "5 a 25",
-          "temperatura_max_c": "29 a 31",
-          "temperatura_min_c": "21 a 23",
+          "temperatura_max_c": "30 a 32",
+          "temperatura_min_c": "22 a 24",
           "viento_sostenido_kmh": "E 10 a 20",
           "rachas_kmh": "35",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Usumacinta": {
           "precipitacion_mm": "5 a 25",
-          "temperatura_max_c": "29 a 31",
+          "temperatura_max_c": "28 a 30",
           "temperatura_min_c": "19 a 21",
-          "viento_sostenido_kmh": "E 10 a 15",
+          "viento_sostenido_kmh": "SE 10 a 15",
           "rachas_kmh": "30",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Presa Juan Sabines": {
           "precipitacion_mm": "Sin lluvia",
           "temperatura_max_c": "26 a 28",
-          "temperatura_min_c": "17 a 19",
+          "temperatura_min_c": "16 a 18",
           "viento_sostenido_kmh": "SO 10 a 20",
           "rachas_kmh": "35",
           "precipitacion_fuente": "smn96.ventanas_validada"
         }
       },
-      "48-72": {
+      "24-48": {
         "Peñitas": {
           "precipitacion_mm": "25 a 50",
           "temperatura_max_c": "30 a 32",
           "temperatura_min_c": "21 a 23",
-          "viento_sostenido_kmh": "N 10 a 20",
-          "rachas_kmh": "35",
+          "viento_sostenido_kmh": "N 25 a 35",
+          "rachas_kmh": "50",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Malpaso": {
           "precipitacion_mm": "25 a 50",
           "temperatura_max_c": "29 a 31",
           "temperatura_min_c": "19 a 21",
-          "viento_sostenido_kmh": "O 10 a 20",
-          "rachas_kmh": "30",
+          "viento_sostenido_kmh": "NO 15 a 25",
+          "rachas_kmh": "40",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Chicoasén": {
           "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "30 a 32",
-          "temperatura_min_c": "17a 19",
-          "viento_sostenido_kmh": "O 10 a 20",
+          "temperatura_max_c": "29 a 31",
+          "temperatura_min_c": "17 a 19",
+          "viento_sostenido_kmh": "NO 10 a 20",
           "rachas_kmh": "35",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
@@ -311,90 +253,148 @@
           "precipitacion_mm": "5 a 25",
           "temperatura_max_c": "30 a 32",
           "temperatura_min_c": "18 a 20",
-          "viento_sostenido_kmh": "Variable 10 a 20",
+          "viento_sostenido_kmh": "NO 10 a 20",
           "rachas_kmh": "35",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Bajo Grijalva-Ríos de la Sierra": {
           "precipitacion_mm": "50 a 75",
-          "temperatura_max_c": "31 a 33",
+          "temperatura_max_c": "32 a 34",
           "temperatura_min_c": "22 a 24",
-          "viento_sostenido_kmh": "N 10 a 25",
-          "rachas_kmh": "45",
+          "viento_sostenido_kmh": "NO 30 a 40",
+          "rachas_kmh": "55",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Usumacinta": {
-          "precipitacion_mm": "25 a 50",
-          "temperatura_max_c": "30 a 32",
+          "precipitacion_mm": "50 a 75",
+          "temperatura_max_c": "29 a 31",
           "temperatura_min_c": "20 a 22",
-          "viento_sostenido_kmh": "Variable 10 a 15",
+          "viento_sostenido_kmh": "N 10 a 15",
           "rachas_kmh": "30",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Presa Juan Sabines": {
           "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "26 a 28",
+          "temperatura_max_c": "27 a 29",
           "temperatura_min_c": "17 a 19",
-          "viento_sostenido_kmh": "SO 10 a 20",
+          "viento_sostenido_kmh": "O 10 a 20",
           "rachas_kmh": "35",
           "precipitacion_fuente": "smn96.ventanas_validada"
         }
       },
-      "72-96": {
+      "48-72": {
         "Peñitas": {
-          "precipitacion_mm": "25 a 50",
-          "temperatura_max_c": "22 a 24",
-          "temperatura_min_c": "19 a 21",
-          "viento_sostenido_kmh": "N 15 a 25",
-          "rachas_kmh": "40",
+          "precipitacion_mm": "50 a 75",
+          "temperatura_max_c": "23 a 25",
+          "temperatura_min_c": "18 a 20",
+          "viento_sostenido_kmh": "N 30 a 40",
+          "rachas_kmh": "55",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Malpaso": {
           "precipitacion_mm": "25 a 50",
-          "temperatura_max_c": "21 a 23",
-          "temperatura_min_c": "18 a 20",
-          "viento_sostenido_kmh": "N 30 a 40",
-          "rachas_kmh": "60",
+          "temperatura_max_c": "20 a 22",
+          "temperatura_min_c": "16 a 18",
+          "viento_sostenido_kmh": "N 40 a 50",
+          "rachas_kmh": "80",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Chicoasén": {
           "precipitacion_mm": "0.1 a 5",
           "temperatura_max_c": "25 a 27",
           "temperatura_min_c": "16 a 18",
-          "viento_sostenido_kmh": "N 30 a 40",
-          "rachas_kmh": "55",
+          "viento_sostenido_kmh": "N 40 a 50",
+          "rachas_kmh": "65",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "La Angostura": {
-          "precipitacion_mm": "0.1 a 5",
+          "precipitacion_mm": "5 a 25",
           "temperatura_max_c": "26 a 28",
-          "temperatura_min_c": "18 a 20",
-          "viento_sostenido_kmh": "NO 25 a 35",
-          "rachas_kmh": "50",
+          "temperatura_min_c": "17 a 19",
+          "viento_sostenido_kmh": "NO 30 a 40",
+          "rachas_kmh": "55",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Bajo Grijalva-Ríos de la Sierra": {
           "precipitacion_mm": "75 a 150",
-          "temperatura_max_c": "26 a 28",
-          "temperatura_min_c": "21 a 23",
+          "temperatura_max_c": "24 a 26",
+          "temperatura_min_c": "20 a 22",
           "viento_sostenido_kmh": "N 40 a 50",
           "rachas_kmh": "70",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Usumacinta": {
-          "precipitacion_mm": "50 a 75",
-          "temperatura_max_c": "26 a 28",
-          "temperatura_min_c": "20 a 22",
-          "viento_sostenido_kmh": "N 20 a 30",
-          "rachas_kmh": "45",
+          "precipitacion_mm": "75 a 150",
+          "temperatura_max_c": "27 a 29",
+          "temperatura_min_c": "18 a 20",
+          "viento_sostenido_kmh": "NO 25 a 35",
+          "rachas_kmh": "50",
           "precipitacion_fuente": "smn96.ventanas_validada"
         },
         "Presa Juan Sabines": {
           "precipitacion_mm": "0.1 a 5",
-          "temperatura_max_c": "24 a 26",
+          "temperatura_max_c": "22 a 24",
+          "temperatura_min_c": "15 a 17",
+          "viento_sostenido_kmh": "NO 25 a 35",
+          "rachas_kmh": "50",
+          "precipitacion_fuente": "smn96.ventanas_validada"
+        }
+      },
+      "72-96": {
+        "Peñitas": {
+          "precipitacion_mm": "5 a 25",
+          "temperatura_max_c": "22 a 24",
           "temperatura_min_c": "17 a 19",
-          "viento_sostenido_kmh": "NO 15 a 25",
-          "rachas_kmh": "40",
+          "viento_sostenido_kmh": "N 20 a 30",
+          "rachas_kmh": "45",
+          "precipitacion_fuente": "smn96.ventanas_validada"
+        },
+        "Malpaso": {
+          "precipitacion_mm": "5 a 25",
+          "temperatura_max_c": "19 a 21",
+          "temperatura_min_c": "15 a 17",
+          "viento_sostenido_kmh": "N 25 a 35",
+          "rachas_kmh": "60",
+          "precipitacion_fuente": "smn96.ventanas_validada"
+        },
+        "Chicoasén": {
+          "precipitacion_mm": "0.1 a 5",
+          "temperatura_max_c": "25 a 27",
+          "temperatura_min_c": "15 a 17",
+          "viento_sostenido_kmh": "NO 25 a 35",
+          "rachas_kmh": "50",
+          "precipitacion_fuente": "smn96.ventanas_validada"
+        },
+        "La Angostura": {
+          "precipitacion_mm": "0.1 a 5",
+          "temperatura_max_c": "27 a 29",
+          "temperatura_min_c": "16 a 18",
+          "viento_sostenido_kmh": "Variable 30 a 40",
+          "rachas_kmh": "55",
+          "precipitacion_fuente": "smn96.ventanas_validada"
+        },
+        "Bajo Grijalva-Ríos de la Sierra": {
+          "precipitacion_mm": "5 a 25",
+          "temperatura_max_c": "23 a 25",
+          "temperatura_min_c": "19 a 21",
+          "viento_sostenido_kmh": "NE 20 a 30",
+          "rachas_kmh": "50",
+          "precipitacion_fuente": "smn96.ventanas_validada"
+        },
+        "Usumacinta": {
+          "precipitacion_mm": "5 a 25",
+          "temperatura_max_c": "25 a 27",
+          "temperatura_min_c": "17 a 19",
+          "viento_sostenido_kmh": "Variable 10 a 15",
+          "rachas_kmh": "30",
+          "precipitacion_fuente": "smn96.ventanas_validada"
+        },
+        "Presa Juan Sabines": {
+          "precipitacion_mm": "0.1 a 5",
+          "temperatura_max_c": "23 a 25",
+          "temperatura_min_c": "15 a 17",
+          "viento_sostenido_kmh": "N 20 a 30",
+          "rachas_kmh": "45",
           "precipitacion_fuente": "smn96.ventanas_validada"
         }
       }
@@ -404,62 +404,68 @@
       {
         "ventana": "0-24",
         "cuenca": "Peñitas",
-        "extraido_detalle": "Sin lluvia",
-        "validado": "0.1 a 5"
-      },
-      {
-        "ventana": "0-24",
-        "cuenca": "Malpaso",
-        "extraido_detalle": "Sin lluvia",
-        "validado": "0.1 a 5"
-      },
-      {
-        "ventana": "0-24",
-        "cuenca": "Usumacinta",
-        "extraido_detalle": "5 a 25",
-        "validado": "0.1 a 5"
-      },
-      {
-        "ventana": "0-24",
-        "cuenca": "Presa Juan Sabines",
-        "extraido_detalle": "Sin lluvia",
-        "validado": "0.1 a 5"
-      },
-      {
-        "ventana": "24-48",
-        "cuenca": "Peñitas",
         "extraido_detalle": "25 a 50",
         "validado": "Sin lluvia"
       },
       {
-        "ventana": "24-48",
+        "ventana": "0-24",
         "cuenca": "Malpaso",
         "extraido_detalle": "25 a 50",
         "validado": "Sin lluvia"
       },
       {
-        "ventana": "24-48",
+        "ventana": "0-24",
         "cuenca": "La Angostura",
         "extraido_detalle": "5 a 25",
         "validado": "0.1 a 5"
       },
       {
-        "ventana": "24-48",
+        "ventana": "0-24",
         "cuenca": "Bajo Grijalva-Ríos de la Sierra",
         "extraido_detalle": "50 a 75",
         "validado": "5 a 25"
       },
       {
-        "ventana": "24-48",
+        "ventana": "0-24",
         "cuenca": "Usumacinta",
-        "extraido_detalle": "25 a 50",
+        "extraido_detalle": "50 a 75",
         "validado": "5 a 25"
       },
       {
-        "ventana": "24-48",
+        "ventana": "0-24",
         "cuenca": "Presa Juan Sabines",
         "extraido_detalle": "0.1 a 5",
         "validado": "Sin lluvia"
+      },
+      {
+        "ventana": "24-48",
+        "cuenca": "Peñitas",
+        "extraido_detalle": "50 a 75",
+        "validado": "25 a 50"
+      },
+      {
+        "ventana": "24-48",
+        "cuenca": "Bajo Grijalva-Ríos de la Sierra",
+        "extraido_detalle": "75 a 150",
+        "validado": "50 a 75"
+      },
+      {
+        "ventana": "24-48",
+        "cuenca": "Usumacinta",
+        "extraido_detalle": "75 a 150",
+        "validado": "50 a 75"
+      },
+      {
+        "ventana": "48-72",
+        "cuenca": "Peñitas",
+        "extraido_detalle": "5 a 25",
+        "validado": "50 a 75"
+      },
+      {
+        "ventana": "48-72",
+        "cuenca": "Malpaso",
+        "extraido_detalle": "5 a 25",
+        "validado": "25 a 50"
       },
       {
         "ventana": "48-72",
@@ -470,14 +476,14 @@
       {
         "ventana": "48-72",
         "cuenca": "Bajo Grijalva-Ríos de la Sierra",
-        "extraido_detalle": "75 a 150",
-        "validado": "50 a 75"
+        "extraido_detalle": "5 a 25",
+        "validado": "75 a 150"
       },
       {
         "ventana": "48-72",
         "cuenca": "Usumacinta",
-        "extraido_detalle": "50 a75",
-        "validado": "25 a 50"
+        "extraido_detalle": "5 a 25",
+        "validado": "75 a 150"
       }
     ],
     "detalle_completo": true
@@ -486,34 +492,34 @@
     "fuente": "SMN",
     "producto": "Pronóstico especial por cuencas 360 h",
     "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-360h",
-    "aviso": "346",
-    "fecha": "12 de Diciembre del 2026.",
+    "aviso": "347",
+    "fecha": "13 de Diciembre del 2026.",
     "emision": "10:00h",
     "periodos": [
       {
         "ventana": "96-168 h",
-        "validez": "del 15 al 18 de diciembre de 2026",
-        "descripcion": "Dentro del periodo de pronóstico se prevén lluvias con acumulados de 50 a 75 mm en las cuencas de Bajo Grijalva y Usumacinta; lluvias con acumulados de 25 a 50 mm en las cuencas de Peñitas y Malpaso; así como lluvias con acumulados de 0.1 a 5 mm en las cuencas de Chicoasén, La Angostura y Juan Sabines.",
+        "validez": "del 16 al 19 de diciembre de 2026",
+        "descripcion": "Dentro del periodo de pronóstico se prevén lluvias con acumulados de 50 a 75 mm en la cuenca de Usumacinta; lluvias con acumulados de 25 a 50 mm en las cuencas de Malpaso y Bajo Grijalva; lluvias con acumulados de 5 a 25 mm en la cuenca de Peñitas; así como lluvias con acumulados de 0.1 a 5 mm en las cuencas de Chicoasén, La Angostura y Juan Sabines.",
         "rangos_por_cuenca": {
-          "Bajo Grijalva-Ríos de la Sierra": {
-            "texto": "50 a 75",
-            "min_mm": 50.0,
-            "max_mm": 75.0
-          },
           "Usumacinta": {
             "texto": "50 a 75",
             "min_mm": 50.0,
             "max_mm": 75.0
           },
-          "Peñitas": {
-            "texto": "25 a 50",
-            "min_mm": 25.0,
-            "max_mm": 50.0
-          },
           "Malpaso": {
             "texto": "25 a 50",
             "min_mm": 25.0,
             "max_mm": 50.0
+          },
+          "Bajo Grijalva-Ríos de la Sierra": {
+            "texto": "25 a 50",
+            "min_mm": 25.0,
+            "max_mm": 50.0
+          },
+          "Peñitas": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
           },
           "Chicoasén": {
             "texto": "0.1 a 5",
@@ -534,8 +540,8 @@
       },
       {
         "ventana": "168-360 h",
-        "validez": "del 18 al 26 de diciembre 2026",
-        "descripcion": "Se prevén lluvias con acumulados de 75 a 150 mm en las cuencas de Bajo Grijalva, Peñitas y Malpaso; lluvias con acumulados de 50 a 75 mm en la cuenca de Usumacinta; lluvias con acumulados de 5 a 25 mm en las cuencas de Chicoasén y La Angostura; así como lluvias con acumulados de 0.1 a 5 mm en la cuenca de Juan Sabines.",
+        "validez": "del 19 al 27 de diciembre 2026",
+        "descripcion": "Se prevén lluvias con acumulados de 75 a 150 mm en las cuencas de Bajo Grijalva, Peñitas, Malpaso y Usumacinta; lluvias con acumulados de 5 a 25 mm en las cuencas de Chicoasén y La Angostura; así como lluvias con acumulados de 0.1 a 5 mm en la cuenca de Juan Sabines.",
         "rangos_por_cuenca": {
           "Peñitas": {
             "texto": "75 a 150",
@@ -553,9 +559,9 @@
             "max_mm": 150.0
           },
           "Usumacinta": {
-            "texto": "50 a 75",
-            "min_mm": 50.0,
-            "max_mm": 75.0
+            "texto": "75 a 150",
+            "min_mm": 75.0,
+            "max_mm": 150.0
           },
           "Chicoasén": {
             "texto": "5 a 25",
@@ -579,7 +585,7 @@
     "http": {
       "status_code": 200,
       "etag": null,
-      "last_modified": "Sat, 12 Dec 2026 19:11:32 GMT",
+      "last_modified": "Sun, 13 Dec 2026 16:12:02 GMT",
       "cache_control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
     }
   },
