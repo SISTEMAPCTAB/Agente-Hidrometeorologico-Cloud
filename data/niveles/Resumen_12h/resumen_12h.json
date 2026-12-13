@@ -1,16 +1,16 @@
 {
-  "generated_from_latest_observation": "2026-12-12T18:00:00-06:00",
-  "window_start": "2026-12-12T06:00:00-06:00",
+  "generated_from_latest_observation": "2026-12-13T06:00:00-06:00",
+  "window_start": "2026-12-12T18:00:00-06:00",
   "window_hours": 12,
   "criterio": "Sólo observaciones hidrométricas reales. Heredados excluidos. Cambio >0.02 m ascendente; <-0.02 m descendente; ±0.02 m estable. La etiqueta mejorando/deteriorándose describe la dirección agregada del nivel, no el riesgo por sí sola.",
   "systems": [
     {
       "id": "presas",
       "sistema": "Presas–Mezcalapa–Samaria/Carrizal",
-      "evolucion_operativa_12h": "deteriorándose",
+      "evolucion_operativa_12h": "estable/mixta",
       "hidrometria": {
-        "ascendentes": 2,
-        "descendentes": 0,
+        "ascendentes": 1,
+        "descendentes": 1,
         "estables": 0,
         "comparables": 2
       },
@@ -18,24 +18,24 @@
         {
           "estacion": "González",
           "rio": "Río Carrizal",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 3.95,
-          "nivel_fin_m": 4.06,
-          "delta_m": 0.11,
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 4.06,
+          "nivel_fin_m": 4.38,
+          "delta_m": 0.32,
           "tendencia_12h": "ascendente",
-          "observaciones": 13
+          "observaciones": 2
         },
         {
           "estacion": "Samaria",
           "rio": "Río Samaria",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 13.18,
-          "nivel_fin_m": 13.27,
-          "delta_m": 0.09,
-          "tendencia_12h": "ascendente",
-          "observaciones": 13
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 13.27,
+          "nivel_fin_m": 13.2,
+          "delta_m": -0.07,
+          "tendencia_12h": "descendente",
+          "observaciones": 2
         }
       ]
     },
@@ -44,77 +44,77 @@
       "sistema": "Ríos Serranos–Grijalva",
       "evolucion_operativa_12h": "mejorando",
       "hidrometria": {
-        "ascendentes": 0,
-        "descendentes": 6,
+        "ascendentes": 1,
+        "descendentes": 3,
         "estables": 0,
-        "comparables": 6
+        "comparables": 4
       },
       "estaciones": [
         {
           "estacion": "Oxolotán",
           "rio": "Ríos de la Sierra",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 35.6,
-          "nivel_fin_m": 35.48,
-          "delta_m": -0.12,
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 35.48,
+          "nivel_fin_m": 34.42,
+          "delta_m": -1.06,
           "tendencia_12h": "descendente",
-          "observaciones": 7
+          "observaciones": 2
         },
         {
           "estacion": "Pueblo Nuevo",
           "rio": "Ríos de la Sierra",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 7.24,
-          "nivel_fin_m": 6.9,
-          "delta_m": -0.34,
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 6.9,
+          "nivel_fin_m": 6.44,
+          "delta_m": -0.46,
           "tendencia_12h": "descendente",
-          "observaciones": 13
+          "observaciones": 2
         },
         {
           "estacion": "Puyacatengo",
           "rio": "Ríos de la Sierra",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 25.26,
-          "nivel_fin_m": 25.22,
-          "delta_m": -0.04,
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 25.22,
+          "nivel_fin_m": 25.1,
+          "delta_m": -0.12,
           "tendencia_12h": "descendente",
-          "observaciones": 7
+          "observaciones": 2
         },
         {
           "estacion": "San Joaquín",
           "rio": "Ríos de la Sierra",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 23.7,
-          "nivel_fin_m": 22.91,
-          "delta_m": -0.79,
-          "tendencia_12h": "descendente",
-          "observaciones": 7
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 22.91,
+          "nivel_fin_m": 23.15,
+          "delta_m": 0.24,
+          "tendencia_12h": "ascendente",
+          "observaciones": 2
         },
         {
           "estacion": "Tapijulapa",
           "rio": "Ríos de la Sierra",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T14:00:00-06:00",
-          "nivel_inicio_m": 17.05,
-          "nivel_fin_m": 16.93,
-          "delta_m": -0.12,
-          "tendencia_12h": "descendente",
-          "observaciones": 5
+          "inicio": "2026-12-13T06:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 16.86,
+          "nivel_fin_m": 16.86,
+          "delta_m": null,
+          "tendencia_12h": "sin comparación",
+          "observaciones": 1
         },
         {
           "estacion": "Teapa",
           "rio": "Ríos de la Sierra",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T14:00:00-06:00",
-          "nivel_inicio_m": 35.02,
-          "nivel_fin_m": 34.86,
-          "delta_m": -0.16,
-          "tendencia_12h": "descendente",
-          "observaciones": 5
+          "inicio": "2026-12-13T06:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 34.66,
+          "nivel_fin_m": 34.66,
+          "delta_m": null,
+          "tendencia_12h": "sin comparación",
+          "observaciones": 1
         }
       ]
     },
@@ -132,24 +132,24 @@
         {
           "estacion": "Macuspana",
           "rio": "Río Puxcatán",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 8.49,
-          "nivel_fin_m": 8.57,
-          "delta_m": 0.08,
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 8.57,
+          "nivel_fin_m": 8.63,
+          "delta_m": 0.06,
           "tendencia_12h": "ascendente",
-          "observaciones": 7
+          "observaciones": 2
         },
         {
           "estacion": "Salto de Agua",
           "rio": "Río Tulijá",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
-          "nivel_inicio_m": 9.35,
-          "nivel_fin_m": 8.65,
-          "delta_m": -0.7,
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 8.65,
+          "nivel_fin_m": 6.96,
+          "delta_m": -1.69,
           "tendencia_12h": "descendente",
-          "observaciones": 7
+          "observaciones": 2
         }
       ]
     },
@@ -165,15 +165,26 @@
       },
       "estaciones": [
         {
+          "estacion": "Boca del Cerro",
+          "rio": "Río Usumacinta",
+          "inicio": "2026-12-13T06:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
+          "nivel_inicio_m": 13.12,
+          "nivel_fin_m": 13.12,
+          "delta_m": null,
+          "tendencia_12h": "sin comparación",
+          "observaciones": 1
+        },
+        {
           "estacion": "San Pedro",
           "rio": "Río San Pedro",
-          "inicio": "2026-12-12T06:00:00-06:00",
-          "fin": "2026-12-12T18:00:00-06:00",
+          "inicio": "2026-12-12T18:00:00-06:00",
+          "fin": "2026-12-13T06:00:00-06:00",
           "nivel_inicio_m": 8.62,
-          "nivel_fin_m": 8.62,
-          "delta_m": 0.0,
+          "nivel_fin_m": 8.61,
+          "delta_m": -0.01,
           "tendencia_12h": "estable",
-          "observaciones": 7
+          "observaciones": 2
         }
       ]
     }
