@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-13T10:22:11.900664-06:00",
+  "run_local": "2026-12-13T10:24:32.103531-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-13T08:00:00-06:00",
-  "messages_scanned": 28,
-  "levels_processed_now": 0,
+  "messages_scanned": 29,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 21,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (31 correos)",
-  "max_uid_asunto": 68870,
+  "busqueda": "por asunto (32 correos)",
+  "max_uid_asunto": 68873,
   "asuntos_locales_adicionales": 6,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68873",
+      "fecha": "2026-12-13T10:23",
+      "asunto": "SE ENVIA NIVELES DE LAS 10 HRS. DEL 13 DE DICIEMBRE DEL 2026",
+      "pdf": [
+        "Niveles  de las 10 hrs. del 13 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "68870",
       "fecha": "2026-12-13T09:50",
@@ -207,14 +215,14 @@
       "pdf": [
         "Niveles del 10 de Diciembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "68718",
-      "fecha": "2026-12-10T16:16",
-      "asunto": "Informe de Niveles de las 16 hr",
-      "pdf": [
-        "Niveles del 10 de Diciembre del 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-13T10:00:00-06:00",
+    "corte": "2026-12-13T10:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
