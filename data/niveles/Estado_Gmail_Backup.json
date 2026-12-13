@@ -1,6 +1,6 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-13T09:37:51.690534-06:00",
+  "run_local": "2026-12-13T09:52:37.560810-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-13T08:00:00-06:00",
@@ -8,14 +8,24 @@
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 21,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (30 correos)",
-  "max_uid_asunto": 68862,
+  "busqueda": "por asunto (31 correos)",
+  "max_uid_asunto": 68870,
   "asuntos_locales_adicionales": 6,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "68870",
+      "fecha": "2026-12-13T09:50",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas 13-12-2026\t",
+      "pdf": [
+        "Boletin 13-12-2026.pdf"
+      ]
+    },
     {
       "uid": "68862",
       "fecha": "2026-12-13T08:28",
@@ -204,14 +214,6 @@
       "uid": "68718",
       "fecha": "2026-12-10T16:16",
       "asunto": "Informe de Niveles de las 16 hr",
-      "pdf": [
-        "Niveles del 10 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "68708",
-      "fecha": "2026-12-10T14:20",
-      "asunto": "INFORME DE NIVELES DE RIOS Y PRESAS DE 14 HRS",
       "pdf": [
         "Niveles del 10 de Diciembre del 2026.pdf"
       ]
