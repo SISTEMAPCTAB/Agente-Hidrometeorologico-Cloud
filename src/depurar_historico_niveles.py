@@ -83,6 +83,17 @@ def detect(obs):
         if abs(dp) >= SPIKE_MIN and abs(dn) >= SPIKE_MIN and dp * dn > 0:
             if abs(vp - vn) <= NEIGHBOR_AGREE * min(abs(dp), abs(dn)):
                 bad[id(r)] = "pico_aislado"
+    # 2b. (14-dic-2026, diagnóstico semanal del Modelo) Escalón de DOS lecturas seguidas: González 13-dic 4.25 -> 3.23 -> 3.21 -> 4.19.
+    #     Las dos difieren >= 0.8 m de la anterior y de la siguiente en el mismo sentido, coinciden entre sí (<= 0.15 m) y las
+    #     vecinas coinciden entre sí como en la regla 2; todo en <= 6 h (un río no baja 1 m y regresa en ese lapso).
+    clean = [o for o in obs if id(o[2]) not in bad]
+    for i in range(1, len(clean) - 2):
+        (tp, vp, _), (t1, v1, r1), (t2, v2, r2), (tn, vn, _) = clean[i - 1], clean[i], clean[i + 1], clean[i + 2]
+        if tn - tp > timedelta(hours=6) or abs(v1 - v2) > 0.15:
+            continue
+        dp, dn = v1 - vp, v2 - vn
+        if abs(dp) >= 0.8 and abs(dn) >= 0.8 and dp * dn > 0 and abs(vp - vn) <= NEIGHBOR_AGREE * min(abs(dp), abs(dn)):
+            bad[id(r1)] = bad[id(r2)] = "escalon_dos_lecturas"
     # 3. Colapso en la lectura más reciente (aún no hay vecina posterior).
     clean = [o for o in obs if id(o[2]) not in bad]
     if len(clean) >= 2:

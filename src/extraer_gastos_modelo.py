@@ -142,6 +142,13 @@ def corregir_tapijulapa(rows):
  if not tp or not ox:return rows
  qt,qo,ht=tp.get("q_actual_m3s"),ox.get("q_actual_m3s"),tp.get("h_actual_m")
  if qt is None or qo is None or ht is None or qt>=qo:return rows
+ # 14-dic-2026 (diagnóstico semanal del Modelo): si el error es de OXOLOTÁN (su gasto no cuadra con su propia escala: más de 400 m³/s
+ # por metro entre el día anterior y el actual, p. ej. 318 -> 56 m³/s con 34.40 -> 34.32 m), no se copia Oxolotán a Tapijulapa:
+ # se deja el gasto del boletín de Tapijulapa y se marca Oxolotán como dudoso.
+ ho0,qo0,ho1=ox.get("h_anterior_m"),ox.get("q_anterior_m3s"),ox.get("h_actual_m")
+ if None not in (ho0,qo0,ho1) and abs(qo-qo0)>50 and abs(qo-qo0)>400*max(abs(ho1-ho0),0.03):
+  ox["validacion"]=(ox.get("validacion") or "")+"|q_oxolotan_dudoso_no_cuadra_con_escala"
+  return rows
  hoy=(tp.get("fuente_fecha_hora") or "")[:10]
  pares=[];ultimo=None
  for f in sorted(ARCHIVO.glob("*/FUENTE1.txt"))[-30:]:
