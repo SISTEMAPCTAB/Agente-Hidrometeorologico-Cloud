@@ -1,7 +1,7 @@
 {
   "fuente": "CONAGUA OCFS / fuentes ya recolectadas",
   "producto": "Gastos para modelo hidrologico",
-  "generado_utc": "2026-12-14T17:31:35.985578+00:00",
+  "generado_utc": "2026-12-14T20:32:41.943331+00:00",
   "fuente1_fecha_hora": "2026-12-14T11:03:19-06:00",
   "fuente2_fecha_hora": "2026-12-14T08:41:14-06:00",
   "regla": "Q FUENTE2: columna Actual/Gasto verificada por layout del PDF; FUENTE1 respaldo; Peñitas extracción promedio 24 h; ausente=null",
@@ -40,7 +40,7 @@
       "delta_h_m": -0.08,
       "delta_q_m3s": -261.54,
       "fuente_fecha_hora": "2026-12-14T11:03:19-06:00",
-      "validacion": "columnas_gasto_conagua_dia_anterior_actual"
+      "validacion": "columnas_gasto_conagua_dia_anterior_actual|q_oxolotan_dudoso_no_cuadra_con_escala"
     },
     {
       "estacion": "Tapijulapa",
