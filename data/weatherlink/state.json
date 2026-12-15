@@ -1,12 +1,12 @@
 {
   "version": 1,
   "seed_utc": "2026-09-04T18:01:34.725000+00:00",
-  "last_run_utc": "2026-12-15T12:51:44.626889+00:00",
+  "last_run_utc": "2026-12-15T13:21:38.569970+00:00",
   "stations": {
     "223fd3da-5715-46cb-9e36-a8f53283baf8": {
       "nombre": "ACALA PCIVILCHIAPAS",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
       "month_mm": 0.0,
       "year_mm": 310.3,
       "month_key": "2026-12",
@@ -78,7 +78,7 @@
     "53d370e6-a6a4-424d-bb54-b4a4fa8b48a8": {
       "nombre": "AMATÁN PCIVILCHIAPAS",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
       "month_mm": 171.7,
       "year_mm": 2960.1,
       "month_key": "2026-12",
@@ -386,7 +386,7 @@
     "77ead3a5-9f34-4f2d-aa8d-2dfeed3eba4f": {
       "nombre": "ASUR Villahermosa",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:37+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:37+00:00",
       "month_mm": 84.9,
       "year_mm": 1246.3,
       "month_key": "2026-12",
@@ -650,12 +650,12 @@
         "desde": "00:10",
         "max_c": 26.1,
         "max_hora": "00:10",
-        "min_c": 25.6,
-        "min_hora": "00:40",
+        "min_c": 25.0,
+        "min_hora": "07:21",
         "st_max_c": 26.1,
         "st_max_hora": "00:10",
         "st_hr": 100.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -673,7 +673,7 @@
     "4a24b77f-0bb9-4885-8258-d82b9487d759": {
       "nombre": "ATA",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:45.417594+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:39.187140+00:00",
       "month_mm": 0.0,
       "year_mm": null,
       "month_key": "2026-12",
@@ -689,7 +689,7 @@
     "83de353f-1000-4ce4-90c2-f13d47f3bb3a": {
       "nombre": "BERRIOZÁBAL PCIVILCHIAPAS",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
       "month_mm": 15.2,
       "year_mm": 477.4,
       "month_key": "2026-12",
@@ -879,7 +879,7 @@
         "st_max_c": 22.2,
         "st_max_hora": "00:11",
         "st_hr": 90.0,
-        "n": 11
+        "n": 12
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -896,10 +896,10 @@
     },
     "903123f2-ae03-4f9c-9f75-2ce5ec49af35": {
       "nombre": "Centro",
-      "prev_daily_mm": 1.8,
-      "prev_observed_utc": "2026-12-15T12:51:35+00:00",
-      "month_mm": 54.9,
-      "year_mm": 938.9,
+      "prev_daily_mm": 2.3,
+      "prev_observed_utc": "2026-12-15T13:21:35+00:00",
+      "month_mm": 55.4,
+      "year_mm": 939.4,
       "month_key": "2026-12",
       "year_key": "2026",
       "seed_1h_mm": 0.0,
@@ -1081,6 +1081,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T12:20:35+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:21:35+00:00",
+          "mm": 0.5,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:35+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -1116,7 +1124,7 @@
         "2026-12-12": 937.1,
         "2026-12-13": 937.1,
         "2026-12-14": 937.1,
-        "2026-12-15": 938.9
+        "2026-12-15": 939.4
       },
       "temp_dia": {
         "fecha": "2026-12-15",
@@ -1128,7 +1136,7 @@
         "st_max_c": 30.6,
         "st_max_hora": "01:41",
         "st_hr": 98.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -1145,10 +1153,10 @@
     },
     "45f56f1b-d4ad-467b-9764-1294db4b454b": {
       "nombre": "CHAPULTENANGO PCIVILCHIAPAS",
-      "prev_daily_mm": 47.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
-      "month_mm": 451.7,
-      "year_mm": 2852.8,
+      "prev_daily_mm": 49.0,
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
+      "month_mm": 453.7,
+      "year_mm": 2854.8,
       "month_key": "2026-12",
       "year_key": "2026",
       "seed_1h_mm": 0.0,
@@ -1920,6 +1928,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T12:21:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:21:00+00:00",
+          "mm": 2.0,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -1955,7 +1971,7 @@
         "2026-12-12": 2803.7,
         "2026-12-13": 2804.0,
         "2026-12-14": 2805.8,
-        "2026-12-15": 2852.8
+        "2026-12-15": 2854.8
       },
       "temp_dia": {
         "fecha": "2026-12-15",
@@ -1967,7 +1983,7 @@
         "st_max_c": 22.2,
         "st_max_hora": "00:11",
         "st_hr": 98.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -1985,7 +2001,7 @@
     "158b577e-cfd9-4f4c-aa57-15c41c09caa8": {
       "nombre": "CHILÓN PCIVILCHIAPAS",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
       "month_mm": 31.1,
       "year_mm": 583.9,
       "month_key": "2026-12",
@@ -2112,7 +2128,7 @@
     "37d1c155-0eeb-4a8a-bac7-7cec1b527e7f": {
       "nombre": "Cipat Chiapas",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:20:00+00:00",
       "month_mm": 50.1,
       "year_mm": 335.4,
       "month_key": "2026-12",
@@ -2374,7 +2390,7 @@
         "st_max_c": 22.2,
         "st_max_hora": "00:11",
         "st_hr": 93.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -2683,7 +2699,7 @@
     "e49a137f-741c-4e4d-b9ac-d7118c301f4d": {
       "nombre": "Impulsora",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:00:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:00:00+00:00",
       "month_mm": 5.4,
       "year_mm": null,
       "month_key": "2026-12",
@@ -2761,10 +2777,10 @@
     },
     "81047df6-545f-4167-8274-89bcc90ca8e8": {
       "nombre": "IXHUATAN PCIVILCHIAPAS",
-      "prev_daily_mm": 6.9,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
-      "month_mm": 151.2,
-      "year_mm": 897.0,
+      "prev_daily_mm": 7.1,
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
+      "month_mm": 151.4,
+      "year_mm": 897.2,
       "month_key": "2026-12",
       "year_key": "2026",
       "seed_1h_mm": 0.0,
@@ -3194,6 +3210,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T11:51:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:21:00+00:00",
+          "mm": 0.2,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -3229,7 +3253,7 @@
         "2026-12-12": 889.8,
         "2026-12-13": 890.1,
         "2026-12-14": 890.1,
-        "2026-12-15": 897.0
+        "2026-12-15": 897.2
       },
       "temp_dia": {
         "fecha": "2026-12-15",
@@ -3241,7 +3265,7 @@
         "st_max_c": 24.4,
         "st_max_hora": "00:11",
         "st_hr": 92.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -3258,10 +3282,10 @@
     },
     "05721cd1-e674-4345-ae4b-f1c69587da25": {
       "nombre": "JUÁREZ PCIVILCHIAPAS",
-      "prev_daily_mm": 73.9,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
-      "month_mm": 277.7,
-      "year_mm": 2736.0,
+      "prev_daily_mm": 85.1,
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
+      "month_mm": 288.9,
+      "year_mm": 2747.2,
       "month_key": "2026-12",
       "year_key": "2026",
       "seed_1h_mm": 0.0,
@@ -3694,6 +3718,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T12:21:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:21:00+00:00",
+          "mm": 11.2,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -3729,7 +3761,7 @@
         "2026-12-12": 2662.1,
         "2026-12-13": 2662.1,
         "2026-12-14": 2662.1,
-        "2026-12-15": 2736.0
+        "2026-12-15": 2747.2
       },
       "temp_dia": {
         "fecha": "2026-12-15",
@@ -3741,7 +3773,7 @@
         "st_max_c": 25.6,
         "st_max_hora": "00:11",
         "st_hr": 94.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -3846,9 +3878,9 @@
     },
     "fefb3d52-6c19-4922-b679-c1302e724124": {
       "nombre": "Modesta_1",
-      "prev_daily_mm": 1.3,
-      "prev_observed_utc": "2026-12-15T12:00:00+00:00",
-      "month_mm": 70.0,
+      "prev_daily_mm": 2.5,
+      "prev_observed_utc": "2026-12-15T13:00:00+00:00",
+      "month_mm": 71.2,
       "year_mm": null,
       "month_key": "2026-12",
       "year_key": "2026",
@@ -3993,6 +4025,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T11:00:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:00:00+00:00",
+          "mm": 1.2,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:00:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -4008,7 +4048,7 @@
         "st_max_c": 25.6,
         "st_max_hora": "00:00",
         "st_hr": 66.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -4025,10 +4065,10 @@
     },
     "00f3c40c-9bbf-4d71-9ca0-5b035962e911": {
       "nombre": "OSTUACÁN PCIVILCHIAPAS",
-      "prev_daily_mm": 42.4,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
-      "month_mm": 266.2,
-      "year_mm": 2640.6,
+      "prev_daily_mm": 45.2,
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
+      "month_mm": 269.0,
+      "year_mm": 2643.4,
       "month_key": "2026-12",
       "year_key": "2026",
       "seed_1h_mm": 0.0,
@@ -4713,6 +4753,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T12:21:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:21:00+00:00",
+          "mm": 2.8,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -4748,7 +4796,7 @@
         "2026-12-12": 2598.2,
         "2026-12-13": 2598.2,
         "2026-12-14": 2598.2,
-        "2026-12-15": 2640.6
+        "2026-12-15": 2643.4
       },
       "temp_dia": {
         "fecha": "2026-12-15",
@@ -4760,7 +4808,7 @@
         "st_max_c": 25.0,
         "st_max_hora": "00:11",
         "st_hr": 92.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -4778,7 +4826,7 @@
     "58c7addf-e60b-414f-baec-0f1a2d7073da": {
       "nombre": "PALENQUE PCIVILCHIAPAS",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
       "month_mm": 23.4,
       "year_mm": 1477.3,
       "month_key": "2026-12",
@@ -4919,9 +4967,9 @@
     },
     "a86b31af-4828-44e9-8709-47f86d62b20e": {
       "nombre": "PASO LA MINA",
-      "prev_daily_mm": 4.3,
-      "prev_observed_utc": "2026-12-15T12:00:00+00:00",
-      "month_mm": 139.9,
+      "prev_daily_mm": 4.8,
+      "prev_observed_utc": "2026-12-15T13:00:00+00:00",
+      "month_mm": 140.4,
       "year_mm": null,
       "month_key": "2026-12",
       "year_key": "2026",
@@ -5149,6 +5197,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T11:00:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:00:00+00:00",
+          "mm": 0.5,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:00:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -5159,12 +5215,12 @@
         "desde": "00:00",
         "max_c": 25.6,
         "max_hora": "00:00",
-        "min_c": 23.3,
-        "min_hora": "06:00",
+        "min_c": 22.8,
+        "min_hora": "07:00",
         "st_max_c": 25.6,
         "st_max_hora": "00:00",
         "st_hr": 95.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -5181,10 +5237,10 @@
     },
     "cee4af20-176f-41b3-a0c3-dcc0d81f0424": {
       "nombre": "PICHUCALCO PCIVILCHIAPAS",
-      "prev_daily_mm": 58.9,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
-      "month_mm": 364.4,
-      "year_mm": 1855.7,
+      "prev_daily_mm": 61.5,
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
+      "month_mm": 367.0,
+      "year_mm": 1858.3,
       "month_key": "2026-12",
       "year_key": "2026",
       "seed_1h_mm": 0.0,
@@ -5719,6 +5775,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T12:21:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:21:00+00:00",
+          "mm": 2.6,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -5754,19 +5818,19 @@
         "2026-12-12": 1796.8,
         "2026-12-13": 1796.8,
         "2026-12-14": 1796.8,
-        "2026-12-15": 1855.7
+        "2026-12-15": 1858.3
       },
       "temp_dia": {
         "fecha": "2026-12-15",
         "desde": "00:11",
         "max_c": 25.6,
         "max_hora": "00:11",
-        "min_c": 23.3,
-        "min_hora": "05:51",
+        "min_c": 22.8,
+        "min_hora": "07:21",
         "st_max_c": 25.6,
         "st_max_hora": "00:11",
         "st_hr": 97.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -6033,7 +6097,7 @@
     "d0fdf036-46ea-4769-ada0-ba6dac46ba77": {
       "nombre": "SALTO DE AGUA PCIVILCHIAPAS",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
       "month_mm": 24.2,
       "year_mm": 1487.3,
       "month_key": "2026-12",
@@ -6244,10 +6308,10 @@
     },
     "a0fb45f0-742f-4136-98fb-024bcc3d9e36": {
       "nombre": "SAN CAYETANO CONSOLA",
-      "prev_daily_mm": 109.5,
-      "prev_observed_utc": "2026-12-15T12:51:00+00:00",
-      "month_mm": 266.8,
-      "year_mm": 1819.0,
+      "prev_daily_mm": 115.8,
+      "prev_observed_utc": "2026-12-15T13:21:00+00:00",
+      "month_mm": 273.1,
+      "year_mm": 1825.3,
       "month_key": "2026-12",
       "year_key": "2026",
       "seed_1h_mm": 0.0,
@@ -6548,6 +6612,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-15T12:21:00+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:21:00+00:00",
+          "mm": 6.3,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:00+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -6583,7 +6655,7 @@
         "2026-12-12": 1704.9,
         "2026-12-13": 1704.9,
         "2026-12-14": 1709.5,
-        "2026-12-15": 1819.0
+        "2026-12-15": 1825.3
       },
       "temp_dia": {
         "fecha": "2026-12-15",
@@ -6595,7 +6667,7 @@
         "st_max_c": 25.6,
         "st_max_hora": "00:11",
         "st_hr": 94.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -6613,7 +6685,7 @@
     "cf76e43a-f5ed-4822-9453-9804b01cc970": {
       "nombre": "SEMAR Capitanía de Pto. Alvarado, Ver.",
       "prev_daily_mm": 0.5,
-      "prev_observed_utc": "2026-12-15T12:51:34+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:14+00:00",
       "month_mm": 16.8,
       "year_mm": null,
       "month_key": "2026-12",
@@ -6756,7 +6828,7 @@
         "st_max_c": 22.2,
         "st_max_hora": "00:11",
         "st_hr": 78.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -6773,9 +6845,9 @@
     },
     "581d053d-cedb-4fcd-afb2-7194bcb4d471": {
       "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
-      "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:45+00:00",
-      "month_mm": 110.6,
+      "prev_daily_mm": 0.3,
+      "prev_observed_utc": "2026-12-15T13:20:49+00:00",
+      "month_mm": 110.9,
       "year_mm": null,
       "month_key": "2026-12",
       "year_key": "2026",
@@ -6945,6 +7017,14 @@
           "rollover_incierto": false,
           "intervalo_incierto": false,
           "desde": "2026-12-11T18:41:01+00:00"
+        },
+        {
+          "ts": "2026-12-15T13:20:49+00:00",
+          "mm": 0.3,
+          "metodo": "diferencia_diaria",
+          "rollover_incierto": false,
+          "intervalo_incierto": false,
+          "desde": "2026-12-15T12:51:45+00:00"
         }
       ],
       "prev_storm_mm": null,
@@ -6955,12 +7035,12 @@
         "desde": "00:11",
         "max_c": 27.2,
         "max_hora": "00:11",
-        "min_c": 25.6,
-        "min_hora": "06:51",
+        "min_c": 25.0,
+        "min_hora": "07:20",
         "st_max_c": 31.3,
         "st_max_hora": "00:11",
         "st_hr": 90.0,
-        "n": 11
+        "n": 12
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -6978,7 +7058,7 @@
     "179b2e03-d930-4c64-a53c-b05d6814cd99": {
       "nombre": "SEMAR E.I.O. Cd. del Carmen.",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:51:21+00:00",
+      "prev_observed_utc": "2026-12-15T13:21:26+00:00",
       "month_mm": 10.4,
       "year_mm": null,
       "month_key": "2026-12",
@@ -7020,10 +7100,10 @@
         "max_hora": "03:40",
         "min_c": 26.7,
         "min_hora": "00:11",
-        "st_max_c": 31.2,
-        "st_max_hora": "03:40",
-        "st_hr": 89.0,
-        "n": 14
+        "st_max_c": 31.3,
+        "st_max_hora": "07:21",
+        "st_hr": 90.0,
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -7041,7 +7121,7 @@
     "6a6be1ae-627b-49f0-8bad-10622e2834bc": {
       "nombre": "Sinai",
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-15T12:45:00+00:00",
+      "prev_observed_utc": "2026-12-15T13:15:00+00:00",
       "month_mm": 32.7,
       "year_mm": null,
       "month_key": "2026-12",
@@ -7216,7 +7296,7 @@
         "st_max_c": 25.6,
         "st_max_hora": "00:00",
         "st_hr": 91.0,
-        "n": 14
+        "n": 15
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
@@ -7441,7 +7521,7 @@
         "st_max_c": 24.4,
         "st_max_hora": "00:41",
         "st_hr": 98.0,
-        "n": 13
+        "n": 14
       },
       "temp_ayer": {
         "fecha": "2026-12-14",
