@@ -1,20 +1,20 @@
 {
-  "updated_at_utc": "2026-11-24T01:49:04.711621+00:00",
+  "updated_at_utc": "2026-12-15T11:37:22.123916+00:00",
   "state": "Último informe hidrométrico matutino validado, fecha real conservada",
   "reports": {
     "matutino": {
-      "date": "2026-11-23",
-      "url": "https://www.gob.mx/cms/uploads/attachment/file/1117533/Informe_Matutino_23112026.pdf",
+      "date": "2026-12-14",
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/1120853/Informe_Matutino_14122026.pdf",
       "stations": [
         {
           "id": "san-jose-del-carmen",
           "name": "San José del Carmen",
           "river": "Río Tonalá",
           "namo_m": 4.71,
-          "previous_m": 3.54,
-          "current_m": 3.56,
+          "previous_m": 3.68,
+          "current_m": 3.7,
           "delta_m": 0.02,
-          "below_namo_m": 1.15
+          "below_namo_m": 1.01
         },
         {
           "id": "agua-dulce",
@@ -132,6 +132,12 @@
         "period": "matutino",
         "current_m": 3.56,
         "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1117533/Informe_Matutino_23112026.pdf"
+      },
+      {
+        "date": "2026-12-14",
+        "period": "matutino",
+        "current_m": 3.7,
+        "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1120853/Informe_Matutino_14122026.pdf"
       }
     ],
     "agua-dulce": [
@@ -236,6 +242,12 @@
         "period": "matutino",
         "current_m": 2.3,
         "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1117533/Informe_Matutino_23112026.pdf"
+      },
+      {
+        "date": "2026-12-14",
+        "period": "matutino",
+        "current_m": 2.3,
+        "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1120853/Informe_Matutino_14122026.pdf"
       }
     ]
   }
