@@ -17,7 +17,8 @@ for p in sorted(L, key=lambda p: -p[2]): porNombre.setdefault(canon(p[3]), p)
 def d(a, b): return math.hypot((a[0] - b[0]), (a[1] - b[1]) * math.cos(math.radians(17.8))) * 111.2
 def ref(la, lo):
     cer = min(L, key=lambda p: d((la, lo), p)); edo = EDO.get(cer[5][:2], '')
-    grande = min((p for p in L if p[2] >= 1000), key=lambda p: d((la, lo), p))
+    ciudad = [p for p in L if p[2] >= 100000 and d((la, lo), p) <= 6]
+    grande = ciudad[0] if ciudad else min((p for p in L if p[2] >= 1000), key=lambda p: d((la, lo), p))
     r = {'municipio': cer[4], 'estado': edo}
     dk = d((la, lo), grande)
     if dk <= 8: r['cerca_de'] = grande[3]; r['km'] = round(dk, 1)
@@ -28,6 +29,10 @@ nombres = {r['estacion'] for r in json.load(open(f'{base}/niveles/Clima_CONAGUA/
 try:
     for r in json.load(open(f'{base}/niveles/Clima_CONAGUA/historico.json')): nombres.add(r['estacion']) if isinstance(r, dict) and r.get('estacion') else None
 except Exception: pass
+try:
+    U = json.load(open(f'{base}/niveles/Ultimo_Corte/ultimo_resumen.json')); U = U if isinstance(U, list) else (U.get('estaciones') or U.get('niveles') or [])
+    for r in U: nombres.add(r['estacion']) if isinstance(r, dict) and r.get('estacion') else None
+except Exception as e: print('niveles', e)
 w = json.load(open(f'{base}/weatherlink/latest.json')); W = w.get('stations') or []
 out = {}
 for x in W:
