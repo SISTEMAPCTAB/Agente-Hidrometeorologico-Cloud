@@ -273,7 +273,12 @@ async function refreshWeatherOnly(){
   }catch(_){/* conserva último corte válido; reintenta en el siguiente ciclo */}
 }
 async function loadAll(){
- const c=$('#content');if(c)c.innerHTML='<div class="panel"><p>Cargando información operativa…</p></div>';
+ // 15-dic-2026 (Gilberto: "los mapas se recargan a cada rato y así no se pueden consultar"): el aviso «Cargando…» sólo en la primera carga, y
+ // en las actualizaciones automáticas (cada 5 min o al volver a la pestaña) las páginas con mapa NO se vuelven a pintar: sólo cambia la barra
+ // de «Datos actualizados». Para ver el mapa con los datos nuevos: botón Actualizar o cambiar de apartado.
+ const primera=!state._cargado,auto=!primera&&!state._manual;state._manual=false;
+ const conMapa=()=>['zonas','mapa'].includes(state.current);
+ const c=$('#content');if(c&&primera)c.innerHTML='<div class="panel"><p>Cargando información operativa…</p></div>';
  const tasks=[['niveles',SRC.niveles,'json'],['weather',SRC.weather,'json'],['weatherState',SRC.weatherState,'json'],['conagua',SRC.conagua,'json'],['climaConagua',SRC.climaConagua,'json'],['ubicaciones',SRC.ubicaciones,'json'],['publicas',SRC.publicas,'json'],['analysis',SRC.analysis,'text'],['history',SRC.history,'json'],['fuente2',SRC.fuente2,'text'],['fuente1',SRC.fuente1,'text'],['damHistory',SRC.damHistory,'json'],['sih',SRC.sih,'json'],['sihSubcuencas',SRC.sihSubcuencas,'json']];
  const fresh={};
  // 15-dic-2026 (Gilberto: "tarda mucho en cargar"): el histórico de niveles pesa ~11 MB; antes TODO esperaba a que bajara. Ahora se muestra en cuanto
@@ -284,8 +289,8 @@ async function loadAll(){
  const pesadas=tasks.filter(x=>PESADOS.has(x[0])).map(bajar);
  await Promise.all(tasks.filter(x=>!PESADOS.has(x[0])).map(bajar));
  aplicar(tasks.filter(x=>!PESADOS.has(x[0])).map(x=>x[0]));
- state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();render();
+ state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();if(!(auto&&conMapa()))render();state._cargado=true;
  await Promise.all(pesadas);aplicar([...PESADOS]);
- state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();render()
+ state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();if(!conMapa())render()
 }
-document.addEventListener('DOMContentLoaded',()=>{buildNav();$('#menuBtn')?.addEventListener('click',()=>$('#sidebar')?.classList.toggle('open'));$('#refreshBtn')?.addEventListener('click',loadAll);loadAll();setInterval(loadAll,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll()});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=79').catch(()=>{})});
+document.addEventListener('DOMContentLoaded',()=>{buildNav();$('#menuBtn')?.addEventListener('click',()=>$('#sidebar')?.classList.toggle('open'));$('#refreshBtn')?.addEventListener('click',()=>{state._manual=true;loadAll()});loadAll();setInterval(loadAll,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll()});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=79').catch(()=>{})});
