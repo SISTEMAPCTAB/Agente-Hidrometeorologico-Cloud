@@ -276,12 +276,16 @@ async function loadAll(){
  const c=$('#content');if(c)c.innerHTML='<div class="panel"><p>Cargando información operativa…</p></div>';
  const tasks=[['niveles',SRC.niveles,'json'],['weather',SRC.weather,'json'],['weatherState',SRC.weatherState,'json'],['conagua',SRC.conagua,'json'],['climaConagua',SRC.climaConagua,'json'],['ubicaciones',SRC.ubicaciones,'json'],['publicas',SRC.publicas,'json'],['analysis',SRC.analysis,'text'],['history',SRC.history,'json'],['fuente2',SRC.fuente2,'text'],['fuente1',SRC.fuente1,'text'],['damHistory',SRC.damHistory,'json'],['sih',SRC.sih,'json'],['sihSubcuencas',SRC.sihSubcuencas,'json']];
  const fresh={};
- await Promise.all(tasks.map(async([k,u,t])=>{try{fresh[k]=t==='json'?await getJSON(u):await getText(u)}catch{fresh[k]=undefined}}));
- for(const [k] of tasks){
-   const v=fresh[k];
-   if(v===undefined)continue;
-   if(acceptMonotonic(k,v))state.data[k]=v;
- }
+ // 15-dic-2026 (Gilberto: "tarda mucho en cargar"): el histórico de niveles pesa ~11 MB; antes TODO esperaba a que bajara. Ahora se muestra en cuanto
+ // llegan los datos ligeros y el histórico (y el de presas) se cargan después y vuelven a pintar.
+ const PESADOS=new Set(['history','damHistory']);
+ const aplicar=ks=>{for(const k of ks){const v=fresh[k];if(v===undefined)continue;if(acceptMonotonic(k,v))state.data[k]=v}};
+ const bajar=([k,u,t])=>(async()=>{try{fresh[k]=t==='json'?await getJSON(u):await getText(u)}catch{fresh[k]=undefined}})();
+ const pesadas=tasks.filter(x=>PESADOS.has(x[0])).map(bajar);
+ await Promise.all(tasks.filter(x=>!PESADOS.has(x[0])).map(bajar));
+ aplicar(tasks.filter(x=>!PESADOS.has(x[0])).map(x=>x[0]));
+ state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();render();
+ await Promise.all(pesadas);aplicar([...PESADOS]);
  state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();render()
 }
 document.addEventListener('DOMContentLoaded',()=>{buildNav();$('#menuBtn')?.addEventListener('click',()=>$('#sidebar')?.classList.toggle('open'));$('#refreshBtn')?.addEventListener('click',loadAll);loadAll();setInterval(loadAll,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll()});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=79').catch(()=>{})});
