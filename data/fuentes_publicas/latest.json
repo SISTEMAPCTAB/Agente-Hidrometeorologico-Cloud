@@ -567,11 +567,11 @@
         "nivel_referencia_max_m": 10.0,
         "caudal_referencia_min_m3s": 486.87,
         "caudal_referencia_max_m3s": 2856.43,
-        "nivel_instantaneo_m": 6.35,
-        "caudal_instantaneo_m3s": 1269.48,
+        "nivel_instantaneo_m": 6.3,
+        "caudal_instantaneo_m3s": 1247.74,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "El Porvenir",
@@ -581,11 +581,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 93.04,
         "caudal_referencia_max_m3s": 399.28,
-        "nivel_instantaneo_m": 2.32,
-        "caudal_instantaneo_m3s": 261.57,
+        "nivel_instantaneo_m": 2.3,
+        "caudal_instantaneo_m3s": 258.07,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "Machaquilá",
@@ -599,7 +599,7 @@
         "caudal_instantaneo_m3s": 0.46,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "San Pedro Mactún",
@@ -613,7 +613,7 @@
         "caudal_instantaneo_m3s": 20.06,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "San Agustín Chixoy",
@@ -623,11 +623,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 121.4,
         "caudal_referencia_max_m3s": 904.28,
-        "nivel_instantaneo_m": 0.56,
-        "caudal_instantaneo_m3s": 226.5,
+        "nivel_instantaneo_m": 0.55,
+        "caudal_instantaneo_m3s": 223.72,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "Playa Grande",
@@ -637,11 +637,11 @@
         "nivel_referencia_max_m": 1.9,
         "caudal_referencia_min_m3s": 178.87,
         "caudal_referencia_max_m3s": 633.81,
-        "nivel_instantaneo_m": -0.1,
-        "caudal_instantaneo_m3s": 179.51,
+        "nivel_instantaneo_m": -0.2,
+        "caudal_instantaneo_m3s": 163.1,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "San Luis Ixcán",
@@ -651,19 +651,33 @@
         "nivel_referencia_max_m": 0.86,
         "caudal_referencia_min_m3s": 9.75,
         "caudal_referencia_max_m3s": 76.39,
-        "nivel_instantaneo_m": 0.5,
-        "caudal_instantaneo_m3s": 45.22,
+        "nivel_instantaneo_m": 0.3,
+        "caudal_instantaneo_m3s": 32.82,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
+      },
+      {
+        "estacion": "Puente Chocox",
+        "rio": "Chixoy",
+        "ubicacion": "Canillá, Quiché",
+        "nivel_referencia_min_m": 0.56,
+        "nivel_referencia_max_m": 2.33,
+        "caudal_referencia_min_m3s": 7.9,
+        "caudal_referencia_max_m3s": 110.1,
+        "nivel_instantaneo_m": 0.63,
+        "caudal_instantaneo_m3s": 9.51,
+        "estado_dato": "observado",
+        "calidad": "extraido_del_BHVGM",
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       }
     ],
     "fragmentos_relevantes": [],
     "completo": true,
     "pdf_bytes": 305973,
-    "boletin": "1043-2026",
+    "boletin": "1045-2026",
     "fecha": "14/12/2026",
-    "hora": "08:00",
+    "hora": "20:00",
     "hora_fuente": "encabezado_BHVGM",
     "validacion_fecha": "encabezado_pdf",
     "sincronizado_desde": "insivumeh_alto_hidro.json"
@@ -672,63 +686,30 @@
     {
       "estacion": "El Tigre",
       "rio": "Usumacinta",
-      "desde": "13/12/2026 20:00",
-      "hasta": "14/12/2026 08:00",
+      "desde": "14/12/2026 08:00",
+      "hasta": "14/12/2026 20:00",
       "horas_transcurridas": 12.0,
-      "delta_nivel_m": -0.02,
-      "delta_caudal_m3s": -8.69,
+      "delta_nivel_m": -0.05,
+      "delta_caudal_m3s": -21.74,
       "tendencia_calculada": "disminuyendo",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     },
     {
       "estacion": "El Porvenir",
       "rio": "La Pasión",
-      "desde": "13/12/2026 20:00",
-      "hasta": "14/12/2026 08:00",
+      "desde": "14/12/2026 08:00",
+      "hasta": "14/12/2026 20:00",
       "horas_transcurridas": 12.0,
-      "delta_nivel_m": -0.04,
-      "delta_caudal_m3s": -7.08,
+      "delta_nivel_m": -0.02,
+      "delta_caudal_m3s": -3.5,
       "tendencia_calculada": "disminuyendo",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     },
     {
       "estacion": "Machaquilá",
       "rio": "Machaquilá",
-      "desde": "13/12/2026 20:00",
-      "hasta": "14/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": -0.01,
-      "delta_caudal_m3s": -0.04,
-      "tendencia_calculada": "estable",
-      "fuente_evolucion": "insivumeh_alto_hidro_historico"
-    },
-    {
-      "estacion": "San Pedro Mactún",
-      "rio": "San Pedro",
-      "desde": "13/12/2026 20:00",
-      "hasta": "14/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": -0.01,
-      "delta_caudal_m3s": -0.4,
-      "tendencia_calculada": "estable",
-      "fuente_evolucion": "insivumeh_alto_hidro_historico"
-    },
-    {
-      "estacion": "San Agustín Chixoy",
-      "rio": "Chixoy",
-      "desde": "13/12/2026 20:00",
-      "hasta": "14/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": -0.23,
-      "delta_caudal_m3s": -63.89,
-      "tendencia_calculada": "disminuyendo",
-      "fuente_evolucion": "insivumeh_alto_hidro_historico"
-    },
-    {
-      "estacion": "Playa Grande",
-      "rio": "Chixoy",
-      "desde": "13/12/2026 20:00",
-      "hasta": "14/12/2026 08:00",
+      "desde": "14/12/2026 08:00",
+      "hasta": "14/12/2026 20:00",
       "horas_transcurridas": 12.0,
       "delta_nivel_m": 0.0,
       "delta_caudal_m3s": 0.0,
@@ -736,14 +717,47 @@
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     },
     {
+      "estacion": "San Pedro Mactún",
+      "rio": "San Pedro",
+      "desde": "14/12/2026 08:00",
+      "hasta": "14/12/2026 20:00",
+      "horas_transcurridas": 12.0,
+      "delta_nivel_m": 0.0,
+      "delta_caudal_m3s": 0.0,
+      "tendencia_calculada": "estable",
+      "fuente_evolucion": "insivumeh_alto_hidro_historico"
+    },
+    {
+      "estacion": "San Agustín Chixoy",
+      "rio": "Chixoy",
+      "desde": "14/12/2026 08:00",
+      "hasta": "14/12/2026 20:00",
+      "horas_transcurridas": 12.0,
+      "delta_nivel_m": -0.01,
+      "delta_caudal_m3s": -2.78,
+      "tendencia_calculada": "estable",
+      "fuente_evolucion": "insivumeh_alto_hidro_historico"
+    },
+    {
+      "estacion": "Playa Grande",
+      "rio": "Chixoy",
+      "desde": "14/12/2026 08:00",
+      "hasta": "14/12/2026 20:00",
+      "horas_transcurridas": 12.0,
+      "delta_nivel_m": -0.1,
+      "delta_caudal_m3s": -16.41,
+      "tendencia_calculada": "disminuyendo",
+      "fuente_evolucion": "insivumeh_alto_hidro_historico"
+    },
+    {
       "estacion": "San Luis Ixcán",
       "rio": "Xaclbal",
-      "desde": "13/12/2026 20:00",
-      "hasta": "14/12/2026 08:00",
+      "desde": "14/12/2026 08:00",
+      "hasta": "14/12/2026 20:00",
       "horas_transcurridas": 12.0,
-      "delta_nivel_m": 0.1,
-      "delta_caudal_m3s": 6.58,
-      "tendencia_calculada": "incrementando",
+      "delta_nivel_m": -0.2,
+      "delta_caudal_m3s": -12.4,
+      "tendencia_calculada": "disminuyendo",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     }
   ],
@@ -948,9 +962,9 @@
   },
   "senal_usumacinta_alta": "Señal aguas arriba disminuyendo",
   "insivumeh_bhvgm_actual": {
-    "boletin": "1043-2026",
+    "boletin": "1045-2026",
     "fecha": "14/12/2026",
-    "hora": "08:00",
+    "hora": "20:00",
     "url_pdf": "https://insivumeh.gob.gt/hidrologia/hidro/niveles/BHVGM.pdf",
     "estaciones": [
       {
@@ -961,11 +975,11 @@
         "nivel_referencia_max_m": 10.0,
         "caudal_referencia_min_m3s": 486.87,
         "caudal_referencia_max_m3s": 2856.43,
-        "nivel_instantaneo_m": 6.35,
-        "caudal_instantaneo_m3s": 1269.48,
+        "nivel_instantaneo_m": 6.3,
+        "caudal_instantaneo_m3s": 1247.74,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "El Porvenir",
@@ -975,11 +989,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 93.04,
         "caudal_referencia_max_m3s": 399.28,
-        "nivel_instantaneo_m": 2.32,
-        "caudal_instantaneo_m3s": 261.57,
+        "nivel_instantaneo_m": 2.3,
+        "caudal_instantaneo_m3s": 258.07,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "Machaquilá",
@@ -993,7 +1007,7 @@
         "caudal_instantaneo_m3s": 0.46,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "San Pedro Mactún",
@@ -1007,7 +1021,7 @@
         "caudal_instantaneo_m3s": 20.06,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "San Agustín Chixoy",
@@ -1017,11 +1031,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 121.4,
         "caudal_referencia_max_m3s": 904.28,
-        "nivel_instantaneo_m": 0.56,
-        "caudal_instantaneo_m3s": 226.5,
+        "nivel_instantaneo_m": 0.55,
+        "caudal_instantaneo_m3s": 223.72,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "Playa Grande",
@@ -1031,11 +1045,11 @@
         "nivel_referencia_max_m": 1.9,
         "caudal_referencia_min_m3s": 178.87,
         "caudal_referencia_max_m3s": 633.81,
-        "nivel_instantaneo_m": -0.1,
-        "caudal_instantaneo_m3s": 179.51,
+        "nivel_instantaneo_m": -0.2,
+        "caudal_instantaneo_m3s": 163.1,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       },
       {
         "estacion": "San Luis Ixcán",
@@ -1045,11 +1059,25 @@
         "nivel_referencia_max_m": 0.86,
         "caudal_referencia_min_m3s": 9.75,
         "caudal_referencia_max_m3s": 76.39,
-        "nivel_instantaneo_m": 0.5,
-        "caudal_instantaneo_m3s": 45.22,
+        "nivel_instantaneo_m": 0.3,
+        "caudal_instantaneo_m3s": 32.82,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "14/12/2026 08:00"
+        "ultima_observacion_fuente": "14/12/2026 20:00"
+      },
+      {
+        "estacion": "Puente Chocox",
+        "rio": "Chixoy",
+        "ubicacion": "Canillá, Quiché",
+        "nivel_referencia_min_m": 0.56,
+        "nivel_referencia_max_m": 2.33,
+        "caudal_referencia_min_m3s": 7.9,
+        "caudal_referencia_max_m3s": 110.1,
+        "nivel_instantaneo_m": 0.63,
+        "caudal_instantaneo_m3s": 9.51,
+        "estado_dato": "observado",
+        "calidad": "extraido_del_BHVGM",
+        "ultima_observacion_fuente": "14/12/2026 20:00"
       }
     ],
     "el_tigre_publicado": true
