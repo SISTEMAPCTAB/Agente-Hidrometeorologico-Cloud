@@ -1,23 +1,19 @@
 {
   "date_local": "2026-12-16",
-  "updated_local": "2026-12-16T07:22:03.249037-06:00",
+  "updated_local": "2026-12-16T07:51:47.017702-06:00",
   "units": {
     "temperature": "°C",
     "heat_index": "°C"
   },
-  "current_valid_stations": 34,
+  "current_valid_stations": 37,
   "current_excluded_stations": [
-    {
-      "estacion": "AMATÁN PCIVILCHIAPAS",
-      "motivo": "sin_temperatura"
-    },
     {
       "estacion": "ATA",
       "motivo": "edad_mayor_2h"
     },
     {
       "estacion": "CHILÓN PCIVILCHIAPAS",
-      "motivo": "sin_temperatura"
+      "motivo": "edad_mayor_2h"
     },
     {
       "estacion": "CitrusMax IP Gateway S2",
@@ -48,16 +44,8 @@
       "motivo": "edad_mayor_2h"
     },
     {
-      "estacion": "PALENQUE PCIVILCHIAPAS",
-      "motivo": "sin_temperatura"
-    },
-    {
       "estacion": "REFORMA PCIVILCHIAPAS",
       "motivo": "edad_mayor_2h"
-    },
-    {
-      "estacion": "SALTO DE AGUA PCIVILCHIAPAS",
-      "motivo": "sin_temperatura"
     },
     {
       "estacion": "SEMAR Capitanía de Pto. Dos Bocas",
@@ -95,7 +83,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Campeche",
       "ubicacion": "Ciudad del Carmen, Camp., Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 18.63216,
       "longitude": -91.83083,
       "nivel_riesgo_max": "Normal"
@@ -109,7 +97,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · San Pedro",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 16.91936,
       "longitude": -89.88395,
       "nivel_riesgo_max": "Normal"
@@ -123,7 +111,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Coatzacoalcos, Ver. · costa",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 18.14999,
       "longitude": -94.41187,
       "nivel_riesgo_max": "Normal"
@@ -179,7 +167,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Guatemala/Petén",
       "ubicacion": "San Francisco, Petén, Guatemala",
-      "last_valid_time": "Dec 16, 2026/ 7:20 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 16.80079,
       "longitude": -89.93436,
       "nivel_riesgo_max": "Normal"
@@ -193,7 +181,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Guatemala/Petén",
       "ubicacion": "Santa Ana, Petén, Guatemala",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 16.80904,
       "longitude": -89.82333,
       "nivel_riesgo_max": "Normal"
@@ -207,7 +195,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Guatemala/Petén",
       "ubicacion": "Guatemala · Alto Usumacinta",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 15.93269,
       "longitude": -90.54966,
       "nivel_riesgo_max": "Normal"
@@ -221,7 +209,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · La Pasión (Sayaxché)",
-      "last_valid_time": "Dec 16, 2026/ 7:15 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:45 AM",
       "latitude": 16.1385,
       "longitude": -90.04509,
       "nivel_riesgo_max": "Normal"
@@ -235,7 +223,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Acala, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 16.551563869309945,
       "longitude": -92.80764908985248,
       "nivel_riesgo_max": "Normal"
@@ -249,7 +237,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Dos Montes, Tab., Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.99313,
       "longitude": -92.81804,
       "nivel_riesgo_max": "Normal"
@@ -263,7 +251,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Villahermosa, Tab., Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.98955,
       "longitude": -92.92012,
       "nivel_riesgo_max": "Normal"
@@ -305,7 +293,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Salto de Agua, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 12:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.557477002667454,
       "longitude": -92.33318002586083,
       "nivel_riesgo_max": "Normal"
@@ -319,7 +307,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Alvarado, Ver., Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:50 AM",
       "latitude": 18.7656,
       "longitude": -95.75812,
       "nivel_riesgo_max": "Normal"
@@ -333,7 +321,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Guatemala/Petén",
       "ubicacion": "Guatemala · Alto Usumacinta",
-      "last_valid_time": "Dec 16, 2026/ 7:15 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:45 AM",
       "latitude": 16.121296,
       "longitude": -90.3832184,
       "nivel_riesgo_max": "Normal"
@@ -347,7 +335,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Tabasco, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:15 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:30 AM",
       "latitude": 18.20651,
       "longitude": -93.5336,
       "nivel_riesgo_max": "Normal"
@@ -389,7 +377,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Guatemala/Petén",
       "ubicacion": "Petén · San Pedro",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:50 AM",
       "latitude": 16.97019,
       "longitude": -89.9117,
       "nivel_riesgo_max": "Normal"
@@ -409,6 +397,20 @@
       "nivel_riesgo_max": "Normal"
     },
     {
+      "estacion": "OSTUACÁN PCIVILCHIAPAS",
+      "max_temp_c": 20.0,
+      "max_temp_time": "Dec 16, 2026/ 7:51 AM",
+      "max_heat_index_c": 20.0,
+      "max_heat_index_time": "Dec 16, 2026/ 7:51 AM",
+      "max_heat_basis": "Temperatura del aire",
+      "territory": "Chiapas",
+      "ubicacion": "Ostuacán, Chiapas, Mexico",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
+      "latitude": 17.405632171522726,
+      "longitude": -93.33725558941109,
+      "nivel_riesgo_max": "Normal"
+    },
+    {
       "estacion": "PICHUCALCO PCIVILCHIAPAS",
       "max_temp_c": 20.0,
       "max_temp_time": "Dec 16, 2026/ 12:21 AM",
@@ -417,7 +419,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Pichucalco, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.512046894474906,
       "longitude": -93.12037257077688,
       "nivel_riesgo_max": "Normal"
@@ -431,7 +433,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Tabasco",
       "ubicacion": "Los Ídolos, Tab., Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 18.32033,
       "longitude": -92.68096,
       "nivel_riesgo_max": "Normal"
@@ -445,7 +447,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Palenque, Chis., Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:15 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:45 AM",
       "latitude": 17.5475674,
       "longitude": -91.9684445,
       "nivel_riesgo_max": "Normal"
@@ -459,7 +461,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Las Choapas, Ver. · Tonalá",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.7760944,
       "longitude": -94.0663786,
       "nivel_riesgo_max": "Normal"
@@ -473,7 +475,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Las Choapas, Ver. · Tonalá",
-      "last_valid_time": "Dec 16, 2026/ 7:20 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:50 AM",
       "latitude": 17.76771,
       "longitude": -94.05488,
       "nivel_riesgo_max": "Normal"
@@ -481,29 +483,15 @@
     {
       "estacion": "JUÁREZ PCIVILCHIAPAS",
       "max_temp_c": 19.4,
-      "max_temp_time": "Dec 16, 2026/ 7:21 AM",
+      "max_temp_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_index_c": 19.4,
-      "max_heat_index_time": "Dec 16, 2026/ 7:21 AM",
+      "max_heat_index_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Juárez, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.61211421477377,
       "longitude": -93.17341726520368,
-      "nivel_riesgo_max": "Normal"
-    },
-    {
-      "estacion": "OSTUACÁN PCIVILCHIAPAS",
-      "max_temp_c": 19.4,
-      "max_temp_time": "Dec 16, 2026/ 7:21 AM",
-      "max_heat_index_c": 19.4,
-      "max_heat_index_time": "Dec 16, 2026/ 7:21 AM",
-      "max_heat_basis": "Temperatura del aire",
-      "territory": "Chiapas",
-      "ubicacion": "Ostuacán, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
-      "latitude": 17.405632171522726,
-      "longitude": -93.33725558941109,
       "nivel_riesgo_max": "Normal"
     },
     {
@@ -515,21 +503,35 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Campeche",
       "ubicacion": "Campeche · Palizada–Candelaria",
-      "last_valid_time": "Dec 16, 2026/ 7:22 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 18.24458465117506,
       "longitude": -91.37145542025446,
       "nivel_riesgo_max": "Normal"
     },
     {
+      "estacion": "PALENQUE PCIVILCHIAPAS",
+      "max_temp_c": 18.9,
+      "max_temp_time": "Dec 16, 2026/ 7:51 AM",
+      "max_heat_index_c": 18.9,
+      "max_heat_index_time": "Dec 16, 2026/ 7:51 AM",
+      "max_heat_basis": "Temperatura del aire",
+      "territory": "Chiapas",
+      "ubicacion": "Palenque, Chiapas, Mexico",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
+      "latitude": 17.509318552164686,
+      "longitude": -91.99415231356635,
+      "nivel_riesgo_max": "Normal"
+    },
+    {
       "estacion": "IXHUATAN PCIVILCHIAPAS",
       "max_temp_c": 18.3,
-      "max_temp_time": "Dec 16, 2026/ 7:21 AM",
+      "max_temp_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_index_c": 18.3,
-      "max_heat_index_time": "Dec 16, 2026/ 7:21 AM",
+      "max_heat_index_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Ixhuatán, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.29237731295197,
       "longitude": -93.00811449381138,
       "nivel_riesgo_max": "Normal"
@@ -537,13 +539,13 @@
     {
       "estacion": "Cipat Chiapas",
       "max_temp_c": 17.2,
-      "max_temp_time": "Dec 16, 2026/ 7:21 AM",
+      "max_temp_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_index_c": 17.2,
-      "max_heat_index_time": "Dec 16, 2026/ 7:21 AM",
+      "max_heat_index_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Ocozocoautla, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 16.75118389718756,
       "longitude": -93.48018573580536,
       "nivel_riesgo_max": "Normal"
@@ -557,7 +559,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Amatán, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 1:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.371240846687854,
       "longitude": -92.82057290344933,
       "nivel_riesgo_max": "Normal"
@@ -571,7 +573,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Chapultenango, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 17.340317833709904,
       "longitude": -93.12991625000954,
       "nivel_riesgo_max": "Normal"
@@ -593,13 +595,13 @@
     {
       "estacion": "BERRIOZÁBAL PCIVILCHIAPAS",
       "max_temp_c": 16.1,
-      "max_temp_time": "Dec 16, 2026/ 7:21 AM",
+      "max_temp_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_index_c": 16.1,
-      "max_heat_index_time": "Dec 16, 2026/ 7:21 AM",
+      "max_heat_index_time": "Dec 16, 2026/ 7:51 AM",
       "max_heat_basis": "Temperatura del aire",
       "territory": "Chiapas",
       "ubicacion": "Berriozábal, Chiapas, Mexico",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 16.80090689524171,
       "longitude": -93.2648986889818,
       "nivel_riesgo_max": "Normal"
@@ -613,7 +615,7 @@
       "max_heat_basis": "Temperatura del aire",
       "territory": "Otra ubicación",
       "ubicacion": "Huehuetenango · Ixcán → Lacantún",
-      "last_valid_time": "Dec 16, 2026/ 7:21 AM",
+      "last_valid_time": "Dec 16, 2026/ 7:51 AM",
       "latitude": 15.829761731671608,
       "longitude": -91.4767506171592,
       "nivel_riesgo_max": "Normal"
@@ -646,7 +648,7 @@
     },
     {
       "territorio": "Chiapas",
-      "estaciones": 11,
+      "estaciones": 12,
       "max_temp_c": 20.6,
       "max_heat_index_c": 20.6,
       "estacion_mas_caliente": "ACALA PCIVILCHIAPAS",
