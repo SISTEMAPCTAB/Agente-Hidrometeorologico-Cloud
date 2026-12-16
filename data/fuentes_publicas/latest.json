@@ -596,20 +596,6 @@
     },
     "estaciones_estructuradas": [
       {
-        "estacion": "El Tigre",
-        "rio": "Usumacinta",
-        "ubicacion": "Las Cruces, Petén",
-        "nivel_referencia_min_m": 4.55,
-        "nivel_referencia_max_m": 10.0,
-        "caudal_referencia_min_m3s": 486.87,
-        "caudal_referencia_max_m3s": 2856.43,
-        "nivel_instantaneo_m": 6.0,
-        "caudal_instantaneo_m3s": 1117.3,
-        "estado_dato": "observado",
-        "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
-      },
-      {
         "estacion": "El Porvenir",
         "rio": "La Pasión",
         "ubicacion": "Las Cruces, Petén",
@@ -617,11 +603,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 93.04,
         "caudal_referencia_max_m3s": 399.28,
-        "nivel_instantaneo_m": 2.16,
-        "caudal_instantaneo_m3s": 234.45,
+        "nivel_instantaneo_m": 2.12,
+        "caudal_instantaneo_m3s": 227.96,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "Machaquilá",
@@ -635,7 +621,7 @@
         "caudal_instantaneo_m3s": 0.42,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "San Pedro Mactún",
@@ -645,11 +631,11 @@
         "nivel_referencia_max_m": 2.0,
         "caudal_referencia_min_m3s": 6.49,
         "caudal_referencia_max_m3s": 64.24,
-        "nivel_instantaneo_m": 1.37,
-        "caudal_instantaneo_m3s": 20.06,
+        "nivel_instantaneo_m": 1.36,
+        "caudal_instantaneo_m3s": 19.67,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "San Agustín Chixoy",
@@ -659,11 +645,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 121.4,
         "caudal_referencia_max_m3s": 904.28,
-        "nivel_instantaneo_m": 0.68,
-        "caudal_instantaneo_m3s": 259.83,
+        "nivel_instantaneo_m": 0.85,
+        "caudal_instantaneo_m3s": 307.06,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "San Luis Ixcán",
@@ -673,11 +659,11 @@
         "nivel_referencia_max_m": 0.86,
         "caudal_referencia_min_m3s": 9.75,
         "caudal_referencia_max_m3s": 76.39,
-        "nivel_instantaneo_m": 0.6,
-        "caudal_instantaneo_m3s": 52.64,
+        "nivel_instantaneo_m": 0.5,
+        "caudal_instantaneo_m3s": 45.22,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "Puente Chocox",
@@ -687,52 +673,41 @@
         "nivel_referencia_max_m": 2.33,
         "caudal_referencia_min_m3s": 7.9,
         "caudal_referencia_max_m3s": 110.1,
-        "nivel_instantaneo_m": 0.66,
-        "caudal_instantaneo_m3s": 10.25,
+        "nivel_instantaneo_m": 0.65,
+        "caudal_instantaneo_m3s": 10.0,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       }
     ],
     "fragmentos_relevantes": [],
     "completo": true,
     "pdf_bytes": 305973,
-    "boletin": "1049-2026",
+    "boletin": "1050-2026",
     "fecha": "16/12/2026",
-    "hora": "08:00",
+    "hora": "14:00",
     "hora_fuente": "encabezado_BHVGM",
     "validacion_fecha": "encabezado_pdf",
     "sincronizado_desde": "insivumeh_alto_hidro.json"
   },
   "insivumeh_evolucion_real": [
     {
-      "estacion": "El Tigre",
-      "rio": "Usumacinta",
-      "desde": "15/12/2026 20:00",
-      "hasta": "16/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": 0.02,
-      "delta_caudal_m3s": 8.69,
-      "tendencia_calculada": "estable",
-      "fuente_evolucion": "insivumeh_alto_hidro_historico"
-    },
-    {
       "estacion": "El Porvenir",
       "rio": "La Pasión",
-      "desde": "15/12/2026 20:00",
-      "hasta": "16/12/2026 08:00",
-      "horas_transcurridas": 12.0,
+      "desde": "16/12/2026 08:00",
+      "hasta": "16/12/2026 14:00",
+      "horas_transcurridas": 6.0,
       "delta_nivel_m": -0.04,
-      "delta_caudal_m3s": -6.6,
+      "delta_caudal_m3s": -6.49,
       "tendencia_calculada": "disminuyendo",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     },
     {
       "estacion": "Machaquilá",
       "rio": "Machaquilá",
-      "desde": "15/12/2026 20:00",
-      "hasta": "16/12/2026 08:00",
-      "horas_transcurridas": 12.0,
+      "desde": "16/12/2026 08:00",
+      "hasta": "16/12/2026 14:00",
+      "horas_transcurridas": 6.0,
       "delta_nivel_m": 0.0,
       "delta_caudal_m3s": 0.0,
       "tendencia_calculada": "estable",
@@ -741,45 +716,45 @@
     {
       "estacion": "San Pedro Mactún",
       "rio": "San Pedro",
-      "desde": "15/12/2026 20:00",
-      "hasta": "16/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": 0.01,
-      "delta_caudal_m3s": 0.39,
+      "desde": "16/12/2026 08:00",
+      "hasta": "16/12/2026 14:00",
+      "horas_transcurridas": 6.0,
+      "delta_nivel_m": -0.01,
+      "delta_caudal_m3s": -0.39,
       "tendencia_calculada": "estable",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     },
     {
       "estacion": "San Agustín Chixoy",
       "rio": "Chixoy",
-      "desde": "15/12/2026 20:00",
-      "hasta": "16/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": 0.0,
-      "delta_caudal_m3s": 0.0,
-      "tendencia_calculada": "estable",
+      "desde": "16/12/2026 08:00",
+      "hasta": "16/12/2026 14:00",
+      "horas_transcurridas": 6.0,
+      "delta_nivel_m": 0.17,
+      "delta_caudal_m3s": 47.23,
+      "tendencia_calculada": "incrementando",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     },
     {
       "estacion": "San Luis Ixcán",
       "rio": "Xaclbal",
-      "desde": "15/12/2026 20:00",
-      "hasta": "16/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": 0.2,
-      "delta_caudal_m3s": 14.0,
-      "tendencia_calculada": "incrementando",
+      "desde": "16/12/2026 08:00",
+      "hasta": "16/12/2026 14:00",
+      "horas_transcurridas": 6.0,
+      "delta_nivel_m": -0.1,
+      "delta_caudal_m3s": -7.42,
+      "tendencia_calculada": "disminuyendo",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     },
     {
       "estacion": "Puente Chocox",
       "rio": "Chixoy",
-      "desde": "15/12/2026 20:00",
-      "hasta": "16/12/2026 08:00",
-      "horas_transcurridas": 12.0,
-      "delta_nivel_m": 0.04,
-      "delta_caudal_m3s": 0.98,
-      "tendencia_calculada": "incrementando",
+      "desde": "16/12/2026 08:00",
+      "hasta": "16/12/2026 14:00",
+      "horas_transcurridas": 6.0,
+      "delta_nivel_m": -0.01,
+      "delta_caudal_m3s": -0.25,
+      "tendencia_calculada": "estable",
       "fuente_evolucion": "insivumeh_alto_hidro_historico"
     }
   ],
@@ -982,27 +957,13 @@
     "insivumeh_saturacion": "https://insivumeh.gob.gt/porcentaje-de-saturacion-del-suelo-2/",
     "insivumeh_acumulados": "https://insivumeh.gob.gt/mapas-ultimas-24-horas/"
   },
-  "senal_usumacinta_alta": "Señal aguas arriba estable",
+  "senal_usumacinta_alta": "Sin tendencia comparable aguas arriba",
   "insivumeh_bhvgm_actual": {
-    "boletin": "1049-2026",
+    "boletin": "1050-2026",
     "fecha": "16/12/2026",
-    "hora": "08:00",
+    "hora": "14:00",
     "url_pdf": "https://insivumeh.gob.gt/hidrologia/hidro/niveles/BHVGM.pdf",
     "estaciones": [
-      {
-        "estacion": "El Tigre",
-        "rio": "Usumacinta",
-        "ubicacion": "Las Cruces, Petén",
-        "nivel_referencia_min_m": 4.55,
-        "nivel_referencia_max_m": 10.0,
-        "caudal_referencia_min_m3s": 486.87,
-        "caudal_referencia_max_m3s": 2856.43,
-        "nivel_instantaneo_m": 6.0,
-        "caudal_instantaneo_m3s": 1117.3,
-        "estado_dato": "observado",
-        "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
-      },
       {
         "estacion": "El Porvenir",
         "rio": "La Pasión",
@@ -1011,11 +972,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 93.04,
         "caudal_referencia_max_m3s": 399.28,
-        "nivel_instantaneo_m": 2.16,
-        "caudal_instantaneo_m3s": 234.45,
+        "nivel_instantaneo_m": 2.12,
+        "caudal_instantaneo_m3s": 227.96,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "Machaquilá",
@@ -1029,7 +990,7 @@
         "caudal_instantaneo_m3s": 0.42,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "San Pedro Mactún",
@@ -1039,11 +1000,11 @@
         "nivel_referencia_max_m": 2.0,
         "caudal_referencia_min_m3s": 6.49,
         "caudal_referencia_max_m3s": 64.24,
-        "nivel_instantaneo_m": 1.37,
-        "caudal_instantaneo_m3s": 20.06,
+        "nivel_instantaneo_m": 1.36,
+        "caudal_instantaneo_m3s": 19.67,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "San Agustín Chixoy",
@@ -1053,11 +1014,11 @@
         "nivel_referencia_max_m": 3.0,
         "caudal_referencia_min_m3s": 121.4,
         "caudal_referencia_max_m3s": 904.28,
-        "nivel_instantaneo_m": 0.68,
-        "caudal_instantaneo_m3s": 259.83,
+        "nivel_instantaneo_m": 0.85,
+        "caudal_instantaneo_m3s": 307.06,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "San Luis Ixcán",
@@ -1067,11 +1028,11 @@
         "nivel_referencia_max_m": 0.86,
         "caudal_referencia_min_m3s": 9.75,
         "caudal_referencia_max_m3s": 76.39,
-        "nivel_instantaneo_m": 0.6,
-        "caudal_instantaneo_m3s": 52.64,
+        "nivel_instantaneo_m": 0.5,
+        "caudal_instantaneo_m3s": 45.22,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       },
       {
         "estacion": "Puente Chocox",
@@ -1081,14 +1042,14 @@
         "nivel_referencia_max_m": 2.33,
         "caudal_referencia_min_m3s": 7.9,
         "caudal_referencia_max_m3s": 110.1,
-        "nivel_instantaneo_m": 0.66,
-        "caudal_instantaneo_m3s": 10.25,
+        "nivel_instantaneo_m": 0.65,
+        "caudal_instantaneo_m3s": 10.0,
         "estado_dato": "observado",
         "calidad": "extraido_del_BHVGM",
-        "ultima_observacion_fuente": "16/12/2026 08:00"
+        "ultima_observacion_fuente": "16/12/2026 14:00"
       }
     ],
-    "el_tigre_publicado": true
+    "el_tigre_publicado": false
   },
   "insivumeh_el_tigre_antecedente": null,
   "insivumeh_el_tigre_regla": "Antecedente informativo: no es observación del corte actual, no se hereda y no gobierna tendencia ni semáforo.",
