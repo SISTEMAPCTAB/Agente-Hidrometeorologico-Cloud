@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('nav')?.addEventListener('click',()=>setTimeout(render,900));
  const c=document.getElementById('content')||document.body;
  new MutationObserver(()=>{if(active()==='pronostico'&&!document.getElementById(ID))setTimeout(render,300)}).observe(c,{childList:true,subtree:true});
- setInterval(()=>{if(active()==='pronostico'){loadedAt=0;document.getElementById(ID)&&render()}},5*60*1000);
+ // 16-dic-2026: cada 5 min sólo se vuelve a pintar si el pronóstico cambió (antes se repintaba siempre).
+ setInterval(async()=>{if(active()!=='pronostico'||!document.getElementById(ID))return;try{const r=await fetch(SRC+'?v='+Date.now(),{cache:'no-store'});const n=r.ok?await r.json():null;if(n&&JSON.stringify(n.lluvia_diaria)!==JSON.stringify(data?.lluvia_diaria)){data=n;loadedAt=Date.now();document.getElementById(ID)?.remove();render()}}catch(_){}} ,5*60*1000);
 });
 })();

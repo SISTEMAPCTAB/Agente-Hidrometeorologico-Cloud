@@ -290,9 +290,16 @@ async function loadAll(){
  const bajar=([k,u,t])=>(async()=>{try{fresh[k]=t==='json'?await getJSON(u):await getText(u)}catch{fresh[k]=undefined}})();
  const pesadas=tasks.filter(x=>PESADOS.has(x[0])).map(bajar);
  await Promise.all(tasks.filter(x=>!PESADOS.has(x[0])).map(bajar));
- aplicar(tasks.filter(x=>!PESADOS.has(x[0])).map(x=>x[0]));
- state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();if(!(auto&&conMapa()))render();state._cargado=true;
+ // 16-dic-2026 (Gilberto: "lo está consultando y vuelve a recargar; sólo se debería recargar cuando se actualizara"): en automático la página se vuelve
+ // a pintar SÓLO si cambió algún dato (firma de lo descargado); si nada cambió no se toca. Botón Actualizar o cambio de apartado: siempre.
+ const h32=t=>{let x=2166136261;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)+':'+t.length};
+ const firma=ks=>ks.map(k=>{const v=fresh[k];if(v===undefined)return k+'=-';if(Array.isArray(v)&&v.length>2000)return k+'='+v.length+':'+JSON.stringify(v[v.length-1]);return k+'='+h32(typeof v==='string'?v:JSON.stringify(v))}).join('|');
+ const ligeras=tasks.filter(x=>!PESADOS.has(x[0])).map(x=>x[0]);
+ aplicar(ligeras);
+ const fL=firma(ligeras),cambioL=fL!==state._firmaL;state._firmaL=fL;
+ state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();if(!auto||(cambioL&&!conMapa()))render();state._cargado=true;
  await Promise.all(pesadas);aplicar([...PESADOS]);
- state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();if(!conMapa())render()
+ const fP=firma([...PESADOS]),cambioP=fP!==state._firmaP;state._firmaP=fP;
+ state.history=arr(state.data.history);state.damHistory=arr(state.data.damHistory);status();if(cambioP&&!conMapa()&&(!auto||cambioP))render()
 }
 document.addEventListener('DOMContentLoaded',()=>{buildNav();$('#menuBtn')?.addEventListener('click',()=>$('#sidebar')?.classList.toggle('open'));$('#refreshBtn')?.addEventListener('click',()=>{state._manual=true;loadAll()});loadAll();setInterval(loadAll,5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadAll()});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=79').catch(()=>{})});
