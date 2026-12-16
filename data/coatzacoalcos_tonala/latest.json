@@ -1,20 +1,20 @@
 {
-  "updated_at_utc": "2026-12-15T11:37:22.123916+00:00",
+  "updated_at_utc": "2026-12-16T22:18:08.772657+00:00",
   "state": "Último informe hidrométrico matutino validado, fecha real conservada",
   "reports": {
     "matutino": {
-      "date": "2026-12-14",
-      "url": "https://www.gob.mx/cms/uploads/attachment/file/1120853/Informe_Matutino_14122026.pdf",
+      "date": "2026-12-16",
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/1121340/Informe_Matutino_16122026.pdf",
       "stations": [
         {
           "id": "san-jose-del-carmen",
           "name": "San José del Carmen",
           "river": "Río Tonalá",
           "namo_m": 4.71,
-          "previous_m": 3.68,
-          "current_m": 3.7,
-          "delta_m": 0.02,
-          "below_namo_m": 1.01
+          "previous_m": 3.88,
+          "current_m": 4.02,
+          "delta_m": 0.14,
+          "below_namo_m": 0.69
         },
         {
           "id": "agua-dulce",
@@ -22,9 +22,9 @@
           "river": "Río Aguadulcita",
           "namo_m": 6.32,
           "previous_m": 2.3,
-          "current_m": 2.3,
-          "delta_m": 0.0,
-          "below_namo_m": 4.02
+          "current_m": 2.4,
+          "delta_m": 0.1,
+          "below_namo_m": 3.92
         }
       ]
     }
@@ -138,6 +138,12 @@
         "period": "matutino",
         "current_m": 3.7,
         "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1120853/Informe_Matutino_14122026.pdf"
+      },
+      {
+        "date": "2026-12-16",
+        "period": "matutino",
+        "current_m": 4.02,
+        "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1121340/Informe_Matutino_16122026.pdf"
       }
     ],
     "agua-dulce": [
@@ -248,6 +254,12 @@
         "period": "matutino",
         "current_m": 2.3,
         "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1120853/Informe_Matutino_14122026.pdf"
+      },
+      {
+        "date": "2026-12-16",
+        "period": "matutino",
+        "current_m": 2.4,
+        "source_url": "https://www.gob.mx/cms/uploads/attachment/file/1121340/Informe_Matutino_16122026.pdf"
       }
     ]
   }
