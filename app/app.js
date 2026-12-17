@@ -278,7 +278,7 @@ async function loadAll(){
  // de «Datos actualizados». Para ver el mapa con los datos nuevos: botón Actualizar o cambiar de apartado.
  const primera=!state._cargado,auto=!primera&&!state._manual;state._manual=false;
  // 15-dic-2026 (2.ª): tampoco se repintan en automático las demás páginas que traen un mapa o gráfica interactiva (Leaflet, iframe, canvas).
- const conMapa=()=>['zonas','mapa'].includes(state.current)||!!document.querySelector('#content .leaflet-container,#content iframe,#content canvas');
+ const conMapa=()=>['zonas','mapa','modelo'].includes(state.current)||!!document.querySelector('#content .leaflet-container,#content iframe,#content canvas');
  if(auto&&Date.now()-(state._ultCarga||0)<120000)return;state._ultCarga=Date.now();
  const c=$('#content');if(c&&primera)c.innerHTML='<div class="panel"><p>Cargando información operativa…</p></div>';
  const tasks=[['niveles',SRC.niveles,'json'],['weather',SRC.weather,'json'],['weatherState',SRC.weatherState,'json'],['conagua',SRC.conagua,'json'],['climaConagua',SRC.climaConagua,'json'],['ubicaciones',SRC.ubicaciones,'json'],['publicas',SRC.publicas,'json'],['analysis',SRC.analysis,'text'],['history',SRC.history,'json'],['fuente2',SRC.fuente2,'text'],['fuente1',SRC.fuente1,'text'],['damHistory',SRC.damHistory,'json'],['sih',SRC.sih,'json'],['sihSubcuencas',SRC.sihSubcuencas,'json']];

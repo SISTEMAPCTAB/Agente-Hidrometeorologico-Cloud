@@ -13,9 +13,12 @@ const m=v=>ok(v)?Number(v).toFixed(2)+' m':'—';
 const q=v=>ok(v)?Number(v).toFixed(1):'—';
 const fdate=v=>{const d=new Date(v);return Number.isFinite(+d)?d.toLocaleString('es-MX',{timeZone:'America/Mexico_City',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'s/d'};
 const sit=t=>{const s=String(t||'');const c=/emergencia|alarma/i.test(s)?'#9b1c1c':/alerta/i.test(s)?'#c2410c':/prevenci/i.test(s)?'#a16207':'#15803d';return '<b style="color:'+c+'">'+esc(s||'s/d')+'</b>'};
-let seq=0;
-async function show(){
+let seq=0,mrHTML='',mrFirma='';
+// 17-dic-2026 (Gilberto: "no se esté cargando a cada rato porque no se puede consultar"): al volver a pintar el apartado se muestra de inmediato
+// el último cuadro; sólo se reemplaza si cambió la corrida o el corte de niveles. Revisión propia cada 5 min.
+async function show(auto){
  const root=document.getElementById('modelo-rubio-root');if(!root)return;const id=++seq;
+ if(mrHTML&&!root.dataset.mr){root.innerHTML=mrHTML;root.dataset.mr='1'}
  let d=null;try{const r=await fetch(SRC+'?v='+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}
  // 15-nov-2026 (evaluación operativa): último intento NO publicado por la PC y su motivo (data/modelo_rubio/estado_corrida.json).
  // 30-nov-2026 (Gilberto): columna 'Ahora' (nivel observado de partida) con su NAMO, del último corte de niveles del Agente.
@@ -78,7 +81,8 @@ async function show(){
   '<tr><td><b>Río Grijalva · El Muelle</b></td><td>'+f2(mc.muelle?.actual_m)+'</td><td>'+f2(mc.muelle?.max72_central_m)+'</td><td>'+f2(mc.muelle?.max72_alto_m)+'</td><td><b>'+f2(mc.umbral_muelle_m)+'</b></td><td>'+f2(mc.muelle?.margen_alto_m)+'</td></tr>'+
   '</tbody></table></div><p class="muted">'+esc(mc.criterio||'')+' '+esc(mc.fuente||'')+'</p>'+bordosHtml(mc)+'</section>':'';
  const viejo=fresh?'':'<section class="panel wide" style="border-left:6px solid #b45309;background:#fff7e6"><h2 style="color:#92400e;margin:0 0 4px">Pronóstico desactualizado'+((h=>h>=18||h<10)(+new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City',hour:'numeric',hour12:false}))?' <span style="font-weight:400;font-size:.85em">(En espera de los niveles de la mañana)</span>':'')+'</h2><p style="margin:0">La última corrida publicada es del <b>'+esc(fdate(d.calculado_utc))+'</b> (hace '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+'). Los niveles y avisos de abajo corresponden a esa corrida, no al momento actual; consulte los niveles observados en el Datos hidrometeorológicos.</p></section>';
- root.innerHTML=viejo+aviso+
+ {const f=String(d.calculado_utc)+'|'+String(ob&&JSON.stringify(ob).length)+'|'+String(ob&&ob[0]&&ob[0].fecha_hora)+'|'+String(ec&&ec.intento_utc);if(auto&&f===mrFirma&&root.dataset.mr)return;mrFirma=f}
+ mrHTML=viejo+aviso+
   '<section class="panel wide"><h2>Modelo Hidrológico AMH-TAB · pronóstico 0–72 h de todos los ríos</h2>'+
   '<p class="muted">Corrida '+esc(d.version||'')+' · calculada '+fdate(d.calculado_utc)+' · '+estado+'<br>Lluvia futura: '+esc(textoLluvia(d.lluvia_futura||'s/d'))+'</p>'+
   '<div class="table-wrap"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div><p class="muted">Río La Sierra en Pueblo Nuevo (Centro): ya incluye los ríos Tacotalpa (Tapijulapa), Teapa y Puyacatengo.</p></section>'+
@@ -90,9 +94,11 @@ async function show(){
   '<b>Aforos, curvas escala–gasto y topografía de Gaviotas:</b> Dr. J. Enrique León Jiménez · UJAT<br>'+
   '<b>Levantamiento topográfico de la margen derecha del Grijalva y del bordo Armenia (19/10/2026):</b> M.I.H. Jesús Abraham Vidal Flores<br>'+
   '<b>Asistencia técnica:</b> ChatGPT · OpenAI · Claude · Anthropic</p></section>';
+ root.innerHTML=mrHTML;root.dataset.mr='1';
 }
 document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('content')?.addEventListener('app-rendered',e=>{if(e.detail?.section==='modelo')show()});
+ setInterval(()=>{if(document.visibilityState==='visible'&&document.getElementById('modelo-rubio-root'))show(true)},5*60*1000);
 });
 
 // Ventana con la gráfica (mismo estilo que la del modelo: escenario central, NAMO y NAME, horas H+0..H+72 con fecha)
