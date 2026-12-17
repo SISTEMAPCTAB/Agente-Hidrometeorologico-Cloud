@@ -19,7 +19,7 @@ window.ACERCA_MODELO_HTML='<section class="panel wide"><h2>Modelo Hidrológico A
 '<p>Responsable de la fundamentación hidrológica e hidráulica, revisión metodológica y evaluación técnica de los resultados del modelo.</p>'+
 '<h4 style="margin-bottom:2px">Lic. Gilberto Rubén Segovia Quintero</h4><p class="muted" style="margin-top:0"><i>Coordinación general y desarrollo tecnológico</i></p>'+
 '<p>Licenciado en Ciencias de la Comunicación por la Universidad Autónoma Metropolitana (UAM), con más de 30 años de experiencia en gestión de riesgos y atención de emergencias hidrometeorológicas.</p>'+
-'<p>Fue encargado de la Subdirección de Consejos de Cuenca y Atención de Emergencias de la CONAGUA en Tabasco. En el Instituto de Protección Civil del Estado de Tabasco (IPCET) ha sido titular de las direcciones de Gestión Integral del Riesgo y de Operativo y Apoyo a la Población.</p>'+
+'<p>Fue vocero de la CONAGUA y encargado de la Subdirección de Consejos de Cuenca y Atención de Emergencias de la CONAGUA en Tabasco. En el Instituto de Protección Civil del Estado de Tabasco (IPCET) ha sido titular de las direcciones de Gestión Integral del Riesgo y de Operativo y Apoyo a la Población.</p>'+
 '<p>Presidente del X Consejo Directivo de la Asociación Mexicana de Hidráulica, Sección Regional Tabasco. Creador y desarrollador de Tikláya, plataforma digital para la gestión, coordinación y seguimiento operativo de emergencias.</p>'+
 '<p>Responsable del diseño conceptual, desarrollo tecnológico, automatización de procesos, integración de información hidrometeorológica y aplicación de inteligencia artificial en el modelo.</p></section>';
 const NOTA='nota-acerca-modelo';
