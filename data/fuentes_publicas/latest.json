@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-17T16:11:34.665473+00:00",
+  "generated_utc": "2026-12-17T16:42:46.076966+00:00",
   "smn96": {
     "fuente": "SMN",
     "producto": "Pronóstico especial por cuencas 96 h",
-    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1797523895",
+    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1797525767",
     "aviso": "351",
     "fecha": "17 de Diciembre del 2026.",
     "emision": "10:00h",
@@ -161,7 +161,7 @@
     "http": {
       "status_code": 200,
       "etag": null,
-      "last_modified": "Thu, 17 Dec 2026 16:11:35 GMT",
+      "last_modified": "Thu, 17 Dec 2026 16:42:46 GMT",
       "cache_control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
     },
     "resumen": "El nuevo frente frío núm. 13 se desplazará rápidamente sobre el litoral del golfo de México, en interacción con un canal de baja presión , ocasionarán lluvias puntuales muy fuertes en las cuencas de Bajo Grijalva y Peñitas y Malpaso, lluvias fuertes en la cuenca de Usumacinta; así como lluvias aisladas en las cuencas de La Angostura, Chicoasén y Juan Sabines. En el resto del periodo de pronóstico continuará la probabilidad de chubascos y lluvias puntuales fuertes sobre las cuencas del norte de Chiapas.",
@@ -474,51 +474,51 @@
     "fuente": "SMN",
     "producto": "Pronóstico especial por cuencas 360 h",
     "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-360h",
-    "aviso": "350",
-    "fecha": "16 de Diciembre del 2026.",
+    "aviso": "351",
+    "fecha": "17 de Diciembre del 2026.",
     "emision": "10:00h",
     "periodos": [
       {
         "ventana": "96-168 h",
-        "validez": "del 19 al 22 de diciembre de 2026",
-        "descripcion": "Dentro del periodo de pronóstico se prevén lluvias con acumulados de 75 a 150 mm en la cuenca de Bajo Grijalva; lluvias con acumulados de 25 a 50 mm en las cuencas de Peñitas, Malpaso y Usumacinta; lluvias con acumulados de 5 a 25 mm en las cuencas de La Angostura y Chicoasén. Sin lluvia en la cuenca de Juan Sabines.",
+        "validez": "del 20 al 23 de diciembre de 2026",
+        "descripcion": "Dentro del periodo de pronóstico se prevén lluvias con acumulados de 5 a 25 mm en las cuencas de Bajo Grijalva, Usumacinta y Malpaso; lluvias con acumulados de 0.1 a 5 mm en las cuencas de Peñitas, Chicoasén y La Angostura; sin lluvias en la cuencas de Juan Sabines.",
         "rangos_por_cuenca": {
-          "Bajo Grijalva-Ríos de la Sierra": {
-            "texto": "75 a 150",
-            "min_mm": 75.0,
-            "max_mm": 150.0
-          },
-          "Peñitas": {
-            "texto": "25 a 50",
-            "min_mm": 25.0,
-            "max_mm": 50.0
-          },
           "Malpaso": {
-            "texto": "25 a 50",
-            "min_mm": 25.0,
-            "max_mm": 50.0
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "Bajo Grijalva-Ríos de la Sierra": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
           },
           "Usumacinta": {
-            "texto": "25 a 50",
-            "min_mm": 25.0,
-            "max_mm": 50.0
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "Peñitas": {
+            "texto": "0.1 a 5",
+            "min_mm": 0.1,
+            "max_mm": 5.0
           },
           "Chicoasén": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
+            "texto": "0.1 a 5",
+            "min_mm": 0.1,
+            "max_mm": 5.0
           },
           "La Angostura": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
+            "texto": "0.1 a 5",
+            "min_mm": 0.1,
+            "max_mm": 5.0
           }
         }
       },
       {
         "ventana": "168-360 h",
-        "validez": "del 22 al 30 de diciembre 2026",
-        "descripcion": "Se prevén lluvias con acumulados de 150 a 250 mm en la cuenca de Bajo Grijalva; lluvias con acumulados de 5 a 25 mm en las cuencas de Peñitas, Malpaso y Usumacinta; lluvias con acumulados de 5 a 25 mm en las cuencas de Chicoasén y La Angostura; así como lluvias con acumulados de 0.1 a 5 mm en la cuenca de Juan Sabines.",
+        "validez": "del 23 al 31 de diciembre 2026",
+        "descripcion": "Se prevén lluvias con acumulados de 150 a 250 mm en la cuenca de Bajo Grijalva; lluvias con acumulados de 75 a 150 mm en las cuencas de Peñitas, Malpaso y Usumacinta; lluvias con acumulados de 25 a 50 mm en la cuenca de La Angostura; así como lluvias con acumulados de 5 a 25 mm en las cuencas de Chicoasén y Juan Sabines.",
         "rangos_por_cuenca": {
           "Bajo Grijalva-Ríos de la Sierra": {
             "texto": "150 a 250",
@@ -526,34 +526,34 @@
             "max_mm": 250.0
           },
           "Peñitas": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
+            "texto": "75 a 150",
+            "min_mm": 75.0,
+            "max_mm": 150.0
           },
           "Malpaso": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
+            "texto": "75 a 150",
+            "min_mm": 75.0,
+            "max_mm": 150.0
           },
           "Usumacinta": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
+            "texto": "75 a 150",
+            "min_mm": 75.0,
+            "max_mm": 150.0
+          },
+          "La Angostura": {
+            "texto": "25 a 50",
+            "min_mm": 25.0,
+            "max_mm": 50.0
           },
           "Chicoasén": {
             "texto": "5 a 25",
             "min_mm": 5.0,
             "max_mm": 25.0
           },
-          "La Angostura": {
+          "Presa Juan Sabines": {
             "texto": "5 a 25",
             "min_mm": 5.0,
             "max_mm": 25.0
-          },
-          "Presa Juan Sabines": {
-            "texto": "0.1 a 5",
-            "min_mm": 0.1,
-            "max_mm": 5.0
           }
         }
       }
@@ -562,7 +562,7 @@
     "http": {
       "status_code": 200,
       "etag": null,
-      "last_modified": "Thu, 17 Dec 2026 16:11:35 GMT",
+      "last_modified": "Thu, 17 Dec 2026 16:42:47 GMT",
       "cache_control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
     }
   },
