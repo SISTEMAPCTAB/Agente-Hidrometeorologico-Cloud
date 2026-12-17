@@ -15,8 +15,8 @@ async function poner(){
   const est=n=>(M.estaciones||[]).find(x=>String(x.estacion||'').includes(n));
   const rios=[['Teapa','río Teapa',est('Teapa')],['San Joaquín','río Pichucalco (San Joaquín)',est('San Joaqu')]].map(([k,nom,e])=>{const u=C.umbrales[k],p=maxPron(e);return {k,nom,p,u,activo:p!=null&&p>=u.aviso}});
   const act=rios.filter(r=>r.activo),s=document.createElement('section');s.className='panel wide';s.id='locSierraFF11';
-  const linea=rios.map(r=>`${esc(r.nom)}: pronóstico máximo ${r.p!=null?r.p.toFixed(2)+' m':'s/d'} (NAMO ${r.u.namo.toFixed(2)} m${r.k==='Teapa'?'; desborda ~1 m antes':''})`).join(' · ');
-  if(!act.length){s.innerHTML=`<h2>Localidades de la Sierra (referencia del Frente Frío 11)</h2><p class="muted">Sin condición: ${linea}. Se muestran cuando el río Teapa se pronostica a 1 m o menos de su NAMO o el río Pichucalco (San Joaquín) lo rebasa.</p>`}
+  const linea=rios.map(r=>`${esc(r.nom)}: pronóstico máximo ${r.p!=null?r.p.toFixed(2)+' m':'s/d'} (NAMO ${r.u.namo.toFixed(2)} m${r.k==='Teapa'?'; desborda desde ~36.0 m':''})`).join(' · ');
+  if(!act.length){s.innerHTML=`<h2>Localidades de la Sierra (referencia del Frente Frío 11)</h2><p class="muted">Sin condición: ${linea}. Se muestran cuando el río Teapa se pronostica en 36.0 m (1.7 m abajo del NAMO) o mános de su NAMO o el río Pichucalco (San Joaquín) lo rebasa.</p>`}
   else{const L=C.localidades.filter(x=>act.some(r=>x.rio===r.nom));
    s.innerHTML=`<h2>Localidades de la Sierra que se afectaron en el Frente Frío 11 · ${act.map(r=>esc(r.nom)).join(' y ')}</h2>`+
     `<p><b>Referencia de un evento pasado, no pronóstico de afectación.</b> ${linea}.</p>`+
