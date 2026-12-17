@@ -34,7 +34,8 @@ async function show(){
   return '<td><b>'+v.toFixed(2)+' m</b>'+(hh?'<br><small class="muted">'+esc(hh)+'</small>':'')+'</td><td>'+(Number.isFinite(namo)?namo.toFixed(2)+' m<br><small class="muted">'+(dn>=0?'+':'')+dn.toFixed(2)+'</small>':'—')+'</td>'};
  // 30-nov-2026 (Gilberto): Tulijá (Salto de Agua) y Puxcatán (Macuspana) sólo a 24 h en el portal; 36 y 72 h en calibración (error alto, V111fv en prueba).
  // 16-dic-2026 (Gilberto): Puxcatán (Macuspana) ya se publica también a 36 h (creciente dic-2026: error 0.16 m a 24 h y 0.27 m a 36 h, V111im); 72 h sigue en calibración.
- const enCal=e=>/salto de agua|macuspana/i.test(String(e.estacion||'')),CAL='<td colspan="3" style="text-align:center;color:#6b7280;font-style:italic">En calibración</td>';
+ // 16-dic-2026 (Gilberto, V111iy): Tulijá y Puxcatán se publican en los tres plazos con el mismo criterio que los demás ríos.
+ const enCal=e=>false,CAL='<td colspan="3" style="text-align:center;color:#6b7280;font-style:italic">En calibración</td>';
  // 30-nov-2026 (Gilberto): 'Río · estación · Gráfico': clic en el nombre abre la gráfica 0–72 h (serie central que exporta el modelo, V111gb).
  const SER=d.series||{},serDe=e=>{if(enCal(e))return null;const n=nrm(String(e.estacion).split('·').pop());for(const [k,v] of Object.entries(SER)){const kk=nrm(k);if(kk===n||n.startsWith(kk)||kk.startsWith(n)||(kk==='pichucalco'&&n==='san joaquin'))return v}return null};
  window.__serMR=d.estaciones.map(e=>serDe(e));window.__nomMR=d.estaciones.map(e=>String(e.estacion));window.__calcMR=d.calculado_utc;
