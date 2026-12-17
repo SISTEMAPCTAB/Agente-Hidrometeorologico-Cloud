@@ -67,7 +67,8 @@
     const rise=Math.max(0,...rr.map(r=>Number(r.delta_24h)||0));
     const withNamo=rr.filter(r=>finite(r.distancia_namo));
     const above=withNamo.filter(r=>Number(r.distancia_namo)>=0).sort((a,b)=>b.distancia_namo-a.distancia_namo);
-    const near=withNamo.filter(r=>Number(r.distancia_namo)>=-1).sort((a,b)=>b.distancia_namo-a.distancia_namo);
+    const near=withNamo.filter(r=>Number(r.distancia_namo)>=-(/san pedro/i.test(String(r.estacion||''))?0.10:1))  // 17-dic-2026: San Pedro sólo a <= 0.10 m
+     .sort((a,b)=>b.distancia_namo-a.distancia_namo);
     const hydro=asc>=2||rise>=0.20||near.length>0;
     const hydroTxt=above.length?`${above[0].estacion} ${m2(above[0].distancia_namo)} m sobre NAMO`
       :near.length?`${near[0].estacion} a ${m2(-near[0].distancia_namo)} m del NAMO`
