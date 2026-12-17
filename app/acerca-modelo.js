@@ -13,7 +13,7 @@ window.ACERCA_MODELO_HTML='<section class="panel wide"><h2>Modelo Hidrológico A
 // 16-dic-2026 (Gilberto): autores y desarrolladores, con foto del estrechamiento del río Carrizal (2001).
 '<h3>Autores y desarrolladores del Modelo Hidrológico AMH-TAB</h3>'+
 '<figure style="margin:10px 0 16px"><img src="img/autores_carrizal_2001.jpg" alt="Gilberto Rubén Segovia Quintero y Horacio Rubio Gutiérrez en el estrechamiento del río Carrizal, 2001" loading="lazy" style="width:100%;max-width:720px;height:auto;border-radius:10px;display:block">'+
-'<figcaption class="muted" style="font-size:.85em;margin-top:6px">Estrechamiento del río Carrizal, 2001. A la derecha, M. I. Horacio Rubio Gutiérrez (camisa amarilla); a la izquierda, Lic. Gilberto Rubén Segovia Quintero.</figcaption></figure>'+
+'<figcaption class="muted" style="font-size:.85em;margin-top:6px">Estrechamiento del río Carrizal, 2001. A la derecha, M. I. Horacio Rubio Gutiérrez; a la izquierda, Lic. Gilberto Rubén Segovia Quintero.</figcaption></figure>'+
 '<h4 style="margin-bottom:2px">M. I. Horacio Rubio Gutiérrez</h4><p class="muted" style="margin-top:0"><i>Desarrollo científico y técnico</i></p>'+
 '<p>Maestro en Ingeniería Hidráulica. Exgerente de Aguas Superficiales e Ingeniería de Ríos de la CONAGUA y exsubgerente de Hidráulica de la CFE. Cuenta con amplia experiencia en hidrología, ingeniería de ríos, manejo de presas y gestión de recursos hídricos. Autor y coautor de publicaciones científicas y técnicas, particularmente sobre las inundaciones de Tabasco.</p>'+
 '<p>Responsable de la fundamentación hidrológica e hidráulica, revisión metodológica y evaluación técnica de los resultados del modelo.</p>'+
