@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-17T10:27:22.912842-06:00",
+  "run_local": "2026-12-17T10:31:42.214184-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
-  "current_level_time_before_run": "2026-12-17T08:00:00-06:00",
-  "messages_scanned": 30,
-  "levels_processed_now": 1,
+  "current_level_time_before_run": "2026-12-17T10:00:00-06:00",
+  "messages_scanned": 31,
+  "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 20,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (33 correos)",
-  "max_uid_asunto": 69115,
+  "busqueda": "por asunto (34 correos)",
+  "max_uid_asunto": 69116,
   "asuntos_locales_adicionales": 6,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69116",
+      "fecha": "2026-12-17T10:29",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas , 17/12/2026",
+      "pdf": [
+        "Boletin 17-12-2026.pdf"
+      ]
+    },
     {
       "uid": "69115",
       "fecha": "2026-12-17T10:23",
@@ -207,22 +217,6 @@
       "pdf": [
         "Niveles del 14 de Diciembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "68952",
-      "fecha": "2026-12-14T16:10",
-      "asunto": "​Se envía Informe de Niveles de 16 hrs",
-      "pdf": [
-        "Niveles del 14 de Diciembre del 2026.pdf"
-      ]
     }
-  ],
-  "lluvia_conagua": {
-    "intentado": true,
-    "actualizada": true,
-    "corte_niveles": "2026-12-17T10:00:00-06:00",
-    "corte": "2026-12-17T10:00:00-06:00",
-    "estaciones": 69,
-    "observadas_24h": 64
-  }
+  ]
 }
