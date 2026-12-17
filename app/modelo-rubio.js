@@ -29,7 +29,7 @@ async function show(){
  const head='<tr><th rowspan="2">Río · estación · Gráfico</th><th colspan="2">Ahora</th><th colspan="3">H+24</th><th colspan="3">H+36</th><th colspan="3">H+72</th>'+(conPico?'<th rowspan="2">Pico 0–72 h</th>':'')+'</tr><tr><th>Nivel</th><th>NAMO</th>'+'<th>Nivel</th><th>Gasto</th><th>Situación</th>'.repeat(3)+'</tr>';
  const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const obsDe=e=>{const n=nrm(String(e.estacion).split('·').pop());return Array.isArray(ob)?ob.find(o=>nrm(o.estacion)===n):null};
- const ahora=e=>{const o=obsDe(e),v=Number(o?.ultimo_nivel),dn=Number(o?.distancia_namo);if(!Number.isFinite(v))return '<td>—</td><td>—</td>';
+ const ahora=e=>{const o=obsDe(e),v=Number(o?.ultimo_nivel),dn=(o?.distancia_namo==null||o?.distancia_namo==='')?NaN:Number(o.distancia_namo);/* 17-dic-2026: sin NAMO (El Muelle) no se muestra +0.00 */if(!Number.isFinite(v))return '<td>—</td><td>—</td>';
   const namo=Number.isFinite(dn)?v-dn:NaN;const hh=o.fecha_hora?new Date(o.fecha_hora).toLocaleTimeString('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit'}):'';
   return '<td><b>'+v.toFixed(2)+' m</b>'+(hh?'<br><small class="muted">'+esc(hh)+'</small>':'')+'</td><td>'+(Number.isFinite(namo)?namo.toFixed(2)+' m<br><small class="muted">'+(dn>=0?'+':'')+dn.toFixed(2)+'</small>':'—')+'</td>'};
  // 30-nov-2026 (Gilberto): Tulijá (Salto de Agua) y Puxcatán (Macuspana) sólo a 24 h en el portal; 36 y 72 h en calibración (error alto, V111fv en prueba).
