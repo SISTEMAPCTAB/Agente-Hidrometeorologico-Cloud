@@ -1,14 +1,16 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-18T10:33:09.227597-06:00",
+  "run_local": "2026-12-18T10:37:24.875567-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-18T10:00:00-06:00",
-  "messages_scanned": 26,
+  "messages_scanned": 27,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 18,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [
     {
@@ -17,11 +19,19 @@
       "error": "RuntimeError: ERROR COMPAT: Error: No se pudo identificar la hora del corte.\n    at /home/runner/work/Agente-Hidrometeorologico-Cloud/Agente-Hidrometeorologico-Cloud/src/procesar_niveles.js:22:158"
     }
   ],
-  "busqueda": "por asunto (32 correos)",
-  "max_uid_asunto": 69180,
+  "busqueda": "por asunto (33 correos)",
+  "max_uid_asunto": 69182,
   "asuntos_locales_adicionales": 6,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69182",
+      "fecha": "2026-12-18T10:34",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas , 18/12/2026",
+      "pdf": [
+        "Boletin 18-12-2026.pdf"
+      ]
+    },
     {
       "uid": "69180",
       "fecha": "2026-12-18T10:18",
@@ -210,14 +220,6 @@
       "uid": "69013",
       "fecha": "2026-12-15T16:10",
       "asunto": "Informe de Niveles de las 16 hrs",
-      "pdf": [
-        "Niveles del 15 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69008",
-      "fecha": "2026-12-15T14:15",
-      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 14:00 HRS",
       "pdf": [
         "Niveles del 15 de Diciembre del 2026.pdf"
       ]
