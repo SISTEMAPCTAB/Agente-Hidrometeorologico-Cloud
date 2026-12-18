@@ -1,10 +1,10 @@
-CORTE: 2026-12-17 11:00
+CORTE: 2026-12-18 11:00
 # ANÁLISIS INTEGRAL HIDROMETEOROLÓGICO
 Grijalva–Usumacinta • Ríos Serranos • Sistema de Presas • Samaria–Carrizal y corrientes asociadas
-Actualización: 17 de December de 2026
+Actualización: 18 de December de 2026
 
 ## SÍNTESIS GENERAL
-Al corte de las 11:00 h, la lectura debe mantenerse integrada y no por cuencas aisladas. La señal hidrométrica más reciente tiene como referencia principal el corte vigente de niveles y la lluvia observada/prevista sobre Guatemala, Chiapas y Tabasco. El mayor cambio de 24 h entre estaciones observadas es Macuspana +0.22 m/24 h. La prioridad operativa es confirmar cualquier cambio de escenario con coincidencia de lluvia, saturación, niveles, caudales y operación de presas; el pronóstico por sí solo no constituye una creciente confirmada.
+Al corte de las 11:00 h, la lectura debe mantenerse integrada y no por cuencas aisladas. La señal hidrométrica más reciente tiene como referencia principal el corte vigente de niveles y la lluvia observada/prevista sobre Guatemala, Chiapas y Tabasco. El mayor cambio de 24 h entre estaciones observadas es Teapa +0.24 m/24 h. La prioridad operativa es confirmar cualquier cambio de escenario con coincidencia de lluvia, saturación, niveles, caudales y operación de presas; el pronóstico por sí solo no constituye una creciente confirmada.
 
 ## 1. Situación meteorológica regional y bajas presiones en vigilancia
 Las bajas presiones, vaguadas, ondas tropicales y otros sistemas deben valorarse por ubicación, trayectoria, organización y capacidad de modificar el transporte de humedad hacia el sureste de México. Su sola presencia no implica amenaza hidrológica para Tabasco.
@@ -16,43 +16,43 @@ Las bajas presiones, vaguadas, ondas tropicales y otros sistemas deben valorarse
 | Sureste/Golfo | Mayor interés cuando coinciden con alto contenido de humedad y persistencia. | Confirmar con lluvia, saturación, niveles y caudales. |
 
 ## 2. Cuenca del Usumacinta
-Boca del Cerro registra 12.96 m, con variación de 24 h -0.12 m. En la cuenca alta de Guatemala, El Tigre reporta 11.07 m y 3321.7 m³/s; El Porvenir/La Pasión 4.40 m y 813.1 m³/s. La secuencia de vigilancia se mantiene Guatemala → Boca del Cerro/Tenosique → Balancán → Emiliano Zapata → Jonuta → Centla.
-Pronóstico SMN para Usumacinta: 0-24 h: 25 a 50 mm; 24-48 h: 25 a 50 mm; 48-72 h: 25 a 50 mm; 72-96 h: 5 a 25 mm.
+Boca del Cerro registra 12.79 m, con variación de 24 h -0.17 m. En la cuenca alta de Guatemala, El Tigre reporta 11.07 m y 3321.7 m³/s; El Porvenir/La Pasión 4.40 m y 813.1 m³/s. La secuencia de vigilancia se mantiene Guatemala → Boca del Cerro/Tenosique → Balancán → Emiliano Zapata → Jonuta → Centla.
+Pronóstico SMN para Usumacinta: 0-24 h: 25 a 50 mm; 24-48 h: 5 a 25 mm; 48-72 h: 5 a 25 mm; 72-96 h: 0.1 a 5 mm.
 
 | Indicador | Dato | Interpretación |
 |---|---|---|
 | El Tigre | 11.07 m; 3321.7 m³/s | Señal de cuenca alta; valorar tendencia, no dato aislado. |
-| Boca del Cerro | 12.96 m; Δ24 h -0.12 m | Punto clave de confirmación para Tabasco. |
+| Boca del Cerro | 12.79 m; Δ24 h -0.17 m | Punto clave de confirmación para Tabasco. |
 
 ## 3. Ríos Serranos y Bajo Grijalva
-Los Ríos Serranos tienen respuesta más rápida que el Usumacinta. Oxolotán 34.40 m, Tapijulapa 17.03 m, Teapa 34.64 m y Puyacatengo 25.21 m. Deben vigilarse primero lluvia horaria y estaciones aguas arriba antes de esperar una respuesta en el Grijalva de Villahermosa.
-Pronóstico SMN Bajo Grijalva–Ríos de la Sierra: 0-24 h: 50 a 75 mm; 24-48 h: 25 a 50 mm; 48-72 h: 25 a 50 mm; 72-96 h: 5 a 25 mm.
+Los Ríos Serranos tienen respuesta más rápida que el Usumacinta. Oxolotán 34.29 m, Tapijulapa 17.07 m, Teapa 34.88 m y Puyacatengo 25.30 m. Deben vigilarse primero lluvia horaria y estaciones aguas arriba antes de esperar una respuesta en el Grijalva de Villahermosa.
+Pronóstico SMN Bajo Grijalva–Ríos de la Sierra: 0-24 h: 25 a 50 mm; 24-48 h: 5 a 25 mm; 48-72 h: 0.1 a 5 mm; 72-96 h: 5 a 25 mm.
 
 | Subcuenca/corriente | Respuesta esperada | Implicación |
 |---|---|---|
 | Oxolotán–Amatán–Tacotalpa | Rápida ante lluvia intensa de montaña | Vigilar crecidas súbitas y propagación hacia Tacotalpa/Jalapa. |
 | Puyacatengo–Teapa | Rápida a muy rápida | Atención a lluvia horaria y ascensos locales. |
 | Pichucalco | Aporte directo relevante al Grijalva bajo | Puede incrementar el gasto antes/entorno de Villahermosa. |
-| Tulijá–Puxcatán | Salto de Agua 7.42 m; Macuspana 8.92 m | Vigilar lluvia futura y respuesta hacia el sistema Grijalva aguas abajo. |
+| Tulijá–Puxcatán | Salto de Agua 6.51 m; Macuspana 9.06 m | Vigilar lluvia futura y respuesta hacia el sistema Grijalva aguas abajo. |
 
 ## 4. Sistema de presas del Grijalva y corrientes asociadas
 El análisis debe mantener la cascada La Angostura–Chicoasén–Malpaso–Peñitas como un sistema regulado. La lluvia en la cuenca alta no equivale a una descarga inmediata hacia Tabasco. Peñitas es el punto de mayor interés operativo porque su extracción ingresa al Mezcalapa y se combina aguas abajo con aportes de cuenca libre, especialmente Platanar.
 
 | Presa | Elevación actual (msnm) | Llenado al NAMO (%) | Extracción prom. 24 h (m³/s) | Precip. diaria (mm) | Dif. nivel 24 h (m) |
 |---|---:|---:|---:|---:|---:|
-| Angostura | 517.02 | 48.49 | 92.07 | 0.0 | -0.01 |
-| Chicoasén | 391.66 | 98.63 | 119.50 | 0.0 | +0.10 |
-| Malpaso | 168.02 | 67.39 | 0.00 | 0.2 | +0.09 |
-| Peñitas | 85.88 | 83.15 | 458.75 | 1.1 | -0.16 |
+| Angostura | 517.01 | 48.46 | 84.79 | 0.0 | -0.01 |
+| Chicoasén | 391.37 | 98.22 | 145.63 | 0.0 | -0.29 |
+| Malpaso | 168.10 | 67.58 | 0.00 | 3.8 | +0.08 |
+| Peñitas | 85.75 | 82.11 | 341.67 | 17.4 | -0.13 |
 
 ## 5. Samaria, Carrizal y Mezcalapa
-Samaria registra 12.54 m y González/Carrizal 3.90 m. El gasto de Peñitas no debe equipararse automáticamente con el gasto que llega a cada brazo: deben incorporarse Platanar y otras aportaciones de cuenca libre y considerar la distribución hidráulica posterior. Como referencia operativa se conserva aproximadamente 70 % hacia Samaria y 30 % hacia Carrizal, sujeta a condiciones hidráulicas y a la operación de El Macayo.
+Samaria registra 12.16 m y González/Carrizal 3.86 m. El gasto de Peñitas no debe equipararse automáticamente con el gasto que llega a cada brazo: deben incorporarse Platanar y otras aportaciones de cuenca libre y considerar la distribución hidráulica posterior. Como referencia operativa se conserva aproximadamente 70 % hacia Samaria y 30 % hacia Carrizal, sujeta a condiciones hidráulicas y a la operación de El Macayo.
 
 | Sistema | Condición actual | Riesgo a vigilar |
 |---|---|---|
 | Mezcalapa | Sin interpretar la extracción de Peñitas como gasto final. | Aumento conjunto Peñitas + cuenca libre. |
-| Samaria | 12.54 m | Incremento sostenido hacia Nacajuca–Jalpa–Cunduacán. |
-| Carrizal | González 3.90 m | Mayor ingreso, operación de Macayo y posible remanso con Grijalva. |
+| Samaria | 12.16 m | Incremento sostenido hacia Nacajuca–Jalpa–Cunduacán. |
+| Carrizal | González 3.86 m | Mayor ingreso, operación de Macayo y posible remanso con Grijalva. |
 
 ## 6. Integración hidrológica: qué podría cambiar el escenario
 - Lluvia persistente durante varios días sobre la cuenca alta/media del Usumacinta con ascenso posterior en Boca del Cerro.
@@ -84,22 +84,22 @@ El diagnóstico integrado del corte de las 11:00 h se mantiene condicionado por 
 - Mantener las bajas presiones en vigilancia meteorológica y escalar sólo si su evolución modifica la amenaza de lluvia regional.
 
 ## Lluvia observada complementaria
-- WeatherLink: SEMAR Capitanía de Pto. Alvarado, Ver. 9.9 mm/24 h
-- WeatherLink: SEMAR E.I.O. Cd. del Carmen. 7.4 mm/24 h
-- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 6.1 mm/24 h
-- WeatherLink: PASO LA MINA 5.8 mm/24 h
-- WeatherLink: IXHUATAN PCIVILCHIAPAS 1.5 mm/24 h
-- CONAGUA: SAMARIA 3.3 mm/24 h
-- CONAGUA: CHAPULTENANGO 2.8 mm/24 h
-- CONAGUA: TAPIJULAPA 2.5 mm/24 h
-- CONAGUA: PUENTE TONALÁ 2.2 mm/24 h
-- CONAGUA: GONZÁLEZ 2.0 mm/24 h
+- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 24.1 mm/24 h
+- WeatherLink: JUÁREZ PCIVILCHIAPAS 22.1 mm/24 h
+- WeatherLink: SEMAR Capitanía de Pto. Alvarado, Ver. 21.6 mm/24 h
+- WeatherLink: AMATÁN PCIVILCHIAPAS 19.6 mm/24 h
+- WeatherLink: SAN CAYETANO CONSOLA 18.8 mm/24 h
+- CONAGUA: TEAPA 32.0 mm/24 h
+- CONAGUA: SAN JOAQUÍN 24.5 mm/24 h
+- CONAGUA: OXOLOTÁN 23.0 mm/24 h
+- CONAGUA: MACUSPANA 22.2 mm/24 h
+- CONAGUA: PEÑITAS 17.4 mm/24 h
 
 ## Control de fuentes y hora real de actualización
 | Producto | Fecha/hora del mensaje | Fecha/hora de recolección | Uso operativo |
 |---|---|---|---|
-| CONAGUA Tabasco / FUENTE2 | 2026-12-17T08:53:55-06:00 | 2026-12-17T08:57:13.464408-06:00 | Corte local de niveles, gasto, lluvia y temperatura. |
-| Frontera Sur / FUENTE1 | 2026-12-17T10:29:14-06:00 | 2026-12-17T10:32:32.447416-06:00 | Presas, Alto/Medio Grijalva y complemento Alto Usumacinta/Lacantún. |
+| CONAGUA Tabasco / FUENTE2 | 2026-12-18T08:48:11-06:00 | 2026-12-18T08:53:40.828670-06:00 | Corte local de niveles, gasto, lluvia y temperatura. |
+| Frontera Sur / FUENTE1 | 2026-12-18T10:34:04-06:00 | 2026-12-18T10:37:57.033188-06:00 | Presas, Alto/Medio Grijalva y complemento Alto Usumacinta/Lacantún. |
 
 Regla de calidad: un vacío no equivale a cero; no se inventan valores. Cuando una variable no se publica en el corte más reciente, se conserva s/d o el último dato válido únicamente cuando el producto operativo lo admite y queda identificado como heredado.
 
