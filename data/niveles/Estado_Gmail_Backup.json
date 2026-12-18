@@ -1,14 +1,16 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-18T08:47:05.273382-06:00",
+  "run_local": "2026-12-18T08:51:27.140806-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-18T06:00:00-06:00",
-  "messages_scanned": 8,
+  "messages_scanned": 29,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 4,
-  "sources_updated": [],
+  "pdfs_skipped_duplicate_content": 18,
+  "sources_updated": [
+    "FUENTE2"
+  ],
   "errors": [],
   "mensajes_con_error": [
     {
@@ -17,11 +19,19 @@
       "error": "RuntimeError: ERROR COMPAT: Error: No se pudo identificar la hora del corte.\n    at /home/runner/work/Agente-Hidrometeorologico-Cloud/Agente-Hidrometeorologico-Cloud/src/procesar_niveles.js:22:158"
     }
   ],
-  "busqueda": "por asunto (30 correos)",
-  "max_uid_asunto": 69170,
+  "busqueda": "por asunto (31 correos)",
+  "max_uid_asunto": 69174,
   "asuntos_locales_adicionales": 6,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69174",
+      "fecha": "2026-12-18T08:48",
+      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 8:00 AM",
+      "pdf": [
+        "Boletin del 18 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69170",
       "fecha": "2026-12-18T06:18",
@@ -84,6 +94,134 @@
       "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 10:00 HRS",
       "pdf": [
         "Niveles del 17 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69110",
+      "fecha": "2026-12-17T08:53",
+      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 8:00 AM",
+      "pdf": [
+        "Boletin del 17 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69104",
+      "fecha": "2026-12-17T06:24",
+      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 6:00 AM",
+      "pdf": [
+        "Boletin del 17 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69079",
+      "fecha": "2026-12-16T18:00",
+      "asunto": "Informe de Niveles de las 18 hrs",
+      "pdf": [
+        "Niveles del 16 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69074",
+      "fecha": "2026-12-16T16:01",
+      "asunto": "Informe de Niveles de las 16 hrs",
+      "pdf": [
+        "Niveles del 16 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69065",
+      "fecha": "2026-12-16T14:12",
+      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 14:00 HRS",
+      "pdf": [
+        "Niveles del 16 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69058",
+      "fecha": "2026-12-16T12:14",
+      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 12:00 HRS",
+      "pdf": [
+        "Niveles del 16 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69055",
+      "fecha": "2026-12-16T10:51",
+      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 16-12-2026 (10:30 horas)",
+      "pdf": [
+        "Reporte y Seguimiento Meteorológico 16-12-2026 (10_30 hrs).pdf"
+      ]
+    },
+    {
+      "uid": "69053",
+      "fecha": "2026-12-16T10:49",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas, 16/12/2026",
+      "pdf": [
+        "Boletin 16-12-2026.pdf"
+      ]
+    },
+    {
+      "uid": "69052",
+      "fecha": "2026-12-16T10:48",
+      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 16-12-2026 (10:30 horas)",
+      "pdf": [
+        "Reporte y Seguimiento Meteorológico 16-12-2026 (10_30 hrs).pdf"
+      ]
+    },
+    {
+      "uid": "69049",
+      "fecha": "2026-12-16T10:09",
+      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 10:00 HRS",
+      "pdf": [
+        "Niveles del 16 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69046",
+      "fecha": "2026-12-16T08:24",
+      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 8:00 AM",
+      "pdf": [
+        "Boletin del 16 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69042",
+      "fecha": "2026-12-16T06:28",
+      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 6:00 AM",
+      "pdf": [
+        "Boletin del 16 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69021",
+      "fecha": "2026-12-15T18:02",
+      "asunto": "Informe de Niveles de las 18 hrs",
+      "pdf": [
+        "Niveles del 15 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69013",
+      "fecha": "2026-12-15T16:10",
+      "asunto": "Informe de Niveles de las 16 hrs",
+      "pdf": [
+        "Niveles del 15 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69008",
+      "fecha": "2026-12-15T14:15",
+      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 14:00 HRS",
+      "pdf": [
+        "Niveles del 15 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69003",
+      "fecha": "2026-12-15T12:14",
+      "asunto": "SE ENVIA REPORTE DE NIVELES DE LAS 12:00 HRS",
+      "pdf": [
+        "Niveles del 15 de Diciembre del 2026.pdf"
       ]
     }
   ]
