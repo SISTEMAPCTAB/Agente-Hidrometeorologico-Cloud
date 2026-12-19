@@ -6,8 +6,8 @@
   "hora_dato": "08:00",
   "fecha_hora_dato": "2026-12-19T08:00:00-06:00",
   "periodo_fuente": "24 h anteriores a las 08:00 h",
-  "consultado_utc": "2026-12-19T17:54:40.216081+00:00",
-  "consultado_local": "2026-12-19T11:54:40.216081-06:00",
+  "consultado_utc": "2026-12-19T20:01:50.173799+00:00",
+  "consultado_local": "2026-12-19T14:01:50.173799-06:00",
   "fetch_variant": "normal",
   "resumen_tabasco": {
     "promedio_mm": 6.24,
@@ -32,12 +32,12 @@
       "estado": "Chiapas"
     },
     {
-      "estacion": "Lacantún, Chis.",
+      "estacion": "Lacantún, Chis. CFE*",
       "precipitacion_24h_mm": 14.4,
       "estado": "Chiapas"
     },
     {
-      "estacion": "Lacantún, Chis. CFE*",
+      "estacion": "Lacantún, Chis.",
       "precipitacion_24h_mm": 14.4,
       "estado": "Chiapas"
     },
@@ -92,13 +92,18 @@
       "estado": "Chiapas"
     },
     {
+      "estacion": "Ocotepec, Chis. SGT*",
+      "precipitacion_24h_mm": 0.8,
+      "estado": "Chiapas"
+    },
+    {
       "estacion": "Cred Ocosingo, Chis. SMN*",
       "precipitacion_24h_mm": 0.8,
       "estado": "Chiapas"
     },
     {
-      "estacion": "Ocotepec, Chis. SGT*",
-      "precipitacion_24h_mm": 0.8,
+      "estacion": "Siltepec, Chis. SGT*",
+      "precipitacion_24h_mm": 0.7,
       "estado": "Chiapas"
     }
   ],
@@ -246,21 +251,6 @@
       "estado": "Veracruz"
     },
     {
-      "estacion": "Sihuapán, Ver.",
-      "precipitacion_24h_mm": 2.5,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Minzapan, Ver.",
-      "precipitacion_24h_mm": 2.3,
-      "estado": "Veracruz"
-    },
-    {
-      "estacion": "Banderilla, Ver.",
-      "precipitacion_24h_mm": 2.0,
-      "estado": "Veracruz"
-    },
-    {
       "estacion": "Angel Rosario Cabada, Ver.",
       "precipitacion_24h_mm": 2.0,
       "estado": "Veracruz"
@@ -282,8 +272,8 @@
     }
   ],
   "numero_extraido": 21,
-  "numero_chiapas_interes": 17,
-  "numero_veracruz_interes": 14,
+  "numero_chiapas_interes": 18,
+  "numero_veracruz_interes": 11,
   "calidad": "preliminar_sujeta_a_revision",
   "dia_seco_tabasco": false
 }
