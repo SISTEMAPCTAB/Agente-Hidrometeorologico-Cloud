@@ -1,8 +1,8 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia · pronóstico experimental 0–72 h",
  "version": "V111ju",
- "calculado_utc": "2026-12-20T16:23:14.413Z",
- "lectura": "Lectura 20/12, 10:23",
+ "calculado_utc": "2026-12-20T16:47:41.039Z",
+ "lectura": "Lectura 20/12, 10:47",
  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-12-20 06 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2026-12-19; respaldo ensamble SMN / NOAA",
  "estaciones": [
   {
@@ -31,21 +31,21 @@
    "estacion": "Río Teapa · Teapa",
    "h24": {
     "nivel_m": 34.29,
-    "gasto_m3s": 80.6,
+    "gasto_m3s": 80.5,
     "situacion": "Normal",
     "nivel_crudo_m": 34.29
    },
    "h36": {
     "nivel_m": 34.27,
-    "gasto_m3s": 77.8,
+    "gasto_m3s": 77.7,
     "situacion": "Normal",
     "nivel_crudo_m": 34.27
    },
    "h72": {
-    "nivel_m": 34.25,
+    "nivel_m": 34.24,
     "gasto_m3s": 74,
     "situacion": "Normal",
-    "nivel_crudo_m": 34.25
+    "nivel_crudo_m": 34.24
    },
    "pico": "sin ascenso"
   },
@@ -96,14 +96,14 @@
   {
    "estacion": "Río La Sierra · Pueblo Nuevo",
    "h24": {
-    "nivel_m": 5.68,
-    "gasto_m3s": 281.7,
+    "nivel_m": 5.67,
+    "gasto_m3s": 281.4,
     "situacion": "Normal",
-    "nivel_crudo_m": 5.68
+    "nivel_crudo_m": 5.67
    },
    "h36": {
     "nivel_m": 5.59,
-    "gasto_m3s": 274.2,
+    "gasto_m3s": 274.1,
     "situacion": "Normal",
     "nivel_crudo_m": 5.59
    },
@@ -182,7 +182,7 @@
    "estacion": "Río Grijalva · Gaviotas",
    "h24": {
     "nivel_m": 3.83,
-    "gasto_m3s": 515,
+    "gasto_m3s": 514,
     "situacion": "Normal",
     "nivel_crudo_m": 3.83
    },
@@ -630,7 +630,7 @@
    "d24_m": -0.13,
    "lluvia72_mm": 2.5,
    "r": 0.45,
-   "ajustados": 5
+   "ajustados": 7
   },
   "Teapa": {
    "d24_m": -0.2,
@@ -654,7 +654,7 @@
    "d24_m": -0.25,
    "lluvia72_mm": 0.7,
    "r": 0.6,
-   "ajustados": 44
+   "ajustados": 46
   },
   "Pueblo Nuevo": {
    "d24_m": -0.23,
@@ -673,50 +673,50 @@
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 0.4,
-   "Teapa": 0.4,
-   "San Joaquín": 0.4,
-   "Puyacatengo": 0.4,
-   "Pueblo Nuevo": 0.4
+   "Tapijulapa": 0.8,
+   "Teapa": 0.8,
+   "San Joaquín": 0.8,
+   "Puyacatengo": 0.8,
+   "Pueblo Nuevo": 0.8
   },
-  "edad_max_h": 0.4,
+  "edad_max_h": 0.8,
   "sin_lectura": [],
   "heredadas": [],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 0.4,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 0.4,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 0.4,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.9
+    "gasto_h": 1.3
    },
    "González": {
-    "nivel_h": 0.4,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.9
+    "gasto_h": 1.3
    },
    "Boca del Cerro": {
-    "nivel_h": 0.4,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.9
+    "gasto_h": 1.3
    },
    "Salto de Agua": {
-    "nivel_h": 0.4,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.9
+    "gasto_h": 1.3
    },
    "Macuspana": {
-    "nivel_h": 0.4,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.9
+    "gasto_h": 1.3
    }
   },
   "version_codigo": "V111ju",
@@ -773,19 +773,19 @@
     ],
     [
      20,
-     5.76
+     5.75
     ],
     [
      22,
-     5.72
+     5.71
     ],
     [
      24,
-     5.68
+     5.67
     ],
     [
      26,
-     5.66
+     5.65
     ],
     [
      28,
@@ -853,7 +853,7 @@
     ],
     [
      60,
-     5.51
+     5.5
     ],
     [
      62,
@@ -1702,7 +1702,7 @@
     ],
     [
      22,
-     5.53
+     5.52
     ],
     [
      24,
@@ -1750,7 +1750,7 @@
     ],
     [
      46,
-     5.42
+     5.41
     ],
     [
      48,
@@ -1758,7 +1758,7 @@
     ],
     [
      50,
-     5.4
+     5.39
     ],
     [
      52,
@@ -1977,7 +1977,7 @@
     ],
     [
      4,
-     16.74
+     16.73
     ],
     [
      6,
@@ -2144,7 +2144,7 @@
     ],
     [
      10,
-     34.33
+     34.32
     ],
     [
      12,
@@ -2176,7 +2176,7 @@
     ],
     [
      26,
-     34.29
+     34.28
     ],
     [
      28,
@@ -2188,7 +2188,7 @@
     ],
     [
      32,
-     34.28
+     34.27
     ],
     [
      34,
@@ -2204,7 +2204,7 @@
     ],
     [
      40,
-     34.27
+     34.26
     ],
     [
      42,
@@ -2268,7 +2268,7 @@
     ],
     [
      72,
-     34.25
+     34.24
     ]
    ]
   },
@@ -2442,7 +2442,7 @@
     ],
     [
      4,
-     21.85
+     21.84
     ],
     [
      6,
@@ -2466,7 +2466,7 @@
     ],
     [
      16,
-     21.67
+     21.66
     ],
     [
      18,
@@ -2478,7 +2478,7 @@
     ],
     [
      22,
-     21.59
+     21.58
     ],
     [
      24,
@@ -2558,7 +2558,7 @@
     ],
     [
      62,
-     21.66
+     21.65
     ],
     [
      64,
