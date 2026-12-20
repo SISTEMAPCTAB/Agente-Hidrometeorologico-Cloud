@@ -26,7 +26,7 @@ DS = 'NWW3_Global_Best'
 VARS = ['Thgt', 'Tper', 'Tdir', 'whgt']
 CAJA = (17.5, 19.5, 265.0, 268.5)      # lat0, lat1, lon0, lon1 (0-360) = -95.0 a -91.5
 TRAMOS = {   # punto de costa de referencia (lat, lon)
-    'Tonalá–Aquiles Serdán (Huimanguillo)': (18.21, -94.13),
+    'Tonalá–Aquiles Serdán (Cárdenas)': (18.21, -94.13),
     'Sánchez Magallanes–El Alacrán (Cárdenas)': (18.30, -93.86),
     'Barra de Tupilco–El Mingo (Paraíso/Cárdenas)': (18.42, -93.44),
     'Chiltepec–El Bellote (Paraíso)': (18.43, -93.10),
