@@ -2,8 +2,8 @@
   "seed_utc": "2026-09-07T01:11:56.534268+00:00",
   "stations": {
     "c04a4e28-b0a3-4044-b6e3-f48c43afab16": {
-      "prev_daily_mm": 7.6,
-      "prev_observed_utc": "2026-12-20T18:00:00+00:00",
+      "prev_daily_mm": 7.9,
+      "prev_observed_utc": "2026-12-20T18:30:00+00:00",
       "events": [
         {
           "ts": "2026-12-10T21:30:00+00:00",
@@ -532,23 +532,29 @@
           "mm": 0.5,
           "intervalo_incierto": false,
           "intervalo_horas": 0.5
+        },
+        {
+          "ts": "2026-12-20T18:30:00+00:00",
+          "mm": 0.3,
+          "intervalo_incierto": false,
+          "intervalo_horas": 0.5
         }
       ],
-      "month_mm": 68.8,
-      "year_mm": 747.5,
+      "month_mm": 69.1,
+      "year_mm": 747.8,
       "month_key": "2026-12",
       "year_key": "2026",
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:15",
-        "max_c": 22.8,
-        "max_hora": "00:15",
+        "max_c": 23.3,
+        "max_hora": "12:30",
         "min_c": 21.1,
         "min_hora": "05:15",
-        "st_max_c": 22.8,
-        "st_max_hora": "00:15",
-        "st_hr": 98.0,
-        "n": 24
+        "st_max_c": 23.3,
+        "st_max_hora": "12:30",
+        "st_hr": 97.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -870,7 +876,7 @@
         "st_max_c": 23.3,
         "st_max_hora": "12:00",
         "st_hr": 100.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -1066,7 +1072,7 @@
         "st_max_c": 23.9,
         "st_max_hora": "12:00",
         "st_hr": 92.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -1083,7 +1089,7 @@
     },
     "707f03fe-ca75-4c47-8404-9348b98a084e": {
       "prev_daily_mm": 0.3,
-      "prev_observed_utc": "2026-12-20T18:01:28+00:00",
+      "prev_observed_utc": "2026-12-20T18:31:29+00:00",
       "events": [
         {
           "ts": "2026-12-11T09:41:17+00:00",
@@ -1315,14 +1321,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:21",
-        "max_c": 25.0,
-        "max_hora": "11:31",
+        "max_c": 25.6,
+        "max_hora": "12:31",
         "min_c": 21.7,
         "min_hora": "04:50",
-        "st_max_c": 25.0,
-        "st_max_hora": "11:31",
-        "st_hr": 91.0,
-        "n": 24
+        "st_max_c": 25.6,
+        "st_max_hora": "12:31",
+        "st_hr": 90.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -1339,7 +1345,7 @@
     },
     "afb0f522-e068-41e3-8154-7a32e23726f3": {
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-20T18:01:16+00:00",
+      "prev_observed_utc": "2026-12-20T18:30:33+00:00",
       "events": [
         {
           "ts": "2026-12-10T18:41:25+00:00",
@@ -1595,14 +1601,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:20",
-        "max_c": 24.4,
-        "max_hora": "12:01",
+        "max_c": 25.0,
+        "max_hora": "12:30",
         "min_c": 22.2,
         "min_hora": "04:49",
-        "st_max_c": 24.4,
-        "st_max_hora": "12:01",
-        "st_hr": 90.0,
-        "n": 23
+        "st_max_c": 25.0,
+        "st_max_hora": "12:30",
+        "st_hr": 87.0,
+        "n": 24
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -1619,7 +1625,7 @@
     },
     "f402f31c-df4c-48bb-8fa7-2bb58326d0c8": {
       "prev_daily_mm": 0.8,
-      "prev_observed_utc": "2026-12-20T18:01:33+00:00",
+      "prev_observed_utc": "2026-12-20T18:31:37+00:00",
       "events": [
         {
           "ts": "2026-12-11T09:42:03+00:00",
@@ -2061,14 +2067,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:21",
-        "max_c": 25.6,
-        "max_hora": "12:01",
+        "max_c": 26.1,
+        "max_hora": "12:31",
         "min_c": 21.7,
         "min_hora": "04:50",
-        "st_max_c": 25.6,
-        "st_max_hora": "12:01",
-        "st_hr": 86.0,
-        "n": 24
+        "st_max_c": 26.1,
+        "st_max_hora": "12:31",
+        "st_hr": 85.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -2085,7 +2091,7 @@
     },
     "5a4141e8-0fa1-46ff-a032-bdb484eb2fc2": {
       "prev_daily_mm": 0.3,
-      "prev_observed_utc": "2026-12-20T18:00:51+00:00",
+      "prev_observed_utc": "2026-12-20T18:31:59+00:00",
       "events": [
         {
           "ts": "2026-12-11T01:41:14+00:00",
@@ -2611,14 +2617,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:21",
-        "max_c": 23.9,
-        "max_hora": "12:00",
+        "max_c": 24.4,
+        "max_hora": "12:31",
         "min_c": 21.7,
         "min_hora": "06:21",
-        "st_max_c": 23.9,
-        "st_max_hora": "12:00",
-        "st_hr": 98.0,
-        "n": 24
+        "st_max_c": 24.4,
+        "st_max_hora": "12:31",
+        "st_hr": 95.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -2635,7 +2641,7 @@
     },
     "96bdee43-3e9c-45ca-a4b1-5efe1f4577ae": {
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-20T18:00:00+00:00",
+      "prev_observed_utc": "2026-12-20T18:30:00+00:00",
       "events": [
         {
           "ts": "2026-12-10T23:00:00+00:00",
@@ -3228,7 +3234,7 @@
         "st_max_c": 31.8,
         "st_max_hora": "10:15",
         "st_hr": 94.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -3245,7 +3251,7 @@
     },
     "34c8afa3-5a5f-448f-9994-55653f75625a": {
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-20T18:01:39+00:00",
+      "prev_observed_utc": "2026-12-20T18:31:41+00:00",
       "events": [
         {
           "ts": "2026-12-11T09:41:15+00:00",
@@ -3592,7 +3598,7 @@
         "st_max_c": 26.1,
         "st_max_hora": "12:01",
         "st_hr": 87.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -3609,7 +3615,7 @@
     },
     "422a0a5f-3670-423d-bd35-28c40a8ed434": {
       "prev_daily_mm": 5.1,
-      "prev_observed_utc": "2026-12-20T18:00:00+00:00",
+      "prev_observed_utc": "2026-12-20T18:30:00+00:00",
       "events": [
         {
           "ts": "2026-12-10T23:30:00+00:00",
@@ -3955,14 +3961,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:15",
-        "max_c": 23.3,
-        "max_hora": "12:00",
+        "max_c": 24.4,
+        "max_hora": "12:30",
         "min_c": 21.1,
         "min_hora": "04:15",
-        "st_max_c": 23.3,
-        "st_max_hora": "12:00",
-        "st_hr": 92.0,
-        "n": 22
+        "st_max_c": 24.4,
+        "st_max_hora": "12:30",
+        "st_hr": 89.0,
+        "n": 23
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -4326,7 +4332,7 @@
         "st_max_c": 24.4,
         "st_max_hora": "12:00",
         "st_hr": 91.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -4343,7 +4349,7 @@
     },
     "26e0e224-ec78-475b-8efc-8b21d4c1f313": {
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-20T18:01:00+00:00",
+      "prev_observed_utc": "2026-12-20T18:32:00+00:00",
       "events": [
         {
           "ts": "2026-12-11T03:41:00+00:00",
@@ -4606,7 +4612,7 @@
         "st_max_c": 28.5,
         "st_max_hora": "12:01",
         "st_hr": 72.0,
-        "n": 11
+        "n": 12
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -4910,7 +4916,7 @@
         "st_max_c": 23.9,
         "st_max_hora": "12:00",
         "st_hr": 100.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -4927,7 +4933,7 @@
     },
     "02ee049b-2797-4765-bd80-5f4bc45c0511": {
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-20T18:01:38+00:00",
+      "prev_observed_utc": "2026-12-20T18:31:40+00:00",
       "events": [
         {
           "ts": "2026-12-11T08:41:22+00:00",
@@ -5178,7 +5184,7 @@
         "st_max_c": 25.6,
         "st_max_hora": "11:31",
         "st_hr": 87.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -5228,7 +5234,7 @@
     },
     "a755661b-28d2-4f49-ab45-0aa010c15d61": {
       "prev_daily_mm": 5.3,
-      "prev_observed_utc": "2026-12-20T18:00:55+00:00",
+      "prev_observed_utc": "2026-12-20T18:32:01+00:00",
       "events": [
         {
           "ts": "2026-12-11T01:11:06+00:00",
@@ -5790,14 +5796,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:21",
-        "max_c": 15.6,
-        "max_hora": "12:00",
+        "max_c": 16.1,
+        "max_hora": "12:32",
         "min_c": 11.1,
         "min_hora": "05:51",
-        "st_max_c": 15.6,
-        "st_max_hora": "12:00",
-        "st_hr": 95.0,
-        "n": 24
+        "st_max_c": 16.1,
+        "st_max_hora": "12:32",
+        "st_hr": 92.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -6202,14 +6208,8 @@
     },
     "ea5094ad-49f0-4f8b-a630-4837a11b48c4": {
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-20T18:00:00+00:00",
+      "prev_observed_utc": "2026-12-20T18:30:00+00:00",
       "events": [
-        {
-          "ts": "2026-12-10T18:10:00+00:00",
-          "mm": 9.4,
-          "intervalo_incierto": false,
-          "intervalo_horas": 0.5
-        },
         {
           "ts": "2026-12-10T18:40:00+00:00",
           "mm": 7.2,
@@ -6813,7 +6813,7 @@
         "st_max_c": 25.0,
         "st_max_hora": "11:00",
         "st_hr": 89.0,
-        "n": 24
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -6876,7 +6876,7 @@
     },
     "3b7fdc22-c4a5-48cf-868a-0699aeee568e": {
       "prev_daily_mm": 0.0,
-      "prev_observed_utc": "2026-12-20T18:01:00+00:00",
+      "prev_observed_utc": "2026-12-20T18:32:00+00:00",
       "events": [
         {
           "ts": "2026-12-10T21:11:00+00:00",
@@ -7108,14 +7108,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:21",
-        "max_c": 26.7,
-        "max_hora": "11:02",
+        "max_c": 27.8,
+        "max_hora": "12:32",
         "min_c": 19.4,
         "min_hora": "05:21",
-        "st_max_c": 28.8,
-        "st_max_hora": "11:02",
-        "st_hr": 76.0,
-        "n": 24
+        "st_max_c": 30.7,
+        "st_max_hora": "12:32",
+        "st_hr": 73.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -7132,7 +7132,7 @@
     },
     "7fdca58e-1caf-4a0a-a32a-784ac6d74657": {
       "prev_daily_mm": 0.3,
-      "prev_observed_utc": "2026-12-20T18:01:38+00:00",
+      "prev_observed_utc": "2026-12-20T18:31:42+00:00",
       "events": [
         {
           "ts": "2026-12-10T21:11:17+00:00",
@@ -7292,14 +7292,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:21",
-        "max_c": 26.1,
-        "max_hora": "12:01",
+        "max_c": 26.7,
+        "max_hora": "12:31",
         "min_c": 21.1,
         "min_hora": "04:51",
-        "st_max_c": 26.1,
-        "st_max_hora": "12:01",
-        "st_hr": 82.0,
-        "n": 24
+        "st_max_c": 29.2,
+        "st_max_hora": "12:31",
+        "st_hr": 81.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -7316,14 +7316,8 @@
     },
     "950575f5-e687-4b3f-93ba-5537ba07c425": {
       "prev_daily_mm": 5.3,
-      "prev_observed_utc": "2026-12-20T18:01:04+00:00",
+      "prev_observed_utc": "2026-12-20T18:32:09+00:00",
       "events": [
-        {
-          "ts": "2026-12-10T18:10:55+00:00",
-          "mm": 0.8,
-          "intervalo_incierto": false,
-          "intervalo_horas": 0.48
-        },
         {
           "ts": "2026-12-10T18:41:01+00:00",
           "mm": 0.7,
@@ -7656,14 +7650,14 @@
       "temp_dia": {
         "fecha": "2026-12-20",
         "desde": "00:21",
-        "max_c": 22.8,
-        "max_hora": "11:32",
+        "max_c": 23.3,
+        "max_hora": "12:32",
         "min_c": 21.1,
         "min_hora": "06:21",
-        "st_max_c": 22.8,
-        "st_max_hora": "11:32",
-        "st_hr": 100.0,
-        "n": 24
+        "st_max_c": 23.3,
+        "st_max_hora": "12:32",
+        "st_hr": 99.0,
+        "n": 25
       },
       "temp_ayer": {
         "fecha": "2026-12-19",
@@ -7679,5 +7673,5 @@
       }
     }
   },
-  "last_run_utc": "2026-12-20T18:01:45.245933+00:00"
+  "last_run_utc": "2026-12-20T18:32:17.856809+00:00"
 }
