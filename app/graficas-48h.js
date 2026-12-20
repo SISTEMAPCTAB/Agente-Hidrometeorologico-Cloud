@@ -106,7 +106,7 @@
     const width=Math.ceil(Math.max(table.scrollWidth,table.getBoundingClientRect().width,600));
     const stage=document.createElement('div');
     stage.className='table-wrap';
-    stage.style.cssText='position:fixed;left:0;top:0;z-index:-99999;pointer-events:none;overflow:visible;max-width:none;background:#fff;padding:12px;width:'+width+'px';
+    stage.style.cssText='position:absolute;left:0;top:'+Math.round(window.scrollY||0)+'px;z-index:-99999;pointer-events:none;overflow:visible;max-width:none;background:#fff;padding:12px;width:'+width+'px';
     const clone=table.cloneNode(true);
     clone.style.width='100%';clone.style.maxWidth='none';
     // V111gg (2-dic-2026): en iPhone html2canvas no dibuja con la fuente del sistema (system-ui/-apple-system) y mide con otra: salían huecos
@@ -114,7 +114,8 @@
     stage.style.fontFamily=clone.style.fontFamily='"Helvetica Neue",Helvetica,Arial,sans-serif';
     stage.appendChild(clone);document.body.appendChild(stage);
     return window.html2canvas(stage,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false,
-      width:stage.scrollWidth,height:stage.scrollHeight,windowWidth:Math.max(window.innerWidth,stage.scrollWidth+30)})
+      width:stage.scrollWidth,height:stage.scrollHeight,windowWidth:Math.max(window.innerWidth,stage.scrollWidth+30),
+      windowHeight:Math.max(window.innerHeight,stage.scrollHeight+30)}) // 20-dic-2026 (Gilberto): tablas largas salían cortadas abajo en el celular
       .then(canvas=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG no disponible')),'image/png')))
       .finally(()=>stage.remove());
   }
