@@ -1,8 +1,8 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia · pronóstico experimental 0–72 h",
  "version": "V111jq",
- "calculado_utc": "2026-12-20T12:31:19.736Z",
- "lectura": "Lectura 20/12, 06:31",
+ "calculado_utc": "2026-12-20T12:47:40.439Z",
+ "lectura": "Lectura 20/12, 06:47",
  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-12-19 18 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2026-12-19; respaldo ensamble SMN / NOAA",
  "estaciones": [
   {
@@ -31,31 +31,31 @@
    "estacion": "Río Teapa · Teapa",
    "h24": {
     "nivel_m": 34.11,
-    "gasto_m3s": 59.2,
+    "gasto_m3s": 59,
     "situacion": "Normal",
     "nivel_crudo_m": 34.11
    },
    "h36": {
     "nivel_m": 34.08,
-    "gasto_m3s": 54,
+    "gasto_m3s": 53.9,
     "situacion": "Normal",
     "nivel_crudo_m": 34.08
    },
    "h72": {
-    "nivel_m": 34.04,
+    "nivel_m": 34.03,
     "gasto_m3s": 47.3,
     "situacion": "Normal",
-    "nivel_crudo_m": 34.04
+    "nivel_crudo_m": 34.03
    },
    "pico": "sin ascenso"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
    "h24": {
-    "nivel_m": 21.63,
+    "nivel_m": 21.62,
     "gasto_m3s": 25.5,
     "situacion": "Normal",
-    "nivel_crudo_m": 21.82
+    "nivel_crudo_m": 21.81
    },
    "h36": {
     "nivel_m": 21.77,
@@ -97,19 +97,19 @@
    "estacion": "Río La Sierra · Pueblo Nuevo",
    "h24": {
     "nivel_m": 5.67,
-    "gasto_m3s": 279.7,
+    "gasto_m3s": 279.5,
     "situacion": "Normal",
     "nivel_crudo_m": 5.67
    },
    "h36": {
-    "nivel_m": 5.54,
-    "gasto_m3s": 268.1,
+    "nivel_m": 5.53,
+    "gasto_m3s": 267.9,
     "situacion": "Normal",
-    "nivel_crudo_m": 5.54
+    "nivel_crudo_m": 5.53
    },
    "h72": {
     "nivel_m": 5.39,
-    "gasto_m3s": 255.8,
+    "gasto_m3s": 255.7,
     "situacion": "Normal",
     "nivel_crudo_m": 5.39
    },
@@ -181,10 +181,10 @@
   {
    "estacion": "Río Grijalva · Gaviotas",
    "h24": {
-    "nivel_m": 3.84,
+    "nivel_m": 3.83,
     "gasto_m3s": 515,
     "situacion": "Normal",
-    "nivel_crudo_m": 3.84
+    "nivel_crudo_m": 3.83
    },
    "h36": {
     "nivel_m": 3.8,
@@ -194,7 +194,7 @@
    },
    "h72": {
     "nivel_m": 3.71,
-    "gasto_m3s": 495,
+    "gasto_m3s": 494,
     "situacion": "Normal",
     "nivel_crudo_m": 3.73
    },
@@ -203,7 +203,7 @@
   {
    "estacion": "Río Grijalva · El Muelle",
    "h24": {
-    "nivel_m": 3.74,
+    "nivel_m": 3.73,
     "gasto_m3s": null,
     "situacion": "Normal"
    },
@@ -559,7 +559,7 @@
    "d24_m": -0.15,
    "lluvia72_mm": 6.2,
    "r": 0.45,
-   "ajustados": 2
+   "ajustados": 3
   },
   "Teapa": {
    "d24_m": -0.36,
@@ -583,7 +583,7 @@
    "d24_m": -0.31,
    "lluvia72_mm": 0.8,
    "r": 0.6,
-   "ajustados": 44
+   "ajustados": 46
   },
   "Pueblo Nuevo": {
    "d24_m": -0.22,
@@ -602,50 +602,50 @@
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 0.5,
-   "Teapa": 0.5,
-   "San Joaquín": 0.5,
-   "Puyacatengo": 0.5,
-   "Pueblo Nuevo": 0.5
+   "Tapijulapa": 0.8,
+   "Teapa": 0.8,
+   "San Joaquín": 0.8,
+   "Puyacatengo": 0.8,
+   "Pueblo Nuevo": 0.8
   },
-  "edad_max_h": 0.5,
+  "edad_max_h": 0.8,
   "sin_lectura": [],
   "heredadas": [],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 0.5,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 0.5,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 0.5,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 20.6
+    "gasto_h": 20.9
    },
    "González": {
-    "nivel_h": 0.5,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 20.6
+    "gasto_h": 20.9
    },
    "Boca del Cerro": {
-    "nivel_h": 0.5,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 20.6
+    "gasto_h": 20.9
    },
    "Salto de Agua": {
-    "nivel_h": 0.5,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 20.6
+    "gasto_h": 20.9
    },
    "Macuspana": {
-    "nivel_h": 0.5,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 20.6
+    "gasto_h": 20.9
    }
   },
   "version_codigo": "V111jq",
@@ -698,15 +698,15 @@
     ],
     [
      18,
-     5.82
+     5.81
     ],
     [
      20,
-     5.77
+     5.76
     ],
     [
      22,
-     5.72
+     5.71
     ],
     [
      24,
@@ -718,7 +718,7 @@
     ],
     [
      28,
-     5.62
+     5.61
     ],
     [
      30,
@@ -734,7 +734,7 @@
     ],
     [
      36,
-     5.54
+     5.53
     ],
     [
      38,
@@ -790,7 +790,7 @@
     ],
     [
      64,
-     5.41
+     5.4
     ],
     [
      66,
@@ -1330,7 +1330,7 @@
     ],
     [
      24,
-     3.84
+     3.83
     ],
     [
      26,
@@ -1687,7 +1687,7 @@
     ],
     [
      50,
-     5.43
+     5.42
     ],
     [
      52,
@@ -1695,7 +1695,7 @@
     ],
     [
      54,
-     5.41
+     5.4
     ],
     [
      56,
@@ -1707,7 +1707,7 @@
     ],
     [
      60,
-     5.38
+     5.37
     ],
     [
      62,
@@ -1715,7 +1715,7 @@
     ],
     [
      64,
-     5.36
+     5.35
     ],
     [
      66,
@@ -2129,7 +2129,7 @@
     ],
     [
      38,
-     34.08
+     34.07
     ],
     [
      40,
@@ -2197,7 +2197,7 @@
     ],
     [
      72,
-     34.04
+     34.03
     ]
    ]
   },
@@ -2371,11 +2371,11 @@
     ],
     [
      4,
-     21.91
+     21.9
     ],
     [
      6,
-     21.88
+     21.87
     ],
     [
      8,
@@ -2391,7 +2391,7 @@
     ],
     [
      14,
-     21.76
+     21.75
     ],
     [
      16,
@@ -2403,7 +2403,7 @@
     ],
     [
      20,
-     21.68
+     21.67
     ],
     [
      22,
@@ -2411,7 +2411,7 @@
     ],
     [
      24,
-     21.63
+     21.62
     ],
     [
      26,
