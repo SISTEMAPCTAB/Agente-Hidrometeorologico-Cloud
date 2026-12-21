@@ -32,9 +32,18 @@ document.body.dataset.section=section;
  for(const b of document.querySelectorAll('#nav button')){if(b.classList.contains('active'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  if(!$('.ui-context',c)){
  const box=element('div','ui-context'+(section==='modelo'||section==='pronostico'?' forecast':''));
- if(section==='modelo'){box.innerHTML='<strong>◇ Pronóstico experimental · H+24 / H+36 / H+72</strong><small>Son horizontes del modelo, no observaciones actuales. Consulta la fecha de corrida, su vigencia y las fuentes que aparecen debajo. Nivel: m · Gasto: m³/s.</small>'}
- else if(section==='pronostico'){box.innerHTML='<strong>◇ Pronóstico de lluvia</strong><small>SMN (96 y 360 h) y lluvia por cuenca de ECMWF IFS / WeatherNext 2 que usa el modelo. Cada producto tiene su propia ventana y fecha de validez. No es lluvia observada.</small>'}
- else if(section==='resumen'){box.innerHTML='<strong>● Observaciones y seguimiento operativo</strong><small>Consulta la fecha de cada lectura; las estaciones pueden tener horas distintas. «Sin datos» no significa nivel cero ni ausencia de lluvia.</small>'}
+ // 21-dic-2026 (Gilberto): al inicio de cada apartado, una explicación muy breve y nada técnica. Textos aprobados por él (Ahora y Pronóstico);
+ // los demás apartados conservan la nota general. Para cambiar un texto, editar sólo INTRO_APARTADO.
+ const INTRO_APARTADO={
+  mapa:'Mapa con el estado actual de los ríos y la lluvia. Los triángulos son estaciones de río; su color indica qué tan cerca está el agua de su nivel de atención. Las manchas de colores muestran cuánto ha llovido en cada zona.',
+  resumen:'Últimas lecturas de los niveles de los ríos y de la lluvia, con la fecha y hora de cada una.',
+  weather:'Lluvia registrada en las estaciones: arriba la de las últimas horas y abajo el total oficial del día.',
+  modelo:'Niveles que podrían tener los ríos en las próximas 24, 36 y 72 horas. Es una estimación que se actualiza varias veces al día.',
+  zonas:'Áreas que en años anteriores se cubrieron de agua con niveles parecidos a los pronosticados. Son una referencia, no una delimitación oficial.',
+  pronostico:'Lluvia esperada en los próximos días en cada cuenca, según el Servicio Meteorológico Nacional y otros pronósticos.',
+  temperatura:'Temperatura registrada y esperada en la región.',
+  estiaje:'Niveles de los ríos en la temporada seca, comparados con otros años.'};
+ if(INTRO_APARTADO[section]){box.innerHTML='<small>'+INTRO_APARTADO[section]+'</small>'}
  else{box.textContent='Consulta la fecha, fuente y calidad de cada registro. Los avisos de vigencia se conservan en cada apartado.'}
  c.prepend(box);
  }
