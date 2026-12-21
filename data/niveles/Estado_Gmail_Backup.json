@@ -1,22 +1,16 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-20T21:46:59.747831-06:00",
+  "run_local": "2026-12-20T22:30:49.579692-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-20T18:00:00-06:00",
-  "messages_scanned": 31,
+  "messages_scanned": 30,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 19,
   "sources_updated": [],
   "errors": [],
-  "mensajes_con_error": [
-    {
-      "uid": "69157",
-      "subject": "Informe de Niveles de hoy 17 de diciembre del 2026",
-      "error": "RuntimeError: ERROR COMPAT: Error: No se pudo identificar la hora del corte.\n    at /home/runner/work/Agente-Hidrometeorologico-Cloud/Agente-Hidrometeorologico-Cloud/src/procesar_niveles.js:22:158"
-    }
-  ],
+  "mensajes_con_error": [],
   "busqueda": "por asunto (39 correos)",
   "max_uid_asunto": 69310,
   "asuntos_locales_adicionales": 8,
