@@ -221,9 +221,17 @@
         <div class="conagua-all"><h3>Boletín CONAGUA Tabasco · referencia diaria</h3>${climateTable(climate.conagua_tabasco)}</div>
         <div class="conagua-all"><h3>Organismo de Cuenca Frontera Sur · referencia diaria</h3>${climateTable(climate.frontera_sur)}</div>
       </section>
-    </div>`;
+    </div>${sihBloque()}`;
     content.dataset.weatherSplit='1';
     content.dispatchEvent(new CustomEvent('weather-layout-ready',{bubbles:false}));
+  }
+
+  // 20-dic-2026 (Gilberto): el corte oficial SIH-CONAGUA 24 h (antes apartado «Lluvia registrada») va abajo, como referencia.
+  function sihBloque(){
+    try{
+      if(typeof sihPage!=='function')return '';
+      return `<div class="sih-en-lluvia" data-sih-bloque="1">${sihPage()}</div>`;
+    }catch(_){return ''}
   }
 
   function schedule(force=false,delay=80){clearTimeout(timer);timer=setTimeout(()=>render(force),delay)}
