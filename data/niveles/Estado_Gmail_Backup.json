@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-22T10:26:44.589256-06:00",
+  "run_local": "2026-12-22T10:31:00.291798-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
-  "current_level_time_before_run": "2026-12-22T08:00:00-06:00",
-  "messages_scanned": 29,
-  "levels_processed_now": 1,
+  "current_level_time_before_run": "2026-12-22T10:00:00-06:00",
+  "messages_scanned": 30,
+  "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 20,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (35 correos)",
-  "max_uid_asunto": 69407,
+  "busqueda": "por asunto (36 correos)",
+  "max_uid_asunto": 69409,
   "asuntos_locales_adicionales": 12,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69409",
+      "fecha": "2026-12-22T10:28",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas 22-diciembre-2026",
+      "pdf": [
+        "Boletin 22-12-2026.pdf"
+      ]
+    },
     {
       "uid": "69407",
       "fecha": "2026-12-22T10:24",
@@ -207,22 +217,6 @@
       "pdf": [
         "Boletin del 20 de Diciembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "69282",
-      "fecha": "2026-12-20T06:23",
-      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 6:00 AM",
-      "pdf": [
-        "Boletin del 20 de Diciembre del 2026.pdf"
-      ]
     }
-  ],
-  "lluvia_conagua": {
-    "intentado": true,
-    "actualizada": true,
-    "corte_niveles": "2026-12-22T10:00:00-06:00",
-    "corte": "2026-12-22T10:00:00-06:00",
-    "estaciones": 69,
-    "observadas_24h": 64
-  }
+  ]
 }
