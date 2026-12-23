@@ -7,7 +7,7 @@ del modelo): formato pseudo-binario Sutron, 12 valores cada 10 min (2 h; cada me
 reciente, 0.1 mm por cuenta. NO incluye estaciones de CFE (no se publican).
 Salida: data/goes_conagua/lluvia.json  ->  acumulado desde las 08:00 (ciclo vigente), 24 h y 1 h por estación.
 """
-import json, os, urllib.parse, urllib.request
+import csv, json, os, statistics, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 API = 'https://dadds-dcs-api.data.nesdis.noaa.gov/messages'
@@ -82,5 +82,78 @@ def main():
     print(len(out), 'estaciones')
 
 
+# ---------------------------------------------------------------------------------------------------------------------------
+# Nivel GOES para la TABLA de niveles (Gilberto, 22-dic-2026: «sólo actualices en la tabla de niveles la lectura de nivel especificando
+# la fuente, p. ej. Puxcatán en los horarios que no manda CONAGUA»). Sólo lectura informativa: no cambia el boletín, el semáforo ni el
+# modelo. Estaciones con nivel CONFIRMADO contra el boletín (30 días): Macuspana b1, González b0, Boca del Cerro b0 (cuentas/100).
+# Desfase = mediana (GOES − boletín) de los últimos 3 días; se publica sólo si la dispersión es <= 0.03 m y si a la hora del último
+# boletín el GOES coincide con él a <= 0.10 m (si no, la escala o el sensor brincó: se omite).
+NIV = {'15B077F6': ('Macuspana', 'Río Puxcatán', 1), '15B7C64C': ('González', 'Río Carrizal', 0), '15B2D2FA': ('Boca del Cerro', 'Río Usumacinta', 0)}
+
+
+def oficiales(desde):
+    so = {}
+    try:
+        for r in csv.DictReader(open('data/niveles/Historico/niveles_historicos.csv', encoding='utf-8-sig')):
+            if r.get('estacion') in {v[0] for v in NIV.values()} and r.get('estado_dato', 'observado') == 'observado':
+                try:
+                    t = datetime.fromisoformat(r['fecha_hora']).astimezone(timezone.utc)
+                    if t >= desde:
+                        so.setdefault(r['estacion'], {})[t.replace(minute=0, second=0)] = float(r['nivel'])
+                except Exception:
+                    pass
+    except FileNotFoundError:
+        pass
+    return so
+
+
+def niveles(ahora):
+    desde = ahora - timedelta(hours=72)
+    q = [('platforms', a) for a in NIV] + [('timeFrom', desde.strftime('%Y-%m-%dT%H:%M:%S.000Z')),
+                                           ('timeTo', ahora.strftime('%Y-%m-%dT%H:%M:%S.000Z')), ('pageSize', 500), ('sortField', 'time'), ('asc', 'true')]
+    d = json.load(urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(q),
+                                         headers={'User-Agent': 'Mozilla/5.0 (Agente Hidrometeorologico)', 'Accept': 'application/json'}), timeout=90))
+    m10 = {a: {} for a in NIV}
+    tx = {}
+    for r in d.get('data') or []:
+        a, ext = r.get('address'), r.get('externalData') or ''
+        if a not in NIV or r.get('infoCd') != 'G' or not ext.startswith(('b', '`')) or ext[2:3] != '1':
+            continue
+        bl = bloque(ext, NIV[a][2])
+        if not bl:
+            continue
+        tx[a] = max(tx.get(a, ''), r['time'][:16] + 'Z')  # hora de transmisión (la lectura más reciente es de unos minutos antes)
+        t0 = datetime.fromisoformat(r['time'][:19]).replace(tzinfo=timezone.utc, minute=0, second=0)
+        for j, v in enumerate(bl):
+            if 0 < v < 100000:
+                m10[a][t0 - timedelta(minutes=10 * j)] = v / 100
+    of = oficiales(desde)
+    out = []
+    for a, (nom, rio, _) in NIV.items():
+        s, so = m10[a], of.get(nom) or {}
+        difs = [s[t] - so[t] for t in so if t in s]
+        if not s or len(difs) < 6:
+            continue
+        des = statistics.median(difs)
+        disp = statistics.median([abs(x - des) for x in difs])
+        tu = max(s)
+        t_of = max(so)
+        coincide = t_of in s and abs(s[t_of] - des - so[t_of]) <= 0.10
+        if disp > 0.03 or not coincide or (ahora - tu).total_seconds() > 2 * 3600:
+            continue
+        horas = [[t.strftime('%Y-%m-%dT%H:%MZ'), round(v - des, 2)] for t, v in sorted(s.items()) if t > t_of and t.minute == 0]
+        out.append({'estacion': nom, 'rio': rio, 'id_goes': a, 'nivel_m': round(s[tu] - des, 2), 'hora_utc': tx.get(a, tu.strftime('%Y-%m-%dT%H:%MZ')),
+                    'boletin_m': so[t_of], 'boletin_utc': t_of.strftime('%Y-%m-%dT%H:%MZ'), 'despues_del_boletin_h': horas,
+                    'desfase_m': round(des, 3), 'dispersion_m': round(disp, 3), 'pares': len(difs)})
+    json.dump({'run_utc': ahora.strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'fuente': 'Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar',
+               'estaciones': out}, open('data/goes_conagua/niveles.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(len(out), 'niveles GOES')
+
+
 if __name__ == '__main__':
     main()
+    try:
+        niveles(datetime.now(timezone.utc))
+    except Exception as e:
+        print('niveles GOES:', e)

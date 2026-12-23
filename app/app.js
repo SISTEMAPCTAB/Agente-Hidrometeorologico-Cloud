@@ -1,6 +1,7 @@
 const BASE='..';
 const SRC={
  niveles:`${BASE}/data/niveles/Ultimo_Corte/ultimo_resumen.json`,
+ goesNiveles:`${BASE}/data/goes_conagua/niveles.json`,
  history:`${BASE}/data/niveles/Historico/niveles_historicos.json`,
  weather:`${BASE}/data/weatherlink/latest.json`,
  weatherState:`${BASE}/data/weatherlink/Estado_WeatherLink_Cloud.json`,
@@ -55,7 +56,14 @@ function acceptMonotonic(key,next){
 }
 function systemRows(id){const c=SYSTEMS[id];return c?levels().filter(r=>c.terms.some(t=>norm(`${r.estacion||''} ${r.rio||''}`).includes(t))):[]}
 function levelState(r){if(r.estado_dato!=='observado')return'Dato anterior';if(finite(r.delta_24h)&&Number(r.delta_24h)>.20)return'Ascenso relevante';if(/asc/i.test(r.tendencia||''))return'Ascenso';if(/desc/i.test(r.tendencia||''))return'Descenso';return'Estable'}
-function levelTable(rows,summary=false,preserveOrder=false){if(!rows.length)return'<p class="muted">Sin datos válidos.</p>';const rr=preserveOrder?[...rows]:[...rows].sort((a,b)=>(Number(b.delta_24h)||0)-(Number(a.delta_24h)||0));return `<div class="table-wrap"><table><thead><tr>${summary?'<th>Sistema / río</th>':''}<th>Estación</th><th>Nivel</th><th>Δ24 h</th><th>Tendencia</th><th>Dist. NAMO</th><th>Estado</th></tr></thead><tbody>${rr.map(r=>`<tr>${summary?`<td>${esc(r.rio||'s/d')}</td>`:''}<td><b>${esc(r.estacion||'s/d')}</b></td><td>${fmt(r.ultimo_nivel)} m</td><td>${finite(r.delta_24h)?`${Number(r.delta_24h)>=0?'+':''}${fmt(r.delta_24h)} m`:'s/d'}</td><td>${esc(r.tendencia||'s/d')}</td><td>${finite(r.distancia_namo)?`${Math.abs(Number(r.distancia_namo)).toFixed(2)} m ${Number(r.distancia_namo)<0?'abajo':'arriba'}`:'s/d'}</td><td>${esc(levelState(r))}</td></tr>`).join('')}</tbody></table></div>`}
+// 22-dic-2026 (Gilberto: «sólo actualices en la tabla de niveles la lectura de nivel especificando la fuente, p. ej. Puxcatán en los horarios
+// que no manda CONAGUA»): lectura de la misma estación de CONAGUA vía satélite GOES, sólo si es más reciente que el último boletín. Informativa:
+// no cambia Δ24 h, tendencia, NAMO, semáforo ni el modelo. Estaciones posibles: Macuspana, González y Boca del Cerro (Agente src/goes_lluvia_conagua.py).
+function goesNivelTxt(r){const g=(state.data.goesNiveles?.estaciones||[]).find(x=>norm(x.estacion)===norm(r.estacion));if(!g||!finite(g.nivel_m))return'';
+ const tg=Date.parse(g.hora_utc),to=Date.parse(r.ultima_actualizacion_real||r.fecha_hora||'');if(!(tg>to+20*60e3)||Date.now()-tg>3*3600e3)return'';
+ const h=new Date(tg).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Mexico_City'});
+ return `<br><small class="muted" title="Estación de CONAGUA vía satélite GOES (NOAA), calibrada contra el boletín; lectura informativa sin validar">${fmt(g.nivel_m)} m a las ${h} · GOES CONAGUA</small>`}
+function levelTable(rows,summary=false,preserveOrder=false){if(!rows.length)return'<p class="muted">Sin datos válidos.</p>';const rr=preserveOrder?[...rows]:[...rows].sort((a,b)=>(Number(b.delta_24h)||0)-(Number(a.delta_24h)||0));return `<div class="table-wrap"><table><thead><tr>${summary?'<th>Sistema / río</th>':''}<th>Estación</th><th>Nivel</th><th>Δ24 h</th><th>Tendencia</th><th>Dist. NAMO</th><th>Estado</th></tr></thead><tbody>${rr.map(r=>`<tr>${summary?`<td>${esc(r.rio||'s/d')}</td>`:''}<td><b>${esc(r.estacion||'s/d')}</b></td><td>${fmt(r.ultimo_nivel)} m${goesNivelTxt(r)}</td><td>${finite(r.delta_24h)?`${Number(r.delta_24h)>=0?'+':''}${fmt(r.delta_24h)} m`:'s/d'}</td><td>${esc(r.tendencia||'s/d')}</td><td>${finite(r.distancia_namo)?`${Math.abs(Number(r.distancia_namo)).toFixed(2)} m ${Number(r.distancia_namo)<0?'abajo':'arriba'}`:'s/d'}</td><td>${esc(levelState(r))}</td></tr>`).join('')}</tbody></table></div>`}
 function validWeather(r){return Number(r.age_seconds)<7200&&!/rezagado|heredado/i.test(r.quality||'')}
 // 18-nov-2026 (Gilberto: "que el agente no repita estaciones"): clave común para la misma estación con otra grafía (PTE TONALA = PUENTE TONALÁ)
 // y para la misma localidad en otra red (CHAPULTENANGO PCIVILCHIAPAS de WeatherLink = CHAPULTENANGO de CONAGUA) en el resumen.
@@ -298,7 +306,7 @@ async function loadAll(){
  const conMapa=()=>['zonas','mapa','modelo'].includes(state.current)||!!document.querySelector('#content .leaflet-container,#content iframe,#content canvas');
  if(auto&&Date.now()-(state._ultCarga||0)<120000)return;state._ultCarga=Date.now();
  const c=$('#content');if(c&&primera)c.innerHTML='<div class="panel"><p>Cargando información operativa…</p></div>';
- const tasks=[['niveles',SRC.niveles,'json'],['weather',SRC.weather,'json'],['weatherState',SRC.weatherState,'json'],['conagua',SRC.conagua,'json'],['climaConagua',SRC.climaConagua,'json'],['ubicaciones',SRC.ubicaciones,'json'],['publicas',SRC.publicas,'json'],['analysis',SRC.analysis,'text'],['history',SRC.history,'json'],['fuente2',SRC.fuente2,'text'],['fuente1',SRC.fuente1,'text'],['damHistory',SRC.damHistory,'json'],['sih',SRC.sih,'json'],['sihSubcuencas',SRC.sihSubcuencas,'json']];
+ const tasks=[['niveles',SRC.niveles,'json'],['goesNiveles',SRC.goesNiveles,'json'],['weather',SRC.weather,'json'],['weatherState',SRC.weatherState,'json'],['conagua',SRC.conagua,'json'],['climaConagua',SRC.climaConagua,'json'],['ubicaciones',SRC.ubicaciones,'json'],['publicas',SRC.publicas,'json'],['analysis',SRC.analysis,'text'],['history',SRC.history,'json'],['fuente2',SRC.fuente2,'text'],['fuente1',SRC.fuente1,'text'],['damHistory',SRC.damHistory,'json'],['sih',SRC.sih,'json'],['sihSubcuencas',SRC.sihSubcuencas,'json']];
  const fresh={};
  // 15-dic-2026 (Gilberto: "tarda mucho en cargar"): el histórico de niveles pesa ~11 MB; antes TODO esperaba a que bajara. Ahora se muestra en cuanto
  // llegan los datos ligeros y el histórico (y el de presas) se cargan después y vuelven a pintar.

@@ -161,6 +161,7 @@ jobs:
           [ -d data/weatherlink/temperatura_maxima ] && PRODUCTOS+=(data/weatherlink/temperatura_maxima)
           # 22-dic-2026: lluvia GOES de CONAGUA (isoyetas del Mapa situacional)
           [ -f data/goes_conagua/lluvia.json ] && PRODUCTOS+=(data/goes_conagua/lluvia.json)
+          [ -f data/goes_conagua/niveles.json ] && PRODUCTOS+=(data/goes_conagua/niveles.json)
 
           if [ "${{ steps.collect.outputs.extra_ok }}" != "true" ]; then
             PRODUCTOS_FILTRADOS=()
