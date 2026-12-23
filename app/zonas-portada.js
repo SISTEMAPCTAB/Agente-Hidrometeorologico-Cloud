@@ -45,6 +45,7 @@ async function mostrar(){
  map=L.map(el,{minZoom:7,maxBounds:L.latLngBounds([16.5,-95.5],[19.5,-90.0]),maxBoundsViscosity:1}).fitBounds(D.bounds);
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagen: Esri · agua: Copernicus Sentinel-1 · Modelo Hidrológico AMH-TAB'}).addTo(map);
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18}).addTo(map);
+ window.ZONAS_MAP=map; // 22-dic-2026: para capas adicionales (puntos bajos del río Tulijá)
  referencias();
  let peor=0;D.horizontes.forEach((h,i)=>{if(parseFloat(h.total)>parseFloat(D.horizontes[peor].total))peor=i});ver(peor);
  window.dispatchEvent(new Event('zonas-root-listo'));
