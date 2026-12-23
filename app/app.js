@@ -135,7 +135,7 @@ function ubicEst(s){const c=state.data.ubicaciones?.estaciones||{};const k=norm(
 // sistemas meteorológicos tomados del resumen OFICIAL del SMN (pronóstico especial por cuencas 96 h, ya lo baja el Agente). Sólo informativo.
 const SISTEMAS_RX=[[/frente\s+fr[ií]o\s+(?:n[úu]m(?:ero)?\.?|no\.?|n\.?\s*[º°o])\s*(\d+)/gi,m=>'Frente Frío No. '+m[1]],[/frente\s+estacionario/gi,()=>'frente estacionario'],
  [/masa\s+de\s+aire\s+(polar|[áa]rtic[oa]|fr[ií]a)/gi,m=>'masa de aire '+m[1].toLowerCase()],[/evento\s+de\s+[«"]?norte/gi,()=>'evento de norte'],
- [/onda\s+tropical(?:\s+n[úu]m\.?\s*(\d+))?/gi,m=>'onda tropical'+(m[1]?' No. '+m[1]:'')],[/(hurac[áa]n|tormenta\s+tropical|depresi[óo]n\s+tropical)\s+([A-ZÁÉÍÓÚ][a-záéíóúñ]+)?/gi,m=>(m[1][0].toUpperCase()+m[1].slice(1).toLowerCase())+(m[2]?' '+m[2]:'')],
+ [/onda\s+tropical(?:\s+n[úu]m\.?\s*(\d+))?/gi,m=>'onda tropical'+(m[1]?' No. '+m[1]:'')],[/(hurac[áa]n|tormenta\s+tropical|depresi[óo]n\s+tropical)\s+([A-ZÁÉÍÓÚ][a-záéíóúñ]+)?/gi,m=>(m[1][0].toUpperCase()+m[1].slice(1).toLowerCase())+(m[2]&&/^[A-ZÁÉÍÓÚ]/.test(m[2])?' '+m[2]:'')],
  [/canal\s+de\s+baja\s+presi[óo]n/gi,()=>'canal de baja presión'],[/zona\s+de\s+baja\s+presi[óo]n|(?<!canal de )baja\s+presi[óo]n/gi,()=>'baja presión'],[/vaguada/gi,()=>'vaguada'],
  [/corriente\s+en\s+chorro/gi,()=>'corriente en chorro'],[/(?:ingreso|entrada|aporte)\s+de\s+humedad/gi,()=>'ingreso de humedad'],[/(?:inestabilidad|circulaci[óo]n)\s+atmosf[ée]rica/gi,()=>'inestabilidad atmosférica']];
 function sistemasSMN(p){const s=p?.smn96;const t=String(s?.resumen||'').replace(/\s+/g,' ').trim();if(!t)return null;const L=[];
