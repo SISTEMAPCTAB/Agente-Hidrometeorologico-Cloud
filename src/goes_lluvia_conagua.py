@@ -20,6 +20,12 @@ EST = {  # id GOES: (estación, bloque de lluvia, lat, lon, r contra CONAGUA)
     '1564323C': ('Balancán', 0, 17.756666, -91.53472, 0.967),
     '15F052C6': ('El Escalón (Amatán)', 9, 17.372778, -92.829445, 0.936),
     '15B28286': ('Ocotepec', 0, 17.225834, -93.15056, 0.867),
+    # 22-dic-2026 (Gilberto: «pre-validarlas con registro satelital»): sin CONAGUA en el mismo punto; escala 0.1 mm PRE-VALIDADA con IMERG y GSMaP
+    # (las dos coinciden con la de las 7 de control; r diario 0.53-0.92). Se marcan como pre-validadas; confirmación final con el FF14.
+    '1A53D226': ('Río de Janeiro', 1, 17.49762, -93.10284, None),
+    '1A54150C': ('Zacajitic', 0, 17.25292, -92.76335, None),
+    '1A542096': ('Mojostic', 1, 17.18561, -92.67385, None),
+    '159FE5E8': ('Chacamax', 0, 17.472221, -91.70333, None),
 }
 
 
@@ -74,7 +80,7 @@ def main():
         n24 = sum(1 for t in s if t > tu - timedelta(hours=24))
         out.append({'estacion': nom, 'id_goes': a, 'latitude': la, 'longitude': lo, 'hasta_utc': tu.strftime('%Y-%m-%dT%H:%M:%SZ'),
                     'lluvia_desde_08_mm': suma(ini08.astimezone(timezone.utc)), 'lluvia_24h_mm': suma(tu - timedelta(hours=24)) if n24 >= 122 else None,
-                    'lluvia_1h_mm': suma(tu - timedelta(hours=1)), 'r_vs_conagua': r})
+                    'lluvia_1h_mm': suma(tu - timedelta(hours=1)), 'r_vs_conagua': r, 'prevalidada_satelite': r is None})
     os.makedirs('data/goes_conagua', exist_ok=True)
     json.dump({'run_utc': ahora.strftime('%Y-%m-%dT%H:%M:%SZ'), 'inicio_ciclo_local': ini08.isoformat(),
                'fuente': 'NOAA GOES DCS · DADDS (estaciones de CONAGUA); 0.1 mm cada 10 min', 'estaciones': out},
