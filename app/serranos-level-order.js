@@ -1,6 +1,6 @@
 (() => {
   const ORDER=[
-    'oxolotan','tapijulapa','puyacatengo','teapa','san joaquin','pueblo nuevo','gaviotas','el muelle','porvenir'
+    'oxolotan','tapijulapa','puyacatengo','teapa','pueblo nuevo','san joaquin','gaviotas','el muelle','porvenir' // 22-dic-2026 (Gilberto): orden hidrológico; el Pichucalco se une en La Majahua, aguas abajo de Pueblo Nuevo
   ];
   const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
   const rank=name=>{const n=norm(name),i=ORDER.findIndex(x=>n===x||n.includes(x));return i<0?999:i};

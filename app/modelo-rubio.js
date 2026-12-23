@@ -41,6 +41,8 @@ async function show(auto){
  const enCal=e=>false,CAL='<td colspan="3" style="text-align:center;color:#6b7280;font-style:italic">En calibración</td>';
  // 30-nov-2026 (Gilberto): 'Río · estación · Gráfico': clic en el nombre abre la gráfica 0–72 h (serie central que exporta el modelo, V111gb).
  const SER=d.series||{},serDe=e=>{if(enCal(e))return null;const n=nrm(String(e.estacion).split('·').pop());for(const [k,v] of Object.entries(SER)){const kk=nrm(k);if(kk===n||n.startsWith(kk)||kk.startsWith(n)||(kk==='pichucalco'&&n==='san joaquin'))return v}return null};
+ // 22-dic-2026 (Gilberto): orden hidrológico (Mezcalapa, Sierra→Grijalva, Puxcatán–Tulijá, Usumacinta); app.js define ordenHidro.
+ if(typeof window.ordenHidro==='function')d.estaciones=window.ordenHidro(d.estaciones);
  window.__serMR=d.estaciones.map(e=>serDe(e));window.__nomMR=d.estaciones.map(e=>String(e.estacion));window.__calcMR=d.calculado_utc;
  const nomCel=(e,i)=>serDe(e)?'<a href="#" class="mr-graf" data-i="'+i+'" style="color:#1d4e89;text-decoration:underline" title="Ver gráfica 0–72 h">'+esc(e.estacion)+'</a> 📈':esc(e.estacion);
  const rows=d.estaciones.map((e,i)=>'<tr><td><b>'+nomCel(e,i)+'</b>'+(enCal(e)?'<br><small style="color:#6b7280">Pronóstico de menor confianza</small>':'')+'</td>'+ahora(e)+['h24','h36','h72'].map(k=>enCal(e)&&k!=='h24'&&!(k==='h36'&&/macuspana/i.test(String(e.estacion||'')))?CAL:'<td>'+m(e[k]?.nivel_m)+'</td><td>'+q(e[k]?.gasto_m3s)+'</td><td>'+sit(e[k]?.situacion)+'</td>').join('')+(conPico?'<td>'+(enCal(e)?'<i style="color:#6b7280">En calibración</i>':esc(e.pico||'—'))+'</td>':'')+'</tr>').join('');
