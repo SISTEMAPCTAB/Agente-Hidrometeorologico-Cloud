@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-23T05:47:02.946362-06:00",
+  "run_local": "2026-12-23T06:27:32.606359-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-22T18:00:00-06:00",
   "messages_scanned": 30,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 20,
-  "sources_updated": [],
+  "pdfs_skipped_duplicate_content": 19,
+  "sources_updated": [
+    "FUENTE2"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (30 correos)",
-  "max_uid_asunto": 69432,
-  "asuntos_locales_adicionales": 10,
+  "busqueda": "por asunto (31 correos)",
+  "max_uid_asunto": 69453,
+  "asuntos_locales_adicionales": 11,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69453",
+      "fecha": "2026-12-23T06:24",
+      "asunto": "​Se envía Boletín de Hidrometría y Climatología de 6 am",
+      "pdf": [
+        "Boletin del 23 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69432",
       "fecha": "2026-12-22T18:09",
@@ -206,14 +216,6 @@
       "asunto": "​Se envía Informe de Niveles de 12 hrs",
       "pdf": [
         "Niveles del 20 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69293",
-      "fecha": "2026-12-20T10:22",
-      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 20-12-2026 (10:30 horas)",
-      "pdf": [
-        "Reporte y Seguimiento Meteorológico 20-12-2026 (10_30 hrs).pdf"
       ]
     }
   ]
