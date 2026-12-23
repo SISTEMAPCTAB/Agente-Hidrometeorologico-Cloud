@@ -76,18 +76,22 @@ async function show(auto){
   return h}
  const mc=d.malecon,f2=v=>ok(v)?Number(v).toFixed(2)+' m':'s/d';
  const mcol={'Desbordamiento probable':'#9b1c1c','Riesgo de desbordamiento':'#b91c1c','Vigilar':'#a16207','Sin riesgo':'#15803d'}[mc?.estado]||'#666';
+ // 22-dic-2026 (Gilberto: «verifica que los desbordamientos estén justificados y actualizados»): el umbral NO es «10 cm bajo la corona» (7.76 msnm):
+ // es lo observado el 9-nov-2020 (Gaviotas 7.69 / El Muelle 7.59 m), cuando el agua quedó a ~10 cm de rebasar el punto MÁS BAJO del muro, la protección
+ // de la planta potabilizadora (RS 297, HEC-RAS del Dr. León; no se sobreelevó con los malecones). Antes pueden salirse bordos (Bordo Armenia, 2020).
+ const FUENTE_MALECON='Umbral del muro: el 9-nov-2020, con 7.69 m en Gaviotas y 7.59 m en El Muelle (SIH-CONAGUA), el agua quedó a unos 10 cm de rebasar el punto más bajo del muro, la protección de la planta potabilizadora (HEC-RAS del malecón del Dr. J. E. León Jiménez, UJAT); esa protección no se sobreelevó con los malecones. Antes del umbral pueden salirse tramos de bordos: el Bordo Armenia desbordó en un tramo en 2020 (semáforo de bordos y puntos bajos, abajo).';
  const mal=mc&&mc.estado?'<section class="panel wide" style="border-left:6px solid '+mcol+'"><h2>Malecón de Villahermosa · riesgo de desbordamiento</h2>'+
   '<p><b style="color:'+mcol+';font-size:1.1em">'+esc(mc.estado)+'</b>'+(fresh?'':' <span style="color:#b45309">(corrida desactualizada)</span>')+'</p>'+
-  '<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Nivel actual</th><th>Máximo 0–72 h (central)</th><th>Nivel alto probable</th><th>Umbral (10 cm bajo la corona)</th><th>Margen con nivel alto</th></tr></thead><tbody>'+
+  '<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Nivel actual</th><th>Máximo 0–72 h (central)</th><th>Nivel alto probable</th><th>Umbral del muro (obs. 9-nov-2020)</th><th>Margen con nivel alto</th></tr></thead><tbody>'+
   '<tr><td><b>Río Grijalva · Gaviotas</b></td><td>'+f2(mc.gaviotas?.actual_m)+'</td><td>'+f2(mc.gaviotas?.max72_central_m)+' <small>'+esc(mc.gaviotas?.hora_central||'')+'</small></td><td>'+f2(mc.gaviotas?.max72_alto_m)+'</td><td><b>'+f2(mc.umbral_gaviotas_m)+'</b></td><td>'+f2(mc.gaviotas?.margen_alto_m)+'</td></tr>'+
   '<tr><td><b>Río Grijalva · El Muelle</b></td><td>'+f2(mc.muelle?.actual_m)+'</td><td>'+f2(mc.muelle?.max72_central_m)+'</td><td>'+f2(mc.muelle?.max72_alto_m)+'</td><td><b>'+f2(mc.umbral_muelle_m)+'</b></td><td>'+f2(mc.muelle?.margen_alto_m)+'</td></tr>'+
-  '</tbody></table></div><p class="muted">'+esc(mc.criterio||'')+' '+esc(mc.fuente||'')+'</p>'+bordosHtml(mc)+'</section>':'';
+  '</tbody></table></div><p class="muted">'+esc(mc.criterio||'')+' '+FUENTE_MALECON+'</p>'+bordosHtml(mc)+'</section>':'';
  const viejo=fresh?'':'<section class="panel wide" style="border-left:6px solid #b45309;background:#fff7e6"><h2 style="color:#92400e;margin:0 0 4px">Pronóstico desactualizado'+((h=>h>=18||h<10)(+new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City',hour:'numeric',hour12:false}))?' <span style="font-weight:400;font-size:.85em">(En espera de los niveles de la mañana)</span>':'')+'</h2><p style="margin:0">La última corrida publicada es del <b>'+esc(fdate(d.calculado_utc))+'</b> (hace '+(Number.isFinite(age)?age.toFixed(0)+' h':'s/d')+'). Los niveles y avisos de abajo corresponden a esa corrida, no al momento actual; consulte los niveles observados en el Datos hidrometeorológicos.</p></section>';
  {const f=String(d.calculado_utc)+'|'+String(ob&&JSON.stringify(ob).length)+'|'+String(ob&&ob[0]&&ob[0].fecha_hora)+'|'+String(ec&&ec.intento_utc);if(auto&&f===mrFirma&&root.dataset.mr)return;mrFirma=f}
  /* 20-dic-2026 (Gilberto; V111jn del modelo): en algunos ríos el agua sale ANTES del NAMO. Nivel de desborde identificado y una línea cuando el nivel actual
     o el pronosticado (24/36/72 h o el pico) lo alcanza. Puxcatán 8.5 m (radar y recorrido de campo 17-dic), Tulijá 10.0 m (radar 2015-2025), Teapa 36.0 m. */
  const DESB=[{k:'Macuspana',n:'río Puxcatán (Macuspana)',u:8.5,namo:9.85,t:'derrama hacia las zonas de regulación'},
-  {k:'Salto de Agua',n:'río Tulijá (Salto de Agua)',u:10.0,namo:10.99,t:'empieza a desbordar entre Salto de Agua y la confluencia con el Puxcatán'},
+  {k:'Salto de Agua',n:'río Tulijá (Salto de Agua)',u:10.0,namo:10.99,t:'empieza a salirse entre Salto de Agua y la confluencia con el Puxcatán (radar 2015-2025); en el tramo hacia Tepetitán los primeros puntos bajos se desbordan desde ~13.5 m (INED, 2023; afectaciones oct-2024 y dic-2025)'},
   {k:'Teapa',n:'río Teapa',u:36.0,namo:37.71,t:'desborda en rancherías aun abajo del NAMO'}];
  const desbHTML=(()=>{try{const L=DESB.map(x=>{const e=(d.estaciones||[]).find(y=>String(y.estacion).includes(x.k));const o=Array.isArray(ob)?ob.find(z=>nrm(z.estacion)===nrm(x.k)):null;
    const v=[['ahora',Number(o?.ultimo_nivel)],['24 h',e?.h24?.nivel_m],['36 h',e?.h36?.nivel_m],['72 h',e?.h72?.nivel_m],['pico',(/^([\d.]+) m/.exec(e?.pico||'')||[])[1]]].map(([a,b])=>[a,Number(b)]).filter(([a,b])=>Number.isFinite(b)&&b>0);

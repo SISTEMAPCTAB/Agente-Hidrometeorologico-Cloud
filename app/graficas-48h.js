@@ -58,10 +58,11 @@
     return rows.map(r=>{
       const p=tabascoParts(r._t),dayChanged=p.day!==priorDay;
       priorDay=p.day;
-      const mes=MESES_V[Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',month:'numeric'}).format(r._t))-1]||'';const fecha=dayChanged?`<text x="${x(r._t)}" y="${H-12}" text-anchor="middle" font-size="10" font-weight="700" fill="#444">${p.day} ${mes}</text>`:'';
-      return `<line x1="${x(r._t)}" y1="${H-B}" x2="${x(r._t)}" y2="${H-B+5}" stroke="#777"/><text x="${x(r._t)}" y="${H-26}" text-anchor="middle" font-size="10" fill="#666">${p.hour}h</text>${fecha}`;
+      const mes=MESES_V[Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',month:'numeric'}).format(r._t))-1]||'';const fecha=dayChanged?`<text x="${x(r._t)}" y="${H-12}" text-anchor="middle" font-size="10" font-weight="700" fill="#4b5563">${p.day} ${mes}</text>`:'';
+      return `<line x1="${x(r._t)}" y1="${H-B}" x2="${x(r._t)}" y2="${H-B+5}" stroke="#cbd5e1"/><text x="${x(r._t)}" y="${H-26}" text-anchor="middle" font-size="10" fill="#6b7280">${p.hour}h</text>${fecha}`;
     }).join('');
   }
+  // 22-dic-2026 (Gilberto): mismo estilo visual que las gráficas del modelo (svgMR): rejilla tenue, línea oscura, NAMO/NAME punteados a la derecha.
   function svgFor(name){
     const rows=stationRows(name);if(rows.length<2)return '';
     const latest=rows[rows.length-1];
@@ -78,19 +79,20 @@
     let ref='';
     function refLine(v,label,dash){
       if(v===null)return '';
-      if(v>=yMin&&v<=yMax){const yy=y(v);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#1f4f8f" stroke-width="2" stroke-dasharray="${dash}"/><text x="${L+6}" y="${yy-5}" font-size="12" font-weight="700" fill="#1f4f8f">${label} ${v.toFixed(2)} m</text>`}
-      const yy=T+12;return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#1f4f8f" stroke-width="2" stroke-dasharray="${dash}"/><text x="${L+6}" y="${yy-5}" font-size="11" font-weight="700" fill="#1f4f8f">${label} ${v.toFixed(2)} m · fuera de escala</text>`
+      const c=label==='NAME'?'#c53030':'#b7791f';
+      if(v>=yMin&&v<=yMax){const yy=y(v);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="${c}" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${W-R-4}" y="${yy-5}" text-anchor="end" font-size="11" font-weight="700" fill="${c}">${label} ${v.toFixed(2)} m</text>`}
+      const yy=T+12;return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="${c}" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${W-R-4}" y="${yy-5}" text-anchor="end" font-size="11" font-weight="700" fill="${c}">${label} ${v.toFixed(2)} m · fuera de escala</text>`
     }
     ref+=refLine(namo,'NAMO','8 5');
     if(nameRef!==null&&nameRef!==namo)ref+=refLine(nameRef,'NAME','2 5');
-    const grid=[0,.25,.5,.75,1].map(p=>{const yy=T+p*ph,val=yMax-p*(yMax-yMin);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#ddd" stroke-width="1"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#666">${val.toFixed(2)}</text>`}).join('');
-    const dots=rows.map(r=>`<circle cx="${x(r._t)}" cy="${y(Number(r.nivel))}" r="3.6" fill="#1f77b4"/>`).join('');
+    const grid=[0,.25,.5,.75,1].map(p=>{const yy=T+p*ph,val=yMax-p*(yMax-yMin);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#d9e2ea" stroke-width="1"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#4b5563">${val.toFixed(2)}</text>`}).join('');
+    const dots=rows.map(r=>`<circle cx="${x(r._t)}" cy="${y(Number(r.nivel))}" r="2.6" fill="#1f2937"><title>${Number(r.nivel).toFixed(2)} m</title></circle>`).join('');
     const labels=axisLabels(rows,x,H,B);
     const fmt=d=>d.toLocaleString('es-MX',{timeZone:'America/Mexico_City',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     const delta=Number(rows[rows.length-1].nivel)-Number(rows[0].nivel);
     const staleHours=(Date.now()-latest._t.getTime())/3600000;
     const stale=staleHours>12?` · último dato ${fmt(latest._t)}`:'';
-    return `<div class="hydro48-card"><div class="hydro48-head"><div><strong>${esc(latest.estacion)}</strong><span>${esc(rioV(latest))}</span></div><button type="button" class="copy-btn copy-graph" aria-label="Copiar gráfica de ${esc(latest.estacion)}">Copiar</button></div><div class="hydro48-scroll"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de nivel de ${esc(latest.estacion)} en las últimas 96 horas">${grid}<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#777"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#777"/>${ref}<polyline fill="none" stroke="#1f77b4" stroke-width="3" points="${pts}"/>${dots}${labels}</svg></div><div class="hydro48-foot"><b>${Number(latest.nivel).toFixed(2)} m</b> · Δ96 h ${delta>=0?'+':''}${delta.toFixed(2)} m${stale}</div></div>`;
+    return `<div class="hydro48-card"><div class="hydro48-head"><div><strong>${esc(latest.estacion)}</strong><span>${esc(rioV(latest))}</span></div><button type="button" class="copy-btn copy-graph" aria-label="Copiar gráfica de ${esc(latest.estacion)}">Copiar</button></div><div class="hydro48-scroll"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de nivel de ${esc(latest.estacion)} en las últimas 96 horas">${grid}<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#d9e2ea"/>${ref}<polyline fill="none" stroke="#1f2937" stroke-width="2.4" points="${pts}"/><text x="14" y="${T+ph/2}" font-size="11" fill="#4b5563" transform="rotate(-90 14 ${T+ph/2})" text-anchor="middle">Nivel (m)</text>${dots}${labels}</svg></div><div class="hydro48-foot"><b>${Number(latest.nivel).toFixed(2)} m</b> · Δ96 h ${delta>=0?'+':''}${delta.toFixed(2)} m${stale}</div></div>`;
   }
   function injectStyles(){if(document.getElementById('hydro48Style'))return;const s=document.createElement('style');s.id='hydro48Style';s.textContent='.hydro48-panel{border-top:4px solid #5b86c9}.hydro48-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.hydro48-card{border:1px solid #e2ded8;border-radius:14px;padding:10px;background:#fff;min-width:0}.hydro48-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}.hydro48-head>div{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex:1}.hydro48-head strong{color:#1a447c}.hydro48-head span,.hydro48-foot{font-size:11px;color:#666}.hydro48-scroll,.graph-zoom-scroll{display:block;width:100%;max-width:100%;overflow-x:scroll!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain}.hydro48-scroll>svg,.graph-zoom-scroll>svg{display:block;max-width:none!important;min-width:max-content}.hydro48-card svg{display:block;max-width:none;background:#fff}.hydro48-foot{padding:4px 2px 0}.hydro48-foot b{color:#2d2d2d}.copy-btn,.zoom-btn{border:1px solid #c9c1b7;background:#fff;border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;cursor:pointer;color:#555;white-space:nowrap}.copy-btn:active,.zoom-btn:active{transform:translateY(1px)}.copy-table-bar{display:flex;justify-content:flex-end;margin:0 0 6px}.graph-zoom-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:4px 0 6px}.zoom-label{min-width:44px;text-align:center;font-size:11px;color:#666;font-variant-numeric:tabular-nums}.hydro-figure img{display:none!important}.hydro-figure{display:none!important}@media(max-width:760px){.hydro48-grid{grid-template-columns:1fr}.graph-zoom-bar{justify-content:flex-start;overflow-x:auto}}';document.head.appendChild(s)}
   function tableText(table){return [...table.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim()).join('\t')).join('\n')}

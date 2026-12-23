@@ -4,6 +4,8 @@
     ['CONAGUA · Organismo de Cuenca Frontera Sur','Boletín hidrométrico, climatológico y de presas; informe horario de niveles; Palizada y Candelaria.','https://www.gob.mx/conagua'],
     ['CONAGUA · Sistema de Información Hidrológica (SIH)','Precipitación acumulada en 24 h y malla diaria de lluvia por cuenca.','https://sih.conagua.gob.mx/'],
     ['INED, Especialista en Soluciones Hidráulicas · M. A. Eloy Aróstico Galán','Levantamiento topográfico (758 secciones) y modelo hidráulico HEC-RAS del río Tulijá aguas abajo de Salto de Agua (2023), con los que el modelo estima cuánto gasto aguanta el cauce antes de desbordarse.',''],
+    ['NOAA · GOES DCS (DADDS)','Mensajes satelitales de estaciones automáticas de CONAGUA (lluvia cada 10 min y nivel), también de noche cuando el boletín no reporta; calibrados contra el boletín y la lluvia diaria de CONAGUA. Lectura informativa sin validar.','https://dcs1.noaa.gov/'],
+    ['NASA · GPM IMERG y JAXA · GSMaP (vía Google Earth Engine)','Lluvia satelital usada sólo para pre-validar la escala de estaciones GOES sin reporte de CONAGUA en el mismo punto.','https://gpm.nasa.gov/data/imerg'],
     ['CONAGUA · Organismo de Cuenca Golfo Centro','Informe matutino de niveles de Coatzacoalcos–Tonalá (San José del Carmen).','https://www.gob.mx/conagua'],
     ['INSIVUMEH, Guatemala','Boletín hidrológico de niveles y caudales (BHVGM) y saturación de suelos de las cuencas altas que drenan hacia México.','https://insivumeh.gob.gt/hidrologia-aplicada-sub-menu/'],
     ['WeatherLink (Davis Instruments)','Estaciones meteorológicas automáticas; la App conserva fuente, hora y calidad del dato.','https://www.weatherlink.com/'],
