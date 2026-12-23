@@ -131,6 +131,13 @@ jobs:
           # Si falla, no se detiene la publicación de WeatherLink: se conserva el resumen anterior.
           python src/temperature_summary.py || { echo "Aviso: falló el resumen térmico; se conserva el anterior."; git checkout -- data/weatherlink/temperature_state.json data/weatherlink/temperature_summary.json; }
 
+      - name: Lluvia GOES de CONAGUA para las isoyetas (22-dic-2026)
+        if: steps.freshness.outputs.stale == 'true'
+        shell: bash
+        run: |
+          # Si falla, se conserva el archivo anterior y no se detiene WeatherLink.
+          python3 src/goes_lluvia_conagua.py || { echo "Aviso: falló la lluvia GOES; se conserva la anterior."; git checkout -- data/goes_conagua/lluvia.json 2>/dev/null || true; }
+
       - name: Publicar sólo productos WeatherLink vigentes
         if: steps.freshness.outputs.stale == 'true'
         shell: bash
@@ -152,6 +159,8 @@ jobs:
           # 13-nov-2026: máximas del día anterior (las crea temperature_summary.py al cambiar de día; las lee el modelo)
           [ -f data/weatherlink/temperature_summary_ayer.json ] && PRODUCTOS+=(data/weatherlink/temperature_summary_ayer.json)
           [ -d data/weatherlink/temperatura_maxima ] && PRODUCTOS+=(data/weatherlink/temperatura_maxima)
+          # 22-dic-2026: lluvia GOES de CONAGUA (isoyetas del Mapa situacional)
+          [ -f data/goes_conagua/lluvia.json ] && PRODUCTOS+=(data/goes_conagua/lluvia.json)
 
           if [ "${{ steps.collect.outputs.extra_ok }}" != "true" ]; then
             PRODUCTOS_FILTRADOS=()
