@@ -34,6 +34,10 @@ def v6(c):
 
 
 def bloque(ext, i):
+    # 23-dic-2026: también se aceptan mensajes con aviso de paridad («?»); el bloque sólo cuenta si sus 36 caracteres son válidos (? a DEL)
+    # y vienen ANTES de la basura que a veces trae el final del mensaje.
+    if any(not (63 <= ord(ch) <= 127) for ch in ext[4 + 36 * i:4 + 36 * i + 36]):
+        return None
     cuerpo = ext[4:]
     vals = []
     for k in range(0, len(cuerpo) - len(cuerpo) % 3, 3):
@@ -47,14 +51,21 @@ def bloque(ext, i):
 def main():
     ahora = datetime.now(timezone.utc)
     desde = ahora - timedelta(hours=28)
-    q = [('platforms', a) for a in EST] + [('timeFrom', desde.strftime('%Y-%m-%dT%H:%M:%S.000Z')),
-                                           ('timeTo', ahora.strftime('%Y-%m-%dT%H:%M:%S.000Z')), ('pageSize', 500), ('sortField', 'time'), ('asc', 'true')]
-    d = json.load(urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(q),
-                                         headers={'User-Agent': 'Mozilla/5.0 (Agente Hidrometeorologico)', 'Accept': 'application/json'}), timeout=90))
+    # 23-dic-2026: una consulta POR plataforma, de la más reciente a la más vieja. Con las 11 juntas pasaban de 500 mensajes en 28 h y, en
+    # orden ascendente, la página traía sólo los más viejos: ninguna estación quedaba «reciente» y el archivo salía vacío (desde 22-dic 20:00).
+    datos = []
+    for a in EST:
+        q = [('platforms', a), ('timeFrom', desde.strftime('%Y-%m-%dT%H:%M:%S.000Z')), ('timeTo', ahora.strftime('%Y-%m-%dT%H:%M:%S.000Z')),
+             ('pageSize', 500), ('sortField', 'time'), ('asc', 'false')]
+        try:
+            datos += json.load(urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(q),
+                               headers={'User-Agent': 'Mozilla/5.0 (Agente Hidrometeorologico)', 'Accept': 'application/json'}), timeout=60)).get('data') or []
+        except Exception as e:
+            print(a, 'sin respuesta:', type(e).__name__)
     m10 = {a: {} for a in EST}
-    for r in d.get('data') or []:
+    for r in sorted(datos, key=lambda x: x.get('time') or ''):
         a, ext = r.get('address'), r.get('externalData') or ''
-        if a not in EST or r.get('infoCd') != 'G' or not ext.startswith(('b', '`')) or ext[2:3] != '1':
+        if a not in EST or r.get('infoCd') not in ('G', '?') or not ext.startswith(('b', '`')) or ext[2:3] != '1':
             continue
         bl = bloque(ext, EST[a][1])
         if not bl:
@@ -116,14 +127,14 @@ def oficiales(desde):
 def niveles(ahora):
     desde = ahora - timedelta(hours=72)
     q = [('platforms', a) for a in NIV] + [('timeFrom', desde.strftime('%Y-%m-%dT%H:%M:%S.000Z')),
-                                           ('timeTo', ahora.strftime('%Y-%m-%dT%H:%M:%S.000Z')), ('pageSize', 500), ('sortField', 'time'), ('asc', 'true')]
+                                           ('timeTo', ahora.strftime('%Y-%m-%dT%H:%M:%S.000Z')), ('pageSize', 500), ('sortField', 'time'), ('asc', 'false')]
     d = json.load(urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(q),
                                          headers={'User-Agent': 'Mozilla/5.0 (Agente Hidrometeorologico)', 'Accept': 'application/json'}), timeout=90))
     m10 = {a: {} for a in NIV}
     tx = {}
     for r in d.get('data') or []:
         a, ext = r.get('address'), r.get('externalData') or ''
-        if a not in NIV or r.get('infoCd') != 'G' or not ext.startswith(('b', '`')) or ext[2:3] != '1':
+        if a not in NIV or r.get('infoCd') not in ('G', '?') or not ext.startswith(('b', '`')) or ext[2:3] != '1':
             continue
         bl = bloque(ext, NIV[a][2])
         if not bl:
