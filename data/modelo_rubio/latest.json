@@ -1,8 +1,8 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia · pronóstico experimental 0–72 h",
- "version": "V111ko",
- "calculado_utc": "2026-12-23T20:15:30.819Z",
- "lectura": "Lectura 23/12, 14:15",
+ "version": "V111kq",
+ "calculado_utc": "2026-12-23T20:47:46.084Z",
+ "lectura": "Lectura 23/12, 14:47",
  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-12-23 06 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2026-12-23; respaldo ensamble SMN / NOAA",
  "estaciones": [
   {
@@ -222,21 +222,21 @@
   {
    "estacion": "Río Tulijá · Salto de Agua",
    "h24": {
-    "nivel_m": 4.92,
-    "gasto_m3s": 215.2,
+    "nivel_m": 4.91,
+    "gasto_m3s": 213.2,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 6.23,
-    "gasto_m3s": 502,
+    "nivel_m": 6.18,
+    "gasto_m3s": 488.1,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 6.99,
-    "gasto_m3s": 424.2,
+    "nivel_m": 6.89,
+    "gasto_m3s": 411.9,
     "situacion": "Normal"
    },
-   "pico": "7.01 m · 460 m³/s 26/12, 06:00"
+   "pico": "6.91 m · 451 m³/s 26/12, 05:00"
   },
   {
    "estacion": "Río Puxcatán · Macuspana",
@@ -630,53 +630,53 @@
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 0.3,
-   "Teapa": 0.3,
-   "San Joaquín": 0.3,
-   "Puyacatengo": 0.3,
-   "Pueblo Nuevo": 0.3
+   "Tapijulapa": 0.8,
+   "Teapa": 0.8,
+   "San Joaquín": 0.8,
+   "Puyacatengo": 0.8,
+   "Pueblo Nuevo": 0.8
   },
-  "edad_max_h": 0.3,
+  "edad_max_h": 0.8,
   "sin_lectura": [],
   "heredadas": [],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 0.3,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 0.3,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 0.3,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 3.7
+    "gasto_h": 4.2
    },
    "González": {
-    "nivel_h": 0.3,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 3.7
+    "gasto_h": 4.2
    },
    "Boca del Cerro": {
-    "nivel_h": 0.3,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 3.7
+    "gasto_h": 4.2
    },
    "Salto de Agua": {
-    "nivel_h": 0.3,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 3.7
+    "gasto_h": 4.2
    },
    "Macuspana": {
-    "nivel_h": 0.3,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 3.7
+    "gasto_h": 4.2
    }
   },
-  "version_codigo": "V111ko",
+  "version_codigo": "V111kq",
   "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-12-23 06 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2026-12-23; respaldo ensamble SMN / NOAA",
   "lluvia_de_respaldo": false,
   "apta": true,
@@ -1509,107 +1509,107 @@
     ],
     [
      22,
-     4.76
+     4.75
     ],
     [
      24,
-     4.92
+     4.91
     ],
     [
      26,
-     5.16
+     5.14
     ],
     [
      28,
-     5.43
+     5.4
     ],
     [
      30,
-     5.72
+     5.68
     ],
     [
      32,
-     5.94
+     5.89
     ],
     [
      34,
-     6.1
+     6.05
     ],
     [
      36,
-     6.23
+     6.18
     ],
     [
      38,
-     6.38
+     6.32
     ],
     [
      40,
-     6.52
+     6.46
     ],
     [
      42,
-     6.65
+     6.58
     ],
     [
      44,
-     6.74
+     6.67
     ],
     [
      46,
-     6.82
+     6.74
     ],
     [
      48,
-     6.88
+     6.8
     ],
     [
      50,
-     6.91
+     6.83
     ],
     [
      52,
-     6.94
+     6.86
     ],
     [
      54,
-     6.96
+     6.88
     ],
     [
      56,
-     6.98
+     6.89
     ],
     [
      58,
-     6.99
+     6.9
     ],
     [
      60,
-     7
+     6.91
     ],
     [
      62,
-     7.01
+     6.91
     ],
     [
      64,
-     7.01
+     6.91
     ],
     [
      66,
-     7.01
+     6.91
     ],
     [
      68,
-     7
+     6.9
     ],
     [
      70,
-     7
+     6.9
     ],
     [
      72,
-     6.99
+     6.89
     ]
    ],
    "floodhub": [
@@ -1651,11 +1651,11 @@
     ],
     [
      18,
-     4.82
+     4.83
     ],
     [
      20,
-     4.84
+     4.85
     ],
     [
      22,
@@ -1663,15 +1663,15 @@
     ],
     [
      24,
-     4.87
+     4.88
     ],
     [
      26,
-     4.89
+     4.9
     ],
     [
      28,
-     4.92
+     4.93
     ],
     [
      30,
@@ -1687,7 +1687,7 @@
     ],
     [
      36,
-     5.0
+     5.01
     ],
     [
      38,
@@ -1695,71 +1695,71 @@
     ],
     [
      40,
-     5.04
+     5.05
     ],
     [
      42,
-     5.07
+     5.08
     ],
     [
      44,
-     5.1
+     5.11
     ],
     [
      46,
-     5.14
+     5.15
     ],
     [
      48,
-     5.19
+     5.2
     ],
     [
      50,
-     5.24
+     5.25
     ],
     [
      52,
-     5.28
+     5.29
     ],
     [
      54,
-     5.32
+     5.33
     ],
     [
      56,
-     5.35
+     5.36
     ],
     [
      58,
-     5.39
+     5.4
     ],
     [
      60,
-     5.43
+     5.45
     ],
     [
      62,
-     5.48
+     5.49
     ],
     [
      64,
-     5.51
+     5.52
     ],
     [
      66,
-     5.54
+     5.55
     ],
     [
      68,
-     5.56
+     5.57
     ],
     [
      70,
-     5.59
+     5.6
     ],
     [
      72,
-     5.62
+     5.63
     ]
    ],
    "floodhub_emision_utc": "2026-12-23T17:47"
@@ -3788,8 +3788,8 @@
   "aplicado": true,
   "salto_fisico_cambio_m": [
    -0.35,
-   1.61,
-   2.04
+   1.25,
+   1.57
   ],
   "salto_usa_fisico": {},
   "macuspana_correccion_m": {
@@ -3815,22 +3815,22 @@
    }
   },
   "floodhub_nivel": {
-   "Salto de Agua": 4.87,
-   "Macuspana": 8.68,
-   "Tapijulapa": 16.81,
-   "Teapa": 34.56,
-   "San Joaquín": 21.31,
-   "Pueblo Nuevo": 5.54
+   "Salto de Agua": 4.88,
+   "Macuspana": 8.71,
+   "Tapijulapa": 16.84,
+   "Teapa": 34.58,
+   "San Joaquín": 21.33,
+   "Pueblo Nuevo": 5.55
   },
   "sombra_tulija_capacidad_v111kj": {
-   "corrida": "2026-12-23T20:15:30.819Z",
+   "corrida": "2026-12-23T20:47:46.084Z",
    "h0": 4.86,
    "clase_h0": null,
-   "h24": 4.92,
+   "h24": 4.91,
    "clase_h24": null,
-   "h36": 6.23,
+   "h36": 6.18,
    "clase_h36": null,
-   "h72": 6.99,
+   "h72": 6.89,
    "clase_h72": null
   }
  }
