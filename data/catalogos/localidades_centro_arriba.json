@@ -1,21 +1,9 @@
 {
- "version": "V111ky-3",
+ "version": "V111ky-4",
  "radar": "2026-12-23",
  "radar_anterior": "2026-12-17",
  "fuentes": "Modelo AMH-TAB (V111bj, V111ky); radar Copernicus Sentinel-1 (ESA); localidades INEGI, Censo 2020. Sin el Carrizal (no da problemas aquí) ni Parrilla (sólo bordes con niveles extremos como 2007).",
  "localidades": [
-  {
-   "cve": "270040173",
-   "n": "Torno Largo 3ra. Sección (Sabanilla)",
-   "pob": 612,
-   "lat": 17.89871,
-   "lon": -92.88134,
-   "sector": "La Sierra–Los Zapotes",
-   "gaviotas_desde_m": 3.75,
-   "entorno_desde_m": 5.25,
-   "agua_hoy_500m_pct": 2,
-   "agua_antes_500m_pct": 4
-  },
   {
    "cve": "270040110",
    "n": "Coronel Traconis 1ra. Sección (La Isla)",
@@ -23,8 +11,8 @@
    "lat": 17.95022,
    "lon": -92.83729,
    "sector": "La Sierra–Los Zapotes",
-   "gaviotas_desde_m": 4.0,
-   "entorno_desde_m": 4.0,
+   "gaviotas_desde_m": 4.5,
+   "entorno_desde_m": 5.5,
    "agua_hoy_500m_pct": 13,
    "agua_antes_500m_pct": 10
   },
@@ -35,9 +23,21 @@
    "lat": 17.89402,
    "lon": -92.88288,
    "sector": "La Sierra–Los Zapotes",
-   "gaviotas_desde_m": 6.5,
-   "entorno_desde_m": 6.5,
+   "gaviotas_desde_m": 6.75,
+   "entorno_desde_m": 6.75,
    "agua_hoy_500m_pct": 3,
+   "agua_antes_500m_pct": 4
+  },
+  {
+   "cve": "270040303",
+   "n": "Miraflores 2da. Sección (Zapotillo)",
+   "pob": 24,
+   "lat": 17.89356,
+   "lon": -92.77822,
+   "sector": "La Sierra–Los Zapotes",
+   "gaviotas_desde_m": 7.0,
+   "entorno_desde_m": 4.75,
+   "agua_hoy_500m_pct": 5,
    "agua_antes_500m_pct": 4
   },
   {
@@ -47,22 +47,10 @@
    "lat": 17.94293,
    "lon": -92.87568,
    "sector": "La Sierra–Los Zapotes",
-   "gaviotas_desde_m": 6.5,
-   "entorno_desde_m": 4.5,
+   "gaviotas_desde_m": 7.0,
+   "entorno_desde_m": 4.75,
    "agua_hoy_500m_pct": 0,
    "agua_antes_500m_pct": 0
-  },
-  {
-   "cve": "270040303",
-   "n": "Miraflores 2da. Sección (Zapotillo)",
-   "pob": 24,
-   "lat": 17.89356,
-   "lon": -92.77822,
-   "sector": "La Sierra–Los Zapotes",
-   "gaviotas_desde_m": 6.75,
-   "entorno_desde_m": 4.5,
-   "agua_hoy_500m_pct": 5,
-   "agua_antes_500m_pct": 4
   },
   {
    "cve": "270040297",
@@ -72,33 +60,9 @@
    "lon": -92.83349,
    "sector": "La Sierra–Los Zapotes",
    "gaviotas_desde_m": null,
-   "entorno_desde_m": 4.0,
+   "entorno_desde_m": 4.5,
    "agua_hoy_500m_pct": 15,
    "agua_antes_500m_pct": 16
-  },
-  {
-   "cve": "270040310",
-   "n": "Los Patos",
-   "pob": 8,
-   "lat": 17.85746,
-   "lon": -92.93981,
-   "sector": "Viejo Mezcalapa",
-   "gaviotas_desde_m": 5.5,
-   "entorno_desde_m": 5.5,
-   "agua_hoy_500m_pct": 4,
-   "agua_antes_500m_pct": 4
-  },
-  {
-   "cve": "270040259",
-   "n": "La Providencia (La Majahua)",
-   "pob": 144,
-   "lat": 17.95166,
-   "lon": -92.91535,
-   "sector": "Viejo Mezcalapa",
-   "gaviotas_desde_m": 6.5,
-   "entorno_desde_m": 4.75,
-   "agua_hoy_500m_pct": 11,
-   "agua_antes_500m_pct": 12
   },
   {
    "cve": "270040114",
@@ -107,7 +71,7 @@
    "lat": 17.91973,
    "lon": -92.96552,
    "sector": "Viejo Mezcalapa",
-   "gaviotas_desde_m": 6.5,
+   "gaviotas_desde_m": 7.5,
    "entorno_desde_m": 4.25,
    "agua_hoy_500m_pct": 2,
    "agua_antes_500m_pct": 2
@@ -120,7 +84,7 @@
    "lon": -92.95116,
    "sector": "Viejo Mezcalapa",
    "gaviotas_desde_m": null,
-   "entorno_desde_m": 3.25,
+   "entorno_desde_m": 4.0,
    "agua_hoy_500m_pct": 14,
    "agua_antes_500m_pct": 17
   },
@@ -132,9 +96,21 @@
    "lon": -93.01406,
    "sector": "Viejo Mezcalapa",
    "gaviotas_desde_m": null,
-   "entorno_desde_m": 4.5,
+   "entorno_desde_m": 5.25,
    "agua_hoy_500m_pct": 13,
    "agua_antes_500m_pct": 16
+  },
+  {
+   "cve": "270040259",
+   "n": "La Providencia (La Majahua)",
+   "pob": 144,
+   "lat": 17.95166,
+   "lon": -92.91535,
+   "sector": "Viejo Mezcalapa",
+   "gaviotas_desde_m": null,
+   "entorno_desde_m": 5.25,
+   "agua_hoy_500m_pct": 11,
+   "agua_antes_500m_pct": 12
   }
  ]
 }
