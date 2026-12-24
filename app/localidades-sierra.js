@@ -20,8 +20,8 @@ async function poner(){
   else{const L=C.localidades.filter(x=>act.some(r=>x.rio===r.nom));
    s.innerHTML=`<h2>Localidades de la Sierra que se afectaron en el Frente Frío 11 · ${act.map(r=>esc(r.nom)).join(' y ')}</h2>`+
     `<p><b>Referencia de un evento pasado, no pronóstico de afectación.</b> ${linea}.</p>`+
-    `<div class="table-wrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Localidad o sitio</th><th>Río</th><th>Reportes</th><th>En el Programa Especial 2026</th><th>Mapa</th></tr></thead><tbody>`+
-    L.map(x=>`<tr><td>${esc(x.localidad)}</td><td>${esc(x.rio)}</td><td>${x.reportes}</td><td>${x.en_programa_especial_2026?'sí':'<b>no</b>'}</td><td><a href="https://www.openstreetmap.org/?mlat=${x.lat}&mlon=${x.lon}#map=15/${x.lat}/${x.lon}" target="_blank" rel="noopener">ver</a></td></tr>`).join('')+
+    `<div class="table-wrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Localidad o sitio</th><th>Río</th><th>Reportes</th><th>Mapa</th></tr></thead><tbody>`+
+    L.map(x=>`<tr><td>${esc(x.localidad)}</td><td>${esc(x.rio)}</td><td>${x.reportes}</td><td><a href="https://www.openstreetmap.org/?mlat=${x.lat}&mlon=${x.lon}#map=15/${x.lat}/${x.lon}" target="_blank" rel="noopener">ver</a></td></tr>`).join('')+
     `</tbody></table></div><p class="muted">${esc(C.evento)}. Fuente: ${esc(C.fuente)}. En la Sierra la creciente sube y baja en horas: el agua en el río Teapa entra sobre todo por vados que cruzan la carretera.</p>`}
   root.appendChild(s)}finally{ocupado=false}}
 document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('content');if(c)new MutationObserver(()=>{if(document.getElementById('zonas-root')&&!document.getElementById('locSierraFF11'))poner()}).observe(c,{childList:true,subtree:true})});
