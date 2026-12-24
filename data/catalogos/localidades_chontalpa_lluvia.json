@@ -1,0 +1,796 @@
+{
+ "version": "2026-12-23",
+ "uso": "Localidades de la Chontalpa, Huimanguillo y el bajo Tonalá con agua en la envolvente de 2020 (radar Sentinel-1 + Copernicus EMS, sin el agua media) en >= 5 % de la localidad, con las estaciones de lluvia a 30 km o menos. Se muestran según la lluvia observada desde las 08:00 y en 24 h (aviso 50, 75, 150 y 250 mm).",
+ "fuentes": "Envolvente 2020: Copernicus Sentinel-1 (ESA) y Copernicus EMS EMSR479; localidades: INEGI, Censo 2020; lluvia: CONAGUA (reporte horario) y estaciones WeatherLink.",
+ "umbrales_mm": [
+  50,
+  75,
+  150,
+  250
+ ],
+ "localidades": [
+  {
+   "cve": "270050049",
+   "n": "Oriente 3ra. Sección",
+   "mun": "Comalcalco",
+   "pob": 1609,
+   "lat": 18.21473,
+   "lon": -93.2089,
+   "agua2020_pct": 14,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 22.3
+    },
+    {
+     "tipo": "C",
+     "clave": "samaria",
+     "nombre": "Samaria",
+     "km": 25.2
+    }
+   ]
+  },
+  {
+   "cve": "270050009",
+   "n": "Arroyo Hondo 3ra. Sección",
+   "mun": "Comalcalco",
+   "pob": 1553,
+   "lat": 18.2104,
+   "lon": -93.41901,
+   "agua2020_pct": 15,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 19.4
+    },
+    {
+     "tipo": "C",
+     "clave": "samaria",
+     "nombre": "Samaria",
+     "km": 28.1
+    },
+    {
+     "tipo": "W",
+     "clave": "Impulsora",
+     "nombre": "Impulsora",
+     "km": 29.2
+    }
+   ]
+  },
+  {
+   "cve": "270050074",
+   "n": "Carlos Greene 3ra. Sección",
+   "mun": "Comalcalco",
+   "pob": 1480,
+   "lat": 18.24094,
+   "lon": -93.4557,
+   "agua2020_pct": 5,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 19.6
+    }
+   ]
+  },
+  {
+   "cve": "270050056",
+   "n": "Lázaro Cárdenas 3ra. Sección",
+   "mun": "Comalcalco",
+   "pob": 1164,
+   "lat": 18.32396,
+   "lon": -93.41742,
+   "agua2020_pct": 5,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 27.4
+    },
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 29.6
+    }
+   ]
+  },
+  {
+   "cve": "270050038",
+   "n": "José María Pino Suárez 3ra. Sección (Corinto)",
+   "mun": "Comalcalco",
+   "pob": 819,
+   "lat": 18.40828,
+   "lon": -93.39078,
+   "agua2020_pct": 26,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 22.7
+    }
+   ]
+  },
+  {
+   "cve": "270020040",
+   "n": "El Golpe",
+   "mun": "Cárdenas",
+   "pob": 716,
+   "lat": 18.328,
+   "lon": -93.5313,
+   "agua2020_pct": 5,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 26.5
+    }
+   ]
+  },
+  {
+   "cve": "270140030",
+   "n": "La Unión 3ra. Sección",
+   "mun": "Paraíso",
+   "pob": 632,
+   "lat": 18.42483,
+   "lon": -93.38745,
+   "agua2020_pct": 14,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 22.4
+    }
+   ]
+  },
+  {
+   "cve": "270020219",
+   "n": "Congregación Reyes Heroles",
+   "mun": "Cárdenas",
+   "pob": 541,
+   "lat": 18.18828,
+   "lon": -93.71382,
+   "agua2020_pct": 14,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 20.1
+    },
+    {
+     "tipo": "W",
+     "clave": "Impulsora",
+     "nombre": "Impulsora",
+     "km": 24.8
+    },
+    {
+     "tipo": "W",
+     "clave": "PASO LA MINA",
+     "nombre": "PASO LA MINA",
+     "km": 25.9
+    }
+   ]
+  },
+  {
+   "cve": "270020041",
+   "n": "El Mingo",
+   "mun": "Cárdenas",
+   "pob": 444,
+   "lat": 18.34061,
+   "lon": -93.54264,
+   "agua2020_pct": 8,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 27.8
+    }
+   ]
+  },
+  {
+   "cve": "270080312",
+   "n": "La Ceiba 1ra. Sección (Ruiz Cortínes)",
+   "mun": "Huimanguillo",
+   "pob": 265,
+   "lat": 18.03363,
+   "lon": -94.06656,
+   "agua2020_pct": 15,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 20.3
+    },
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 29.6
+    }
+   ]
+  },
+  {
+   "cve": "270020135",
+   "n": "El Chocho (Boca del Río)",
+   "mun": "Cárdenas",
+   "pob": 154,
+   "lat": 18.27039,
+   "lon": -93.74674,
+   "agua2020_pct": 43,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 28.6
+    }
+   ]
+  },
+  {
+   "cve": "270020204",
+   "n": "Julián Montejo Velázquez",
+   "mun": "Cárdenas",
+   "pob": 107,
+   "lat": 18.30375,
+   "lon": -93.52639,
+   "agua2020_pct": 32,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 23.9
+    }
+   ]
+  },
+  {
+   "cve": "270020156",
+   "n": "Tío Moncho",
+   "mun": "Cárdenas",
+   "pob": 99,
+   "lat": 18.29157,
+   "lon": -93.52752,
+   "agua2020_pct": 42,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 22.5
+    }
+   ]
+  },
+  {
+   "cve": "270080291",
+   "n": "El Paraíso",
+   "mun": "Huimanguillo",
+   "pob": 95,
+   "lat": 18.06834,
+   "lon": -94.04908,
+   "agua2020_pct": 15,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 17.7
+    }
+   ]
+  },
+  {
+   "cve": "270080502",
+   "n": "San Alfredo",
+   "mun": "Huimanguillo",
+   "pob": 48,
+   "lat": 18.04321,
+   "lon": -94.01453,
+   "agua2020_pct": 6,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 22.0
+    }
+   ]
+  },
+  {
+   "cve": "270080575",
+   "n": "José Narciso Rovirosa",
+   "mun": "Huimanguillo",
+   "pob": 43,
+   "lat": 18.0748,
+   "lon": -94.04251,
+   "agua2020_pct": 18,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 17.4
+    }
+   ]
+  },
+  {
+   "cve": "270080229",
+   "n": "El Carmen",
+   "mun": "Huimanguillo",
+   "pob": 26,
+   "lat": 17.89281,
+   "lon": -93.90324,
+   "agua2020_pct": 9,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 21.2
+    },
+    {
+     "tipo": "W",
+     "clave": "PASO LA MINA",
+     "nombre": "PASO LA MINA",
+     "km": 21.3
+    }
+   ]
+  },
+  {
+   "cve": "270080490",
+   "n": "Panga Nueva (La Central)",
+   "mun": "Huimanguillo",
+   "pob": 22,
+   "lat": 18.19388,
+   "lon": -94.02232,
+   "agua2020_pct": 22,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 11.9
+    }
+   ]
+  },
+  {
+   "cve": "270080239",
+   "n": "El Chapo 1ra. Sección",
+   "mun": "Huimanguillo",
+   "pob": 13,
+   "lat": 17.928,
+   "lon": -93.98308,
+   "agua2020_pct": 22,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 19.4
+    },
+    {
+     "tipo": "W",
+     "clave": "PASO LA MINA",
+     "nombre": "PASO LA MINA",
+     "km": 28.7
+    }
+   ]
+  },
+  {
+   "cve": "270080436",
+   "n": "La Aduana",
+   "mun": "Huimanguillo",
+   "pob": 9,
+   "lat": 18.04771,
+   "lon": -93.96803,
+   "agua2020_pct": 36,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 24.8
+    },
+    {
+     "tipo": "W",
+     "clave": "PASO LA MINA",
+     "nombre": "PASO LA MINA",
+     "km": 28.9
+    }
+   ]
+  },
+  {
+   "cve": "270080435",
+   "n": "La Trinidad",
+   "mun": "Huimanguillo",
+   "pob": 8,
+   "lat": 18.04932,
+   "lon": -94.06878,
+   "agua2020_pct": 6,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 18.6
+    }
+   ]
+  },
+  {
+   "cve": "270080640",
+   "n": "El Sauce",
+   "mun": "Huimanguillo",
+   "pob": 5,
+   "lat": 17.76736,
+   "lon": -93.94405,
+   "agua2020_pct": 20,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 11.7
+    }
+   ]
+  },
+  {
+   "cve": "270080218",
+   "n": "Bellas Artes",
+   "mun": "Huimanguillo",
+   "pob": 2,
+   "lat": 17.63041,
+   "lon": -93.72935,
+   "agua2020_pct": 7,
+   "estaciones": [],
+   "estacion_mas_cercana_km": 36.1
+  },
+  {
+   "cve": "270080486",
+   "n": "Margarito Zapata",
+   "mun": "Huimanguillo",
+   "pob": 2,
+   "lat": 18.18116,
+   "lon": -94.02773,
+   "agua2020_pct": 14,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 11.6
+    }
+   ]
+  },
+  {
+   "cve": "270080536",
+   "n": "Campamento Galilea",
+   "mun": "Huimanguillo",
+   "pob": 1,
+   "lat": 17.87571,
+   "lon": -93.85802,
+   "agua2020_pct": 6,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "PASO LA MINA",
+     "nombre": "PASO LA MINA",
+     "km": 17.7
+    },
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 24.0
+    }
+   ]
+  },
+  {
+   "cve": "270050016",
+   "n": "Cocohital",
+   "mun": "Comalcalco",
+   "pob": 2939,
+   "lat": 18.39777,
+   "lon": -93.34497,
+   "agua2020_pct": 6,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 18.0
+    }
+   ]
+  },
+  {
+   "cve": "270040153",
+   "n": "Plátano y Cacao 3ra. Sección",
+   "mun": "Centro",
+   "pob": 1615,
+   "lat": 17.96904,
+   "lon": -93.14549,
+   "agua2020_pct": 17,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "REFORMA PCIVILCHIAPAS",
+     "nombre": "REFORMA PCIVILCHIAPAS",
+     "km": 12.7
+    },
+    {
+     "tipo": "C",
+     "clave": "samaria",
+     "nombre": "Samaria",
+     "km": 14.1
+    },
+    {
+     "tipo": "C",
+     "clave": "gonzalez",
+     "nombre": "González",
+     "km": 15.4
+    },
+    {
+     "tipo": "W",
+     "clave": "dacbiolujat",
+     "nombre": "dacbiolujat",
+     "km": 18.3
+    }
+   ]
+  },
+  {
+   "cve": "270050082",
+   "n": "Lázaro Cárdenas 2da. Sección (El Retiro)",
+   "mun": "Comalcalco",
+   "pob": 806,
+   "lat": 18.32285,
+   "lon": -93.4743,
+   "agua2020_pct": 9,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 27.1
+    }
+   ]
+  },
+  {
+   "cve": "270050081",
+   "n": "Ignacio Zaragoza 4ta. Sección (San Andrés)",
+   "mun": "Comalcalco",
+   "pob": 442,
+   "lat": 18.33092,
+   "lon": -93.30383,
+   "agua2020_pct": 6,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 16.4
+    }
+   ]
+  },
+  {
+   "cve": "270050116",
+   "n": "Carlos Pellicer Cámara",
+   "mun": "Comalcalco",
+   "pob": 149,
+   "lat": 18.27096,
+   "lon": -93.14441,
+   "agua2020_pct": 20,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 16.1
+    }
+   ]
+  },
+  {
+   "cve": "270080526",
+   "n": "Pedro C. Colorado 3ra. Sección",
+   "mun": "Huimanguillo",
+   "pob": 136,
+   "lat": 17.81943,
+   "lon": -93.36175,
+   "agua2020_pct": 19,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "huimanguillo",
+     "nombre": "HUIMANGUILLO (INIFAP)",
+     "km": 3.3
+    },
+    {
+     "tipo": "W",
+     "clave": "REFORMA PCIVILCHIAPAS",
+     "nombre": "REFORMA PCIVILCHIAPAS",
+     "km": 21.5
+    },
+    {
+     "tipo": "C",
+     "clave": "samaria",
+     "nombre": "Samaria",
+     "km": 21.7
+    },
+    {
+     "tipo": "C",
+     "clave": "platanar",
+     "nombre": "PLATANAR",
+     "km": 27.0
+    }
+   ]
+  },
+  {
+   "cve": "270080255",
+   "n": "Francisco Trujillo Gurría",
+   "mun": "Huimanguillo",
+   "pob": 57,
+   "lat": 17.97225,
+   "lon": -94.06934,
+   "agua2020_pct": 24,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 22.8
+    },
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 26.7
+    }
+   ]
+  },
+  {
+   "cve": "270080303",
+   "n": "Ramírez",
+   "mun": "Huimanguillo",
+   "pob": 19,
+   "lat": 17.92166,
+   "lon": -94.00718,
+   "agua2020_pct": 7,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 17.8
+    }
+   ]
+  },
+  {
+   "cve": "270080395",
+   "n": "Tembladera (Paso Viejo)",
+   "mun": "Huimanguillo",
+   "pob": 14,
+   "lat": 17.84847,
+   "lon": -94.02804,
+   "agua2020_pct": 23,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 9.4
+    }
+   ]
+  },
+  {
+   "cve": "270080643",
+   "n": "Tembladera 2da. Sección (Concepción Álvarez)",
+   "mun": "Huimanguillo",
+   "pob": 12,
+   "lat": 17.84071,
+   "lon": -94.0198,
+   "agua2020_pct": 28,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 8.9
+    }
+   ]
+  },
+  {
+   "cve": "270080497",
+   "n": "Ernesto Aguirre Colorado",
+   "mun": "Huimanguillo",
+   "pob": 10,
+   "lat": 17.98862,
+   "lon": -94.05972,
+   "agua2020_pct": 79,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "CitrusMax IP Gateway S2",
+     "nombre": "CitrusMax IP Gateway S2",
+     "km": 24.5
+    },
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 25.3
+    }
+   ]
+  },
+  {
+   "cve": "270020125",
+   "n": "Puerto Escondido",
+   "mun": "Cárdenas",
+   "pob": 7,
+   "lat": 18.20776,
+   "lon": -93.68806,
+   "agua2020_pct": 10,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "Modesta_1",
+     "nombre": "Modesta_1",
+     "km": 19.3
+    },
+    {
+     "tipo": "W",
+     "clave": "Impulsora",
+     "nombre": "Impulsora",
+     "km": 25.4
+    },
+    {
+     "tipo": "W",
+     "clave": "PASO LA MINA",
+     "nombre": "PASO LA MINA",
+     "km": 28.1
+    }
+   ]
+  },
+  {
+   "cve": "270080489",
+   "n": "Nueva Esperanza",
+   "mun": "Huimanguillo",
+   "pob": 7,
+   "lat": 18.15067,
+   "lon": -94.03263,
+   "agua2020_pct": 17,
+   "estaciones": [
+    {
+     "tipo": "C",
+     "clave": "puentetonala",
+     "nombre": "PTE TONALA",
+     "km": 12.4
+    }
+   ]
+  },
+  {
+   "cve": "270050117",
+   "n": "Río Playa (Los Pochitoques)",
+   "mun": "Comalcalco",
+   "pob": 1,
+   "lat": 18.3319,
+   "lon": -93.29978,
+   "agua2020_pct": 11,
+   "estaciones": [
+    {
+     "tipo": "W",
+     "clave": "SEMAR Capitanía de Pto. Dos Bocas",
+     "nombre": "SEMAR Capitanía de Pto. Dos Bocas",
+     "km": 16.0
+    }
+   ]
+  }
+ ]
+}
