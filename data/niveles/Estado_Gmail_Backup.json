@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-24T11:26:01.658077-06:00",
+  "run_local": "2026-12-24T12:21:31.059119-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-24T10:00:00-06:00",
   "messages_scanned": 30,
-  "levels_processed_now": 0,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 21,
+  "pdfs_skipped_duplicate_content": 20,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (36 correos)",
-  "max_uid_asunto": 69529,
+  "busqueda": "por asunto (37 correos)",
+  "max_uid_asunto": 69532,
   "asuntos_locales_adicionales": 16,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69532",
+      "fecha": "2026-12-24T12:19",
+      "asunto": "SE ENVÍA REPORTE DE NIVELES DE LAS 12:00 HORAS",
+      "pdf": [
+        "Niveles del 24 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69529",
       "fecha": "2026-12-24T10:53",
@@ -207,14 +215,14 @@
       "pdf": [
         "Reporte y Seguimiento Meteorológico 22-12-2026 (10_30 hrs).pdf"
       ]
-    },
-    {
-      "uid": "69401",
-      "fecha": "2026-12-22T08:24",
-      "asunto": "​Se envía Boletín de Hidrometría y Climatología de 8 am",
-      "pdf": [
-        "Boletin del 22 de Diciembre del 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-24T12:00:00-06:00",
+    "corte": "2026-12-24T12:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
