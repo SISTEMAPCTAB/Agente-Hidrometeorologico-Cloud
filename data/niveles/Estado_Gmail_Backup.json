@@ -1,21 +1,39 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-24T09:21:42.614202-06:00",
+  "run_local": "2026-12-24T10:29:15.504059-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-24T08:00:00-06:00",
-  "messages_scanned": 30,
-  "levels_processed_now": 0,
+  "messages_scanned": 31,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 21,
-  "sources_updated": [],
+  "pdfs_skipped_duplicate_content": 20,
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (32 correos)",
-  "max_uid_asunto": 69519,
+  "busqueda": "por asunto (34 correos)",
+  "max_uid_asunto": 69526,
   "asuntos_locales_adicionales": 14,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69526",
+      "fecha": "2026-12-24T10:27",
+      "asunto": "SE ENVÍA REPORTE DE NIVELES DE LAS 10:00 HORAS",
+      "pdf": [
+        "Niveles del 24 de Diciembre del 2026.pdf"
+      ]
+    },
+    {
+      "uid": "69524",
+      "fecha": "2026-12-24T10:26",
+      "asunto": "Bolet韓 Hidrom閠rico, Climatol骻ico y de Presas , 24/12/2026",
+      "pdf": [
+        "Boletin 24-12-2026.pdf"
+      ]
+    },
     {
       "uid": "69519",
       "fecha": "2026-12-24T08:34",
@@ -199,22 +217,14 @@
       "pdf": [
         "Niveles del 21 de Diciembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "69372",
-      "fecha": "2026-12-21T16:44",
-      "asunto": "SE ENVÍA REPORTE DE NIVELES DE LAS 16:00 HORAS",
-      "pdf": [
-        "Niveles del 21 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69358",
-      "fecha": "2026-12-21T14:04",
-      "asunto": "SE ENVÍA REPORTE DE NIVELES DE LAS 14:00 HORAS",
-      "pdf": [
-        "Niveles del 21 de Diciembre del 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-24T10:00:00-06:00",
+    "corte": "2026-12-24T10:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
