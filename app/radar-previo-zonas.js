@@ -13,7 +13,7 @@
   return z.map(x=>{const d=x.llenado_anterior_pct==null?'':x.llenado_pct-x.llenado_anterior_pct;
    const fl=d===''?'':d>=3?' ↑':d<=-3?' ↓':' =';
    return '<div><b style="color:'+col(x.llenado_pct)+'">'+x.llenado_pct+' %</b>'+fl+' '+x.nombre+'</div>'}).join('')}
- async function columna(){const cols=document.querySelector('#zonasRef .zon-cols');if(!cols||document.getElementById('chkRadarPrev'))return;
+ async function columna(){const cols=document.querySelector('#zonasRef .zon-cols');if(!cols||document.getElementById('radarPrevCol'))return;   // 24-dic: se revisa la columna (se crea antes de la descarga); antes salía dos veces
   const d=document.createElement('div');d.id='radarPrevCol';cols.insertBefore(d,cols.firstChild);   // primera columna
   if(!D)await datos();if(!D){d.remove();return}
   d.innerHTML='<b>Agua antes del evento</b> <span class="muted">· radar '+fec(D.imagen)+'</span>'+
