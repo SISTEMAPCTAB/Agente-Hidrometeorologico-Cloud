@@ -26,6 +26,13 @@ EST = {  # id GOES: (estación, bloque de lluvia, lat, lon, r contra CONAGUA)
     '1A54150C': ('Zacajitic', 0, 17.25292, -92.76335, None),
     '1A542096': ('Mojostic', 1, 17.18561, -92.67385, None),
     '159FE5E8': ('Chacamax', 0, 17.472221, -91.70333, None),
+    # 24-dic-2026 (Gilberto: «son GOES y reportan en tiempo real»): automáticas del boletín CONAGUA que faltaban. Bloque confirmado contra la lluvia
+    # diaria CONAGUA del reporte horario, 31 días (23-nov a 23-dic; goes_historico del modelo): Posta r 0.96, Jonuta ciudad r 0.84, Jonuta puente r 0.83.
+    # No entran: Puente Solidaridad (formato OTT, otro decodificador), Macayo margen izquierda y Sánchez Magallanes (ningún bloque coincide, r <= 0.53)
+    # y Zanapa (casi todos sus mensajes llegan como «Missing Data»).
+    '15DBF078': ('Posta (Puente Los Monos)', 1, 17.980278, -92.976944, 0.96),
+    '15F36052': ('Jonuta (ciudad)', 7, 18.090834, -92.13778, 0.842),
+    '15646240': ('Jonuta 2 (puente)', 0, 18.100555, -92.16722, 0.829),
 }
 
 
