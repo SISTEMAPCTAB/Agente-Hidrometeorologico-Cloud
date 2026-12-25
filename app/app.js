@@ -2,6 +2,7 @@ const BASE='..';
 const SRC={
  niveles:`${BASE}/data/niveles/Ultimo_Corte/ultimo_resumen.json`,
  goesNiveles:`${BASE}/data/goes_conagua/niveles.json`,
+ goesLluvia:`${BASE}/data/goes_conagua/lluvia.json`,
  history:`${BASE}/data/niveles/Historico/niveles_historicos.json`,
  weather:`${BASE}/data/weatherlink/latest.json`,
  weatherState:`${BASE}/data/weatherlink/Estado_WeatherLink_Cloud.json`,
@@ -86,6 +87,15 @@ function rainRows(id=null){
   boletinStations.add(canonEst(r.estacion));
   out.push({station:r.estacion,source:'CONAGUA Tabasco · boletín',h1:null,h6:null,h24:Number(v),h48:null,temp:null,hum:null,time:r.fecha_hora_mensaje,quality:'observado'});
  }
+ // 24-dic-2026 (Gilberto: «las GOES automáticas ... ¿no deberían aparecer al principio, antes que las WeatherLink?»): lluvia GOES de CONAGUA en tiempo
+ // real (satélite, cada 10 min, también de noche). Van primero, luego CONAGUA (boletín y reporte horario) y al final WeatherLink.
+ const goesSet=new Set();
+ for(const r of (state.data.goesLluvia?.estaciones||[])){
+  const t=Date.parse(r.hasta_utc||'');if(!(Date.now()-t<=3*3600e3))continue;
+  const txt=norm(r.estacion);if(cfg&&!cfg.terms.some(x=>txt.includes(x)))continue;
+  goesSet.add(canonEst(r.estacion));
+  out.push({station:r.estacion,source:'CONAGUA · GOES (satélite)',h1:r.lluvia_1h_mm,h6:null,h24:r.lluvia_24h_mm,h48:null,temp:null,hum:null,time:r.hasta_utc,quality:r.prevalidada_satelite?'GOES · escala pre-validada':'GOES · validada vs CONAGUA',goes:true});
+ }
  for(const r of conagua()){
   if(norm(r.estado_24h)!=='observado'||!finite(r.lluvia_24h_precedentes_mm))continue;
   if(norm(r.estacion)==='penitas'&&(Number(r.lluvia_24h_precedentes_mm)>150||r.advertencia))continue;
@@ -93,6 +103,7 @@ function rainRows(id=null){
   if(cfg&&!cfg.terms.some(t=>txt.includes(t)))continue;
   // No mezclar el corte anterior con el boletín vigente ni duplicar estaciones.
   if(latestBoletin&&(String(r.fecha_hora||'').slice(0,10)<latestBoletin||boletinStations.has(canonEst(r.estacion))))continue;
+  if(goesSet.has(canonEst(r.estacion)))continue; // 24-dic: si la estación llega por GOES en tiempo real, manda el GOES
   out.push({station:r.estacion,source:'CONAGUA · reporte horario',h1:null,h6:null,h24:r.lluvia_24h_precedentes_mm,h48:null,temp:null,hum:null,time:r.fecha_hora,quality:'observado'});
  }
  for(const r of weather()){
@@ -102,7 +113,8 @@ function rainRows(id=null){
   const a=r.accumulations_mm||{};
   out.push({station:r.nombre,source:'WeatherLink',h1:a['1'],h6:a['6'],h24:m['24h']===true?a['24']:null,h48:m['48h']===true?a['48']:null,temp:fToC(r.temperature_f),hum:r.humidity_pct,time:r.observed_utc||r.last_updated_at,quality:r.quality||'Cloud',accumulationStatus:r.accumulation_status||{}});
  }
- return out.filter(r=>finite(r.h24)).sort((a,b)=>Number(b.h24)-Number(a.h24));
+ const pri=r=>r.goes?0:/^CONAGUA/.test(r.source)?1:2;
+ return out.filter(r=>finite(r.h24)).sort((a,b)=>pri(a)-pri(b)||Number(b.h24)-Number(a.h24));
 }
 function rainQuality(r){if(r.source!=='WeatherLink')return r.quality||'observado';const s=r.accumulationStatus||{},hours=['24','48'].filter(h=>s[h]==='minimo_observado');return 'Cloud'+(hours.length?' · ≥ '+hours.join('/')+' h':'')+(/rezagado|heredado/i.test(r.quality||'')?' · Rezagado':'')}
 function rainTable(id=null,full=false){const rows=rainRows(id);if(!rows.length)return'<p class="muted">Sin lluvia observada válida para este apartado.</p>';return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th>${full?'<th>1 h</th><th>6 h</th>':''}<th>24 h anteriores</th><th>48 h anteriores</th>${full?'<th>Temperatura</th><th>Humedad</th>':''}<th>Hora</th><th>Calidad</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.station)}</b></td><td>${r.source}</td>${full?`<td>${finite(r.h1)?fmt(r.h1,1)+' mm':'s/d'}</td><td>${finite(r.h6)?fmt(r.h6,1)+' mm':'s/d'}</td>`:''}<td>${finite(r.h24)?(r.accumulationStatus?.['24']==='minimo_observado'?'≥ ':'')+fmt(r.h24,1)+' mm':'s/d'}</td><td>${finite(r.h48)?(r.accumulationStatus?.['48']==='minimo_observado'?'≥ ':'')+fmt(r.h48,1)+' mm':'s/d'}</td>${full?`<td>${finite(r.temp)?fmt(r.temp,1)+' °C':'s/d'}</td><td>${finite(r.hum)?fmt(r.hum,0)+'%':'s/d'}</td>`:''}<td>${humanDate(r.time)}</td><td class="weather-quality-cell" style="max-width:160px;width:150px;min-width:110px;white-space:normal;overflow-wrap:anywhere;font-size:.86rem;line-height:1.35" title="${esc(r.quality)}">${esc(rainQuality(r))}</td></tr>`).join('')}</tbody></table></div>`}
@@ -128,7 +140,7 @@ function summaryLevelRows(){
   rest.splice(insertAt,0,...tulijaRows);
   return rest;
 }
-function synthesis(){const l=priorityLevels()[0],rain=rainRows()[0],t=tempTop(),lines=[];if(l)lines.push(`${l.estacion}: ${levelState(l).toLowerCase()}${finite(l.delta_24h)?`, Δ24 h ${Number(l.delta_24h)>=0?'+':''}${fmt(l.delta_24h)} m`:''}.`);if(rain&&finite(rain.h24))lines.push(`Mayor lluvia observada: ${fmt(rain.h24,1)} mm/24 h en ${rain.station} (${rain.source}).`);if(t)lines.push(`Mayor temperatura actual válida en Tabasco: ${fmt(t._c,1)} °C en ${t.nombre}.`);const tl=tempLow();if(tl&&(!t||tl.nombre!==t.nombre))lines.push(`Menor temperatura actual válida en Tabasco: ${fmt(tl._c,1)} °C en ${tl.nombre}.`);lines.push('Revisar primero lluvia observada y después la respuesta hidrométrica de cada subcuenca.');return `<ul>${lines.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+function synthesis(){const l=priorityLevels()[0],rain=rainRows().slice().sort((a,b)=>Number(b.h24)-Number(a.h24))[0],t=tempTop(),lines=[];if(l)lines.push(`${l.estacion}: ${levelState(l).toLowerCase()}${finite(l.delta_24h)?`, Δ24 h ${Number(l.delta_24h)>=0?'+':''}${fmt(l.delta_24h)} m`:''}.`);if(rain&&finite(rain.h24))lines.push(`Mayor lluvia observada: ${fmt(rain.h24,1)} mm/24 h en ${rain.station} (${rain.source}).`);if(t)lines.push(`Mayor temperatura actual válida en Tabasco: ${fmt(t._c,1)} °C en ${t.nombre}.`);const tl=tempLow();if(tl&&(!t||tl.nombre!==t.nombre))lines.push(`Menor temperatura actual válida en Tabasco: ${fmt(tl._c,1)} °C en ${tl.nombre}.`);lines.push('Revisar primero lluvia observada y después la respuesta hidrométrica de cada subcuenca.');return `<ul>${lines.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
 function semaforo(){return `<div class="cards">${Object.entries(SYSTEMS).map(([id,c])=>{const rr=systemRows(id),rise=Math.max(0,...rr.map(r=>Number(r.delta_24h)||0)),rain=rainRows(id)[0],label=rise>=.30||Number(rain?.h24)>=75?'Atención prioritaria':rise>0||Number(rain?.h24)>=50?'Vigilancia reforzada':'Seguimiento ordinario',cls=label==='Atención prioritaria'?'danger':label==='Vigilancia reforzada'?'warn':'ok';return `<div class="station-card"><strong>${esc(c.title)}</strong><span class="badge ${cls}">${label}</span></div>`}).join('')}</div>`}
 // 15-dic-2026 (Gilberto): el resumen enlista TODA la lluvia que cumple el criterio (>= 50 mm en 24 h, "muy fuerte"; si no hay, las 5 mayores),
 // con el mismo formato de nombre en todas las fuentes y la referencia geográfica (municipio, estado y localidad cercana; catálogo
@@ -326,7 +338,7 @@ async function loadAll(){
  const conMapa=()=>['zonas','mapa','modelo'].includes(state.current)||!!document.querySelector('#content .leaflet-container,#content iframe,#content canvas');
  if(auto&&Date.now()-(state._ultCarga||0)<120000)return;state._ultCarga=Date.now();
  const c=$('#content');if(c&&primera)c.innerHTML='<div class="panel"><p>Cargando información operativa…</p></div>';
- const tasks=[['niveles',SRC.niveles,'json'],['goesNiveles',SRC.goesNiveles,'json'],['weather',SRC.weather,'json'],['weatherState',SRC.weatherState,'json'],['conagua',SRC.conagua,'json'],['climaConagua',SRC.climaConagua,'json'],['ubicaciones',SRC.ubicaciones,'json'],['publicas',SRC.publicas,'json'],['analysis',SRC.analysis,'text'],['history',SRC.history,'json'],['fuente2',SRC.fuente2,'text'],['fuente1',SRC.fuente1,'text'],['damHistory',SRC.damHistory,'json'],['sih',SRC.sih,'json'],['sihSubcuencas',SRC.sihSubcuencas,'json']];
+ const tasks=[['niveles',SRC.niveles,'json'],['goesNiveles',SRC.goesNiveles,'json'],['goesLluvia',SRC.goesLluvia,'json'],['weather',SRC.weather,'json'],['weatherState',SRC.weatherState,'json'],['conagua',SRC.conagua,'json'],['climaConagua',SRC.climaConagua,'json'],['ubicaciones',SRC.ubicaciones,'json'],['publicas',SRC.publicas,'json'],['analysis',SRC.analysis,'text'],['history',SRC.history,'json'],['fuente2',SRC.fuente2,'text'],['fuente1',SRC.fuente1,'text'],['damHistory',SRC.damHistory,'json'],['sih',SRC.sih,'json'],['sihSubcuencas',SRC.sihSubcuencas,'json']];
  const fresh={};
  // 15-dic-2026 (Gilberto: "tarda mucho en cargar"): el histórico de niveles pesa ~11 MB; antes TODO esperaba a que bajara. Ahora se muestra en cuanto
  // llegan los datos ligeros y el histórico (y el de presas) se cargan después y vuelven a pintar.
