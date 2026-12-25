@@ -7,7 +7,8 @@
     climate:`${BASE}/data/niveles/Clima_CONAGUA/ultimo_corte.json`,
     catalog:`${BASE}/data/catalogos/estaciones_influencia_hidrologica.json`,
     insAuto:`${BASE}/data/fuentes_publicas/insivumeh_automaticas.json`,
-    fuente1:`${BASE}/data/latest/FUENTE1.txt`
+    fuente1:`${BASE}/data/latest/FUENTE1.txt`,
+    goes:`${BASE}/data/goes_conagua/lluvia.json`
   };
   const SYSTEM_ORDER=['presas','serranos','tulija','usumacinta'];
   const SYSTEM_FALLBACK={
@@ -51,9 +52,10 @@
       fetchJSON(URLS.climate,{conagua_tabasco:[],frontera_sur:[]}),
       fetchJSON(URLS.catalog,{sistemas:{},estaciones:[]}),
       fetchJSON(URLS.insAuto,{estaciones:[],acumulados_epoca_lluviosa:[]}),
-      fetchText(URLS.fuente1,'')
-    ]).then(([weather,extra,conagua,climate,catalog,insAuto,fuente1])=>{
-      cache={weather,extra,conagua,climate,catalog,insAuto,fuente1};cacheAt=Date.now();return cache;
+      fetchText(URLS.fuente1,''),
+      fetchJSON(URLS.goes,{estaciones:[]})
+    ]).then(([weather,extra,conagua,climate,catalog,insAuto,fuente1,goes])=>{
+      cache={weather,extra,conagua,climate,catalog,insAuto,fuente1,goes};cacheAt=Date.now();return cache;
     }).finally(()=>{inFlight=null});
     return inFlight;
   }
@@ -199,6 +201,15 @@
     document.head.appendChild(s);
   }
 
+  // 24-dic-2026 (Gilberto: «en lluvia observada ¿dónde quedaron las GOES automáticas?»): bloque propio, primero (tiempo real por satélite), por sistema.
+  const GOES_SIS={presas:['platanar','ocotepec','huimanguillo','posta','gonzalez','solidaridad','macayo'],serranos:['janeiro','chapultenango','zacajitic','mojostic','escalon','nichtalucum','pueblo nuevo'],tulija:['macuspana'],usumacinta:['chacamax','balancan','jonuta','boca del cerro']};
+  function goesBlocks(data){
+    const L=(data.goes?.estaciones||[]).filter(r=>Date.now()-Date.parse(r.hasta_utc||'')<=3*3600e3);
+    if(!L.length)return '<p class="muted">Sin lecturas GOES recientes (últimas 3 h).</p>';
+    return SYSTEM_ORDER.map(id=>{const rows=L.filter(r=>GOES_SIS[id].some(t=>norm(r.estacion).includes(t))).sort((a,b)=>(b.lluvia_desde_08_mm||0)-(a.lluvia_desde_08_mm||0));
+      if(!rows.length)return '';
+      return `<h3>${esc(systemTitle(data,id))}</h3><div class="table-wrap"><table><thead><tr><th>Estación</th><th>HOY desde 08:00</th><th>Última hora</th><th>24 h corridas</th><th>Validación</th><th>Lectura</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.estacion)}</b></td><td><b>${mm(r.lluvia_desde_08_mm)}</b></td><td>${mm(r.lluvia_1h_mm)}</td><td>${mm(r.lluvia_24h_mm)}</td><td>${r.prevalidada_satelite?'Pre-validada (lluvia satelital)':'Validada vs CONAGUA'}</td><td>${human(r.hasta_utc)}</td></tr>`).join('')}</tbody></table></div>`}).join('');
+  }
   async function render(force=false){
     if(active()!=='weather')return;
     const content=document.getElementById('content');if(!content)return;
@@ -209,6 +220,11 @@
 
     const climate=data.climate||{};
     content.innerHTML=`<div class="grid weather-stable-grid" data-weather-complete="1">
+      <section class="panel wide weather-stable-panel">
+        <h2>GOES de CONAGUA · lluvia por satélite (tiempo real)</h2>
+        <p class="muted">Estaciones automáticas de CONAGUA cuya lluvia se lee directo de su transmisión satelital (NOAA GOES), cada 10 minutos y también de noche.</p>
+        <div class="weather-source-groups">${goesBlocks(data)}</div>
+      </section>
       <section class="panel wide weather-stable-panel">
         <h2>WeatherLink · lluvia y temperatura</h2>
         <p class="muted">Estaciones vinculadas a los sistemas operativos. Los acumulados marcados con ≥ son mínimos observados cuando existe un cruce de medianoche no verificable.</p>
