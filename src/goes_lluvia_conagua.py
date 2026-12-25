@@ -75,7 +75,7 @@ def bloque(ext, i):
 
 def main():
     ahora = datetime.now(timezone.utc)
-    desde = ahora - timedelta(hours=28)
+    desde = ahora - timedelta(hours=50)   # 25-dic: 50 h para cubrir el día cerrado 08-08 y el corte 06-06 completos
     # 23-dic-2026: una consulta POR plataforma, de la más reciente a la más vieja. Con las 11 juntas pasaban de 500 mensajes en 28 h y, en
     # orden ascendente, la página traía sólo los más viejos: ninguna estación quedaba «reciente» y el archivo salía vacío (desde 22-dic 20:00).
     datos = []
@@ -167,7 +167,17 @@ def main():
         suma = lambda t0: round(sum(v for t, v in s.items() if t > t0), 1)
         # 24 h sólo si hay datos que cubran la ventana (>= 85 % de los 144 intervalos)
         n24 = sum(1 for t in s if t > tu - timedelta(hours=24))
-        out.append({'estacion': nom, 'id_goes': a, 'latitude': la, 'longitude': lo, 'hasta_utc': tu.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        # 25-dic-2026 (Gilberto: «24 horas corridas no sirve; se corta primero de 6:00 a 6:00 y luego de 8:00 a 8:00»): ventanas de norma
+        def ventana(fin_loc):
+            f = fin_loc.astimezone(timezone.utc); i = f - timedelta(hours=24)
+            n = sum(1 for t in s if i < t <= f)
+            return round(sum(v for t, v in s.items() if i < t <= f), 1) if n >= 122 else None
+        fin06 = loc.replace(hour=6, minute=0, second=0, microsecond=0)
+        if loc.hour < 6:
+            fin06 -= timedelta(days=1)
+        out.append({'estacion': nom, 'lluvia_dia_cerrado_mm': ventana(ini08), 'dia_cerrado_hasta_local': ini08.isoformat(),
+                    'lluvia_06_06_mm': ventana(fin06), 'corte_06_hasta_local': fin06.isoformat(),
+                     'id_goes': a, 'latitude': la, 'longitude': lo, 'hasta_utc': tu.strftime('%Y-%m-%dT%H:%M:%SZ'),
                     'lluvia_desde_08_mm': suma(ini08.astimezone(timezone.utc)), 'lluvia_24h_mm': suma(tu - timedelta(hours=24)) if n24 >= 122 else None,
                     'lluvia_1h_mm': suma(tu - timedelta(hours=1)), 'r_vs_conagua': r, 'prevalidada_satelite': r is None})
     os.makedirs('data/goes_conagua', exist_ok=True)
