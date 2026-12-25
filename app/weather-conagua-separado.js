@@ -109,6 +109,8 @@
     </tr>`;
   }
   function weatherTable(rows){
+    // 25-dic-2026: WeatherLink sin transmitir en más de 48 h no se muestran (sólo ocupaban renglones con «Histórico · 0.0 mm»)
+    rows=rows.filter(r=>{const t=Date.parse(r.observed_utc||r.last_updated_at||'');return !Number.isFinite(t)||Date.now()-t<=48*3600e3});
     if(!rows.length)return '<p class="muted">Sin estaciones vinculadas disponibles en este corte.</p>';
     return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th><th>1 h</th><th>Hoy desde 08:00</th><th>Día cerrado 08–08</th><th>Temperatura</th><th>Humedad</th><th>Hora</th><th>Calidad</th></tr></thead><tbody>${rows.map(weatherRow).join('')}</tbody></table></div>`;
   }
@@ -190,9 +192,10 @@
   }
 
   function climateTable(rows){
-    const a=Array.isArray(rows)?rows:[];
+    // 25-dic-2026: sin renglones vacíos (estaciones automáticas que el boletín trae sin dato; su lluvia llega por GOES)
+    const a=(Array.isArray(rows)?rows:[]).filter(r=>finite(r.lluvia_24h_mm)||finite(r.temp_max_c)||finite(r.temp_min_c));
     if(!a.length)return '<p class="muted">Sin filas estructuradas disponibles.</p>';
-    return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th><th>Lluvia 24 h</th><th>Temp. máx.</th><th>Temp. mín.</th><th>Mensaje</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${esc(r.codigo?`${r.codigo} · ${r.estacion}`:r.estacion)}</b></td><td>${esc(r.fuente||'s/d')}</td><td>${mm(r.lluvia_dia_cerrado_mm)}</td><td>${finite(r.temp_max_c)?Number(r.temp_max_c).toFixed(1)+' °C':'s/d'}</td><td>${finite(r.temp_min_c)?Number(r.temp_min_c).toFixed(1)+' °C':'s/d'}</td><td>${esc(String(r.fecha_hora_mensaje||'s/d').replace('T',' '))}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th><th>Lluvia 24 h</th><th>Temp. máx.</th><th>Temp. mín.</th><th>Mensaje</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${esc(r.codigo?`${r.codigo} · ${r.estacion}`:r.estacion)}</b></td><td>${esc(String(r.fuente||'s/d').replace(/\s*\/\s*FUENTE2/,' · boletín de las 08:00').replace(/\s*\/\s*FUENTE1/,' · boletín de Chiapas'))}</td><td>${mm(r.lluvia_24h_mm)}</td><td>${finite(r.temp_max_c)?Number(r.temp_max_c).toFixed(1)+' °C':'s/d'}</td><td>${finite(r.temp_min_c)?Number(r.temp_min_c).toFixed(1)+' °C':'s/d'}</td><td>${esc(String(r.fecha_hora_mensaje||'s/d').replace('T',' ').slice(0,16))}</td></tr>`).join('')}</tbody></table></div>`;
   }
 
   function styles(){
@@ -209,7 +212,7 @@
     if(!L.length)return '<p class="muted">Sin lecturas GOES recientes (últimas 3 h).</p>';
     return SYSTEM_ORDER.map(id=>{const rows=L.filter(r=>GOES_SIS[id].some(t=>norm(r.estacion).includes(t))).sort((a,b)=>(b.lluvia_desde_08_mm||0)-(a.lluvia_desde_08_mm||0));
       if(!rows.length)return '';
-      return `<h3>${esc(systemTitle(data,id))}</h3><div class="table-wrap"><table><thead><tr><th>Estación</th><th>HOY desde 08:00</th><th>Última hora</th><th>Día cerrado 08–08</th><th>Validación</th><th>Lectura</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.estacion)}</b></td><td><b>${mm(r.lluvia_desde_08_mm)}</b></td><td>${mm(r.lluvia_1h_mm)}</td><td>${mm(r.lluvia_24h_mm)}</td><td>${r.prevalidada_satelite?'Pre-validada (lluvia satelital)':'Validada vs CONAGUA'}</td><td>${human(r.hasta_utc)}</td></tr>`).join('')}</tbody></table></div>`}).join('');
+      return `<h3>${esc(systemTitle(data,id))}</h3><div class="table-wrap"><table><thead><tr><th>Estación</th><th>HOY desde 08:00</th><th>Última hora</th><th>Día cerrado 08–08</th><th>Validación</th><th>Lectura</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.estacion)}</b></td><td><b>${mm(r.lluvia_desde_08_mm)}</b></td><td>${mm(r.lluvia_1h_mm)}</td><td>${mm(r.lluvia_dia_cerrado_mm)}</td><td>${r.prevalidada_satelite?'Pre-validada (lluvia satelital)':'Validada vs CONAGUA'}</td><td>${human(r.hasta_utc)}</td></tr>`).join('')}</tbody></table></div>`}).join('');
   }
   async function render(force=false){
     if(active()!=='weather')return;
