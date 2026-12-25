@@ -175,6 +175,8 @@
           const n=norm(x.estacion);
           return n===k || n.endsWith(' '+k) || n.endsWith('* '+k);
         });
+        // 25-dic-2026 (Gilberto): estaciones que dan 0 siempre en el reporte horario (25-nov a 25-dic, FF14 incluido) = no transmiten
+        if(['mezcalapa','paredon','reforma','dos patrias','tapilula','comalcalco','dos montes','tres brazos','tepetitan','tenosique','blasillo','tulipan','playa de catazaja','paraiso','el mango','el refugio','francisco i. madero','la lagartera','la pigua','los agaves','luis gil','nuevo xochimilco','oxiacaque','pantelho','san cipriano','san julian','sunuapa','tasajero','tecoluta','viejo mezcalapa','via corta','zacajitic'].some(x=>k===x||k.startsWith(x+' ')))continue;
         if(!r||seen.has(k))continue;seen.add(k);
         rows.push(`<tr><td><b>${esc(r.estacion||e.estacion)}</b></td><td>${esc(e.subcuenca||'s/d')}</td><td><b>${r.estado_hoy==='observado'?mm(r.lluvia_hoy_desde_08_mm):'s/d'}</b></td><td>${r.estado_24h==='observado'?mm(r.lluvia_24h_precedentes_mm):'s/d'}</td><td>${r.estado_48h==='observado'?mm(r.lluvia_48h_precedentes_mm):'s/d'}</td><td>${human(r.fecha_hora)}</td></tr>`);
       }

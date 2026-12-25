@@ -96,8 +96,13 @@ function rainRows(id=null){
   goesSet.add(canonEst(r.estacion));
   out.push({station:r.estacion,source:'CONAGUA · GOES (satélite)',h1:r.lluvia_1h_mm,h6:r.lluvia_desde_08_mm,h24:r.lluvia_dia_cerrado_mm,h48:null,temp:null,hum:null,time:r.hasta_utc,quality:r.prevalidada_satelite?'GOES · escala pre-validada':'GOES · validada vs CONAGUA',goes:true});
  }
+ // 25-dic-2026 (Gilberto): estaciones del reporte horario que dan 0 siempre (falta de dato; 25-nov a 25-dic, FF14 incluido) no se muestran
+ const MUERTAS=['mezcalapa','paredon','reforma','dos patrias','tapilula','comalcalco','dos montes','tres brazos','tepetitan','tenosique','blasillo','tulipan','playa de catazaja','paraiso',
+  'el mango','el refugio','francisco i. madero','la lagartera','la pigua','los agaves','luis gil','nuevo xochimilco','oxiacaque','pantelho','san cipriano','san julian','sunuapa','tasajero','tecoluta','viejo mezcalapa','via corta','zacajitic'];
+ const muerta=n=>{const k=norm(n);return MUERTAS.some(x=>k===x||k.startsWith(x+' '))};
  for(const r of conagua()){
   if(norm(r.estado_24h)!=='observado'||!finite(r.lluvia_24h_precedentes_mm))continue;
+  if(muerta(r.estacion))continue;
   if(norm(r.estacion)==='penitas'&&(Number(r.lluvia_24h_precedentes_mm)>150||r.advertencia))continue;
   const txt=norm(r.estacion);
   if(cfg&&(!cfg.terms.some(t=>txt.includes(t))||(cfg.excl||[]).some(t=>txt.includes(t))))continue;
