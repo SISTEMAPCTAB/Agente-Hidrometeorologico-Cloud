@@ -45,6 +45,10 @@ EST = {  # id GOES: (estación, bloque de lluvia, lat, lon, r contra CONAGUA)
     '1A53912C': ('Chapultenango', 's6_0', 17.34139, -93.13111, 0.995),
     '1A54067A': ('San Pedro Nichtalucum', 's6_0', 17.03467, -92.72706, 0.979),
     '1A526352': ('Macayo margen izquierda', 's6_24', 17.9585, -93.2795, 0.996),
+    # Huimanguillo: nota «Decodificación lluvia GOES» (Gilberto, 24-dic): posición 84, 0.001 mm por unidad; verificado aquí con los 31 días: r 0.981
+    # (suma 755 contra 632 mm de CONAGUA; marca lluvia el 25-nov y el 18-dic con 0 en el boletín, igual que Puente Solidaridad ese 18-dic).
+    # Sánchez Magallanes (pos. 84) y Chablé (pos. 26) de la misma nota NO se confirman con los 31 días (r 0.26 y 0.40): fuera.
+    '15F355C8': ('Huimanguillo', 's6_84@0.001', 17.851389, -93.39611, 0.981),
     '15F36052': ('Jonuta (ciudad)', 7, 18.090834, -92.13778, 0.842),
     '15646240': ('Jonuta 2 (puente)', 0, 18.100555, -92.16722, 0.829),
 }
@@ -120,7 +124,8 @@ def main():
     for r in sorted(datos, key=lambda x: x.get('time') or ''):   # bloques de 6 valores (1 h cada 10 min) a partir de la posición indicada
         a, ext = r.get('address'), r.get('externalData') or ''
         if a in EST and str(EST[a][1]).startswith('s6_') and r.get('infoCd') in ('G', '?') and ext.startswith(('b', '`')):
-            ini = int(EST[a][1][3:])
+            esp = EST[a][1][3:].split('@')
+            ini, fac = int(esp[0]), (float(esp[1]) if len(esp) > 1 else 0.1)
             cuerpo, vals = ext[4:], []
             for k in range(0, len(cuerpo) - len(cuerpo) % 3, 3):
                 tri = cuerpo[k:k + 3]
@@ -132,8 +137,8 @@ def main():
             if len(bl) == 6:
                 t0 = datetime.fromisoformat(r['time'][:19]).replace(tzinfo=timezone.utc, minute=0, second=0)
                 for j, v in enumerate(bl):
-                    if 0 <= v < 1000:
-                        m10[a][t0 - timedelta(minutes=10 * j)] = v * 0.1
+                    if 0 <= v * fac < 100:
+                        m10[a][t0 - timedelta(minutes=10 * j)] = round(v * fac, 2)
     for r in sorted(datos, key=lambda x: x.get('time') or ''):
         a, ext = r.get('address'), r.get('externalData') or ''
         if a in EST and str(EST[a][1]).startswith(('ott', 'cnt', 's6_')):
