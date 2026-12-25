@@ -113,7 +113,7 @@ function rainRows(id=null){
   const a=r.accumulations_mm||{};
   out.push({station:r.nombre,source:'WeatherLink',h1:a['1'],h6:a['6'],h24:m['24h']===true?a['24']:null,h48:m['48h']===true?a['48']:null,temp:fToC(r.temperature_f),hum:r.humidity_pct,time:r.observed_utc||r.last_updated_at,quality:r.quality||'Cloud',accumulationStatus:r.accumulation_status||{}});
  }
- const pri=r=>r.goes?0:/^CONAGUA/.test(r.source)?1:2;
+ const pri=r=>r.goes?0:r.source==="WeatherLink"?1:2;   // 24-dic (Gilberto): GOES y WeatherLink (tiempo real) antes que CONAGUA convencional
  return out.filter(r=>finite(r.h24)).sort((a,b)=>pri(a)-pri(b)||Number(b.h24)-Number(a.h24));
 }
 function rainQuality(r){if(r.source!=='WeatherLink')return r.quality||'observado';const s=r.accumulationStatus||{},hours=['24','48'].filter(h=>s[h]==='minimo_observado');return 'Cloud'+(hours.length?' · ≥ '+hours.join('/')+' h':'')+(/rezagado|heredado/i.test(r.quality||'')?' · Rezagado':'')}
