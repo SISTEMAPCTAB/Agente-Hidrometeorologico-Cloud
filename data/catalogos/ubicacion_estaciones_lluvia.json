@@ -290,8 +290,10 @@
   },
   "macayomargenizquierda": {
    "nombre": "MACAYO MARGEN IZQUIERDA",
-   "origen": "referencia manual",
-   "texto": "Estructura El Macayo (bifurcación Mezcalapa–Samaria–Carrizal)"
+   "origen": "aprox. junto a Macayo margen derecha (GOES 1563D3FA); su plataforma no trae coordenada",
+   "texto": "Estructura El Macayo, margen izquierda (bifurcación Mezcalapa–Samaria–Carrizal)",
+   "lat": 17.9585,
+   "lon": -93.2795
   },
   "mojostic": {
    "nombre": "MOJOSTIC",
@@ -341,8 +343,10 @@
   },
   "pobladoc11": {
    "nombre": "POBLADO C-11",
-   "origen": "referencia manual",
-   "texto": "Cárdenas, Tab. (Plan Chontalpa)"
+   "origen": "localidad INEGI",
+   "texto": "Cárdenas, Tab. (Poblado C-11 José María Morelos y Pavón)",
+   "lat": 18.17392,
+   "lon": -93.62591
   },
   "puentetonala": {
    "nombre": "PTE TONALA",
@@ -357,8 +361,10 @@
   },
   "puentesolidaridad": {
    "nombre": "PUENTE SOLIDARIDAD",
-   "origen": "referencia manual",
-   "texto": "Villahermosa, Centro, Tab. (río Grijalva)"
+   "origen": "plataforma GOES 1A52F630",
+   "texto": "Huimanguillo, Tab. (río Mezcalapa, Puente Solidaridad)",
+   "lat": 17.815,
+   "lon": -93.38333
   },
   "porvenir": {
    "nombre": "Porvenir",
@@ -458,6 +464,55 @@
    "cerca_de": "Manuel Buelta 2da. Sección",
    "km": 1.3,
    "texto": "Teapa, Tab. (cerca de Manuel Buelta 2da. Sección)"
+  },
+  "postapuentelosmonos": {
+   "nombre": "postapuentelosmonos",
+   "lat": 17.980278,
+   "lon": -92.976944,
+   "texto": "Centro, Tab. (río Carrizal, Puente Los Monos)",
+   "origen": "plataforma GOES 15DBF078"
+  },
+  "sanpedronichtaculum": {
+   "nombre": "sanpedronichtaculum",
+   "lat": 17.03467,
+   "lon": -92.72706,
+   "texto": "El Bosque, Chis. (San Pedro Nichtalucum)",
+   "origen": "localidad INEGI"
+  },
+  "sanchezmagallanez": {
+   "nombre": "sanchezmagallanez",
+   "lat": 18.176,
+   "lon": -93.5152,
+   "texto": "Cárdenas, Tab. (Sánchez Magallanes)",
+   "origen": "plataforma GOES 15F346BE"
+  },
+  "jonutaciudad": {
+   "nombre": "jonutaciudad",
+   "lat": 18.090834,
+   "lon": -92.13778,
+   "texto": "Jonuta, Tab. (ciudad)",
+   "origen": "plataforma GOES 15F36052"
+  },
+  "jonuta2puente": {
+   "nombre": "jonuta2puente",
+   "lat": 18.100555,
+   "lon": -92.16722,
+   "texto": "Jonuta, Tab. (puente sobre el Usumacinta)",
+   "origen": "plataforma GOES 15646240"
+  },
+  "zanapa": {
+   "nombre": "zanapa",
+   "lat": 17.934168,
+   "lon": -93.96861,
+   "texto": "Huimanguillo, Tab. (río Zanapa)",
+   "origen": "plataforma GOES 15647136"
+  },
+  "balancan": {
+   "nombre": "balancan",
+   "lat": 17.756666,
+   "lon": -91.53472,
+   "texto": "Balancán, Tab.",
+   "origen": "plataforma GOES 1564323C"
   }
  }
 }

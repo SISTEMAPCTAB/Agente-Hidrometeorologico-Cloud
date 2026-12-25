@@ -51,5 +51,22 @@ MANUAL = {'macayoizquierda': 'Estructura El Macayo (bifurcación Mezcalapa–Sam
           'puentesolidaridad': 'Villahermosa, Centro, Tab. (río Grijalva)', 'pobladoc11': 'Cárdenas, Tab. (Plan Chontalpa)'}
 for k, t in MANUAL.items():
     if k in out and not out[k].get('texto'): out[k].update(texto=t, origen='referencia manual')
+# 24-dic-2026 (Gilberto: «sólo a las GOES faltantes que estén funcionando»): automáticas del boletín que sí reportan lluvia y no tenían coordenada.
+# Coordenada de la plataforma GOES (catálogo DCS de CONAGUA, modelo servidor/goes_conagua_catalogo.json) o, si no la trae, de la localidad INEGI.
+COORD_GOES = {
+    'puentesolidaridad': (17.815, -93.38333, 'Huimanguillo, Tab. (río Mezcalapa, Puente Solidaridad)', 'plataforma GOES 1A52F630'),
+    'macayomargenizquierda': (17.9585, -93.2795, 'Estructura El Macayo, margen izquierda (bifurcación Mezcalapa–Samaria–Carrizal)', 'aprox. junto a Macayo margen derecha (GOES 1563D3FA); su plataforma no trae coordenada'),
+    'postapuentelosmonos': (17.980278, -92.976944, 'Centro, Tab. (río Carrizal, Puente Los Monos)', 'plataforma GOES 15DBF078'),
+    'sanpedronichtaculum': (17.03467, -92.72706, 'El Bosque, Chis. (San Pedro Nichtalucum)', 'localidad INEGI'),
+    'sanchezmagallanez': (18.176, -93.5152, 'Cárdenas, Tab. (Sánchez Magallanes)', 'plataforma GOES 15F346BE'),
+    'jonutaciudad': (18.090834, -92.13778, 'Jonuta, Tab. (ciudad)', 'plataforma GOES 15F36052'),
+    'jonuta2puente': (18.100555, -92.16722, 'Jonuta, Tab. (puente sobre el Usumacinta)', 'plataforma GOES 15646240'),
+    'pobladoc11': (18.17392, -93.62591, 'Cárdenas, Tab. (Poblado C-11 José María Morelos y Pavón)', 'localidad INEGI'),
+    'zanapa': (17.934168, -93.96861, 'Huimanguillo, Tab. (río Zanapa)', 'plataforma GOES 15647136'),
+    'balancan': (17.756666, -91.53472, 'Balancán, Tab.', 'plataforma GOES 1564323C'),
+}
+for k, (la, lo, t, o) in COORD_GOES.items():
+    if out.get(k, {}).get('lat') is None:
+        out.setdefault(k, {'nombre': k}).update(lat=la, lon=lo, texto=t, origen=o)
 json.dump({'generado': 'ver src/ubicacion_estaciones_lluvia.py', 'estaciones': out}, open(f'{base}/catalogos/ubicacion_estaciones_lluvia.json', 'w'), ensure_ascii=False, indent=1)
 for k, v in out.items(): print(v['nombre'], '|', v.get('texto'))
