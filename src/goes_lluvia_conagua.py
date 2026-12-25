@@ -36,6 +36,12 @@ EST = {  # id GOES: (estación, bloque de lluvia, lat, lon, r contra CONAGUA)
     # Puente Solidaridad (río Mezcalapa) transmite en formato OTT (src/goes_ott.py, portado de Tide Tool/NOAA): canal 1 = CONTADOR de lluvia que sube
     # y vuelve a 0 al pasar de 99; 0.2 mm por cuenta. Validado 31 días contra CONAGUA: r 0.97, escala 0.201 (Gilberto 24-dic: «es importante el dato»).
     '1A52F630': ('Puente Solidaridad', 'ott1', 17.815, -93.38333, 0.97),
+    # 24-dic-2026 (Gilberto: «busca cómo decodificarlas ahora que tienes con qué comparar»): automáticas del boletín, 31 días contra CONAGUA.
+    # Platanar: bloque 1, 0.1 mm por cuenta (r 0.993). Chapultenango: la r 0.96 de su bloque 0 era falsa (no es serie de lluvia: valores fijos,
+    # nivel o batería); queda fuera hasta identificar su trama.
+    # Sin coincidencia (r <= 0.65): Huimanguillo, Chablé, Sánchez Magallanes, Macayo margen izquierda, Peñitas, San Pedro Nichtalucum; sin lluvia en la
+    # trama: El Mango, Francisco I. Madero, Playa de Catazajá; sin mensajes guardados: Puente Tonalá, Tapilula, Sunuapa, Mezcalapa, Dos Patrias, San Julián.
+    '15B27202': ('Platanar', 1, 17.577778, -93.3875, 0.993),
     '15F36052': ('Jonuta (ciudad)', 7, 18.090834, -92.13778, 0.842),
     '15646240': ('Jonuta 2 (puente)', 0, 18.100555, -92.16722, 0.829),
 }
@@ -93,9 +99,24 @@ def main():
                 dx += 100
             if 0 <= dx < 60 and (t2 - t1) <= timedelta(minutes=20):
                 m10[a][t2] = round(dx * 0.2, 1)
+    cnt = {}
+    for r in datos:   # pseudo-binario con contador acumulado (Chapultenango): la lluvia es el incremento entre valores consecutivos de 10 min
+        a, ext = r.get('address'), r.get('externalData') or ''
+        if a in EST and str(EST[a][1]).startswith('cnt') and r.get('infoCd') in ('G', '?') and ext.startswith(('b', '`')):
+            bl = bloque(ext, int(EST[a][1][3:]))
+            if bl:
+                t0 = datetime.fromisoformat(r['time'][:19]).replace(tzinfo=timezone.utc, minute=0, second=0)
+                for j, v in enumerate(bl):
+                    cnt.setdefault(a, {})[t0 - timedelta(minutes=10 * j)] = v
+    for a, c in cnt.items():
+        ts = sorted(c)
+        for t1, t2 in zip(ts, ts[1:]):
+            dx = c[t2] - c[t1]
+            if 0 <= dx < 100 and (t2 - t1) <= timedelta(minutes=20):
+                m10[a][t2] = round(dx * 0.2, 1)
     for r in sorted(datos, key=lambda x: x.get('time') or ''):
         a, ext = r.get('address'), r.get('externalData') or ''
-        if a in EST and str(EST[a][1]).startswith('ott'):
+        if a in EST and str(EST[a][1]).startswith(('ott', 'cnt')):
             continue
         if a not in EST or r.get('infoCd') not in ('G', '?') or not ext.startswith(('b', '`')) or ext[2:3] != '1':
             continue
