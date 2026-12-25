@@ -82,6 +82,7 @@ def main():
             item['intervalos_inciertos']=uncertain_windows
             acc['d08'],item['d08_desde_local']=since_08_local(st['events'],now,coverage)   # 13-nov-2026: desde las 08:00 (modelo V111ar)
             acc['c08'],item['c08_hasta_local']=corte_08_local(st['events'],now,coverage)   # 14-nov-2026: día 08-08 completo (modelo V111bx)
+            acc['c06'],item['c06_hasta_local']=corte_08_local(st['events'],now,coverage,6)   # 25-dic-2026 (Gilberto): corte 06-06
             item['increment_mm']=inc;item['accumulations_mm']=acc;item['month_mm']=st.get('month_mm');item['year_mm']=st.get('year_mm')
             age=obs.get('age_seconds');item['estado']='OK' if age is None or age<=7200 else 'Dato rezagado';item['quality']='Cloud adicional'
         except Exception as e:

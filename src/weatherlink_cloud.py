@@ -250,11 +250,11 @@ def since_08_local(events, now_utc, coverage_hours):
     return v, ini.isoformat()
 
 
-def corte_08_local(events, now_utc, coverage_hours):
+def corte_08_local(events, now_utc, coverage_hours, hora=8):
     """14-nov-2026 (Gilberto): lluvia del último día hidrológico COMPLETO de CONAGUA (de las 08:00 de ayer a las 08:00 de hoy), para las
     isoyetas del modelo con el mismo corte que el mapa de CONAGUA-OCFS. None si el historial no cubre ese día."""
     now_local = now_utc.astimezone(MX_TZ)
-    fin = now_local.replace(hour=8, minute=0, second=0, microsecond=0)
+    fin = now_local.replace(hour=hora, minute=0, second=0, microsecond=0)
     if fin > now_local:
         fin -= timedelta(days=1)
     ini = fin - timedelta(days=1)
@@ -458,6 +458,9 @@ def main():
             item["accumulations_mm"]["c08"] = c08
             item["accumulation_status"]["c08"] = "exacto_reconstruido" if c08 is not None else "sin_dato"
             item["c08_hasta_local"] = c08_fin
+            c06, c06_fin = corte_08_local(st["events"], now_utc, coverage_hours, 6)   # 25-dic-2026 (Gilberto): corte 06-06
+            item["accumulations_mm"]["c06"] = c06
+            item["c06_hasta_local"] = c06_fin
             item["reconstructed_24h_mm_raw"] = acc[24]
             item["quality"] = quality
         except Exception as exc:
