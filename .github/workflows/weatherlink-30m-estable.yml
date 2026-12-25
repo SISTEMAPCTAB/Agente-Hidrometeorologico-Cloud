@@ -138,6 +138,12 @@ jobs:
           # Si falla, se conserva el archivo anterior y no se detiene WeatherLink.
           python3 src/goes_lluvia_conagua.py || { echo "Aviso: falló la lluvia GOES; se conserva la anterior."; git checkout -- data/goes_conagua/lluvia.json 2>/dev/null || true; }
 
+      - name: Viento de aeropuertos METAR (25-dic-2026)
+        if: steps.freshness.outputs.stale == 'true'
+        shell: bash
+        run: |
+          python3 src/metar_viento.py || { echo "Aviso: falló METAR; se conserva el anterior."; git checkout -- data/viento/metar.json 2>/dev/null || true; }
+
       - name: Publicar sólo productos WeatherLink vigentes
         if: steps.freshness.outputs.stale == 'true'
         shell: bash
@@ -162,6 +168,7 @@ jobs:
           # 22-dic-2026: lluvia GOES de CONAGUA (isoyetas del Mapa situacional)
           [ -f data/goes_conagua/lluvia.json ] && PRODUCTOS+=(data/goes_conagua/lluvia.json)
           [ -f data/goes_conagua/niveles.json ] && PRODUCTOS+=(data/goes_conagua/niveles.json)
+          [ -f data/viento/metar.json ] && PRODUCTOS+=(data/viento/metar.json)
 
           if [ "${{ steps.collect.outputs.extra_ok }}" != "true" ]; then
             PRODUCTOS_FILTRADOS=()
