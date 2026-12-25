@@ -1,12 +1,12 @@
 {
- "run_utc": "2026-12-25T11:51:57Z",
+ "run_utc": "2026-12-25T12:21:46Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
    "estacion": "Macuspana",
    "rio": "Río Puxcatán",
    "id_goes": "15B077F6",
-   "nivel_m": 7.1,
+   "nivel_m": 7.09,
    "hora_utc": "2026-12-25T11:42Z",
    "boletin_m": 7.25,
    "boletin_utc": "2026-12-25T05:00Z",
@@ -17,7 +17,7 @@
     ],
     [
      "2026-12-25T07:00Z",
-     7.21
+     7.2
     ],
     [
      "2026-12-25T08:00Z",
@@ -29,23 +29,23 @@
     ],
     [
      "2026-12-25T10:00Z",
-     7.12
+     7.11
     ],
     [
      "2026-12-25T11:00Z",
-     7.1
+     7.09
     ]
    ],
-   "desfase_m": 0.135,
+   "desfase_m": 0.14,
    "dispersion_m": 0.02,
-   "pares": 24
+   "pares": 23
   },
   {
    "estacion": "González",
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.43,
-   "hora_utc": "2026-12-25T11:04Z",
+   "hora_utc": "2026-12-25T12:04Z",
    "boletin_m": 3.43,
    "boletin_utc": "2026-12-25T05:00Z",
    "despues_del_boletin_h": [
@@ -72,11 +72,15 @@
     [
      "2026-12-25T11:00Z",
      3.43
+    ],
+    [
+     "2026-12-25T12:00Z",
+     3.43
     ]
    ],
    "desfase_m": 0.03,
    "dispersion_m": 0.0,
-   "pares": 40
+   "pares": 39
   }
  ]
 }
