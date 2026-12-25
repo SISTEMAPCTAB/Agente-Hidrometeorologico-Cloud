@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-25T12:52:18Z",
+ "run_utc": "2026-12-25T13:21:56Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -20,10 +20,15 @@
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.43,
-   "hora_utc": "2026-12-25T12:04Z",
+   "hora_utc": "2026-12-25T13:04Z",
    "boletin_m": 3.46,
    "boletin_utc": "2026-12-25T12:00Z",
-   "despues_del_boletin_h": [],
+   "despues_del_boletin_h": [
+    [
+     "2026-12-25T13:00Z",
+     3.43
+    ]
+   ],
    "desfase_m": 0.03,
    "dispersion_m": 0.0,
    "pares": 40
