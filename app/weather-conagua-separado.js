@@ -100,9 +100,8 @@
       <td><b>${esc(r.nombre||'s/d')}</b></td>
       <td>WeatherLink</td>
       <td>${isStale?historical(a['1']):rainValue(a['1'],s['1'])}</td>
-      <td>${isStale?historical(a['6']):rainValue(a['6'],s['6'])}</td>
-      <td>${isStale?historical(a['24']):rainValue(a['24'],s['24'])}</td>
-      <td>${isStale?historical(a['48']):rainValue(a['48'],s['48'])}</td>
+      <td>${isStale?historical(a.d08):rainValue(a.d08,'exacto_reconstruido')}</td>
+      <td>${isStale?historical(a.c08):rainValue(a.c08,'exacto_reconstruido')}</td>
       <td>${isStale?'Histórico':celsius(r.temperature_f)}</td>
       <td>${isStale?'Histórico':finite(r.humidity_pct)?Number(r.humidity_pct).toFixed(0)+'%':'s/d'}</td>
       <td>${human(r.observed_utc||r.last_updated_at)}</td>
@@ -111,7 +110,7 @@
   }
   function weatherTable(rows){
     if(!rows.length)return '<p class="muted">Sin estaciones vinculadas disponibles en este corte.</p>';
-    return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th><th>1 h</th><th>6 h</th><th>24 h anteriores</th><th>48 h anteriores</th><th>Temperatura</th><th>Humedad</th><th>Hora</th><th>Calidad</th></tr></thead><tbody>${rows.map(weatherRow).join('')}</tbody></table></div>`;
+    return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th><th>1 h</th><th>Hoy desde 08:00</th><th>Día cerrado 08–08</th><th>Temperatura</th><th>Humedad</th><th>Hora</th><th>Calidad</th></tr></thead><tbody>${rows.map(weatherRow).join('')}</tbody></table></div>`;
   }
   const ALTO_INS=[
     ['El Tigre','INS171302AT'],['El Porvenir','INS171001AT'],['Bethel','INS171301AT'],
@@ -183,7 +182,7 @@
       // estaciones estructuradas de ese sistema, se conserva el dato diario
       // en los apartados de referencia inferiores sin ocupar espacio operativo.
       if(!rows.length)continue;
-      parts.push(`<div class="subcuenca-weather-block conagua-hourly-priority" data-system="${id}"><h3>${esc(systemTitle(data,id))}</h3><div class="table-wrap"><table><thead><tr><th>Estación</th><th>Subcuenca</th><th>HOY desde 08:00</th><th>24 h anteriores</th><th>48 h anteriores</th><th>Hora de corte</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`);
+      parts.push(`<div class="subcuenca-weather-block conagua-hourly-priority" data-system="${id}"><h3>${esc(systemTitle(data,id))}</h3><div class="table-wrap"><table><thead><tr><th>Estación</th><th>Subcuenca</th><th>HOY desde 08:00</th><th>Día cerrado 08–08</th><th>48 h (2 días cerrados)</th><th>Hora de corte</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`);
     }
     return parts.join('');
   }
@@ -191,7 +190,7 @@
   function climateTable(rows){
     const a=Array.isArray(rows)?rows:[];
     if(!a.length)return '<p class="muted">Sin filas estructuradas disponibles.</p>';
-    return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th><th>Lluvia 24 h</th><th>Temp. máx.</th><th>Temp. mín.</th><th>Mensaje</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${esc(r.codigo?`${r.codigo} · ${r.estacion}`:r.estacion)}</b></td><td>${esc(r.fuente||'s/d')}</td><td>${mm(r.lluvia_24h_mm)}</td><td>${finite(r.temp_max_c)?Number(r.temp_max_c).toFixed(1)+' °C':'s/d'}</td><td>${finite(r.temp_min_c)?Number(r.temp_min_c).toFixed(1)+' °C':'s/d'}</td><td>${esc(String(r.fecha_hora_mensaje||'s/d').replace('T',' '))}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="table-wrap"><table><thead><tr><th>Estación</th><th>Fuente</th><th>Lluvia 24 h</th><th>Temp. máx.</th><th>Temp. mín.</th><th>Mensaje</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${esc(r.codigo?`${r.codigo} · ${r.estacion}`:r.estacion)}</b></td><td>${esc(r.fuente||'s/d')}</td><td>${mm(r.lluvia_dia_cerrado_mm)}</td><td>${finite(r.temp_max_c)?Number(r.temp_max_c).toFixed(1)+' °C':'s/d'}</td><td>${finite(r.temp_min_c)?Number(r.temp_min_c).toFixed(1)+' °C':'s/d'}</td><td>${esc(String(r.fecha_hora_mensaje||'s/d').replace('T',' '))}</td></tr>`).join('')}</tbody></table></div>`;
   }
 
   function styles(){
@@ -208,7 +207,7 @@
     if(!L.length)return '<p class="muted">Sin lecturas GOES recientes (últimas 3 h).</p>';
     return SYSTEM_ORDER.map(id=>{const rows=L.filter(r=>GOES_SIS[id].some(t=>norm(r.estacion).includes(t))).sort((a,b)=>(b.lluvia_desde_08_mm||0)-(a.lluvia_desde_08_mm||0));
       if(!rows.length)return '';
-      return `<h3>${esc(systemTitle(data,id))}</h3><div class="table-wrap"><table><thead><tr><th>Estación</th><th>HOY desde 08:00</th><th>Última hora</th><th>24 h corridas</th><th>Validación</th><th>Lectura</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.estacion)}</b></td><td><b>${mm(r.lluvia_desde_08_mm)}</b></td><td>${mm(r.lluvia_1h_mm)}</td><td>${mm(r.lluvia_24h_mm)}</td><td>${r.prevalidada_satelite?'Pre-validada (lluvia satelital)':'Validada vs CONAGUA'}</td><td>${human(r.hasta_utc)}</td></tr>`).join('')}</tbody></table></div>`}).join('');
+      return `<h3>${esc(systemTitle(data,id))}</h3><div class="table-wrap"><table><thead><tr><th>Estación</th><th>HOY desde 08:00</th><th>Última hora</th><th>Día cerrado 08–08</th><th>Validación</th><th>Lectura</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.estacion)}</b></td><td><b>${mm(r.lluvia_desde_08_mm)}</b></td><td>${mm(r.lluvia_1h_mm)}</td><td>${mm(r.lluvia_24h_mm)}</td><td>${r.prevalidada_satelite?'Pre-validada (lluvia satelital)':'Validada vs CONAGUA'}</td><td>${human(r.hasta_utc)}</td></tr>`).join('')}</tbody></table></div>`}).join('');
   }
   async function render(force=false){
     if(active()!=='weather')return;
