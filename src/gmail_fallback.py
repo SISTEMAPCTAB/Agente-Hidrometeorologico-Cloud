@@ -204,6 +204,9 @@ def is_levels_subject_extra(subject: str) -> bool:
     (AM/PM/HRS/HORAS o :MM) para no confundir con fechas.
     """
     s = niveles.norm(subject)
+    # 25-dic-2026: Hidrología Operativa Tabasco mandó "Se envía el informe de las 14:00 horas." con el PDF "Niveles del 25 ..."
+    if re.search(r"informe\s+de\s+las\s+\d{1,2}(?::\d{2})?\s*(?:hrs?\b|horas?\b|a\.?\s?m|p\.?\s?m|$)", s):
+        return True
     return bool(re.search(r"niveles\s+de\s+\d{1,2}(?::\d{2})?\s*(?:a\.?\s?m\.?|p\.?\s?m\.?|hrs?\b|horas?\b)|niveles\s+de\s+\d{1,2}:\d{2}", s))
 
 
@@ -366,8 +369,8 @@ def extraer_lluvia_respaldo(level, tmpdir: Path) -> dict:
 #   "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 8:00 AM" -> FUENTE2 (06:00 y 08:00)
 #   "Boletín Hidrométrico, Climatológico y de Presas"           -> FUENTE1
 # El servidor de Gmail filtra por asunto y sólo se bajan esos correos (antes se revisaban ~100 de 3 días).
-ASUNTO_RE = re.compile(r"niveles|hidrometr|climatolog|presas", re.I)
-GMAIL_RAW_ASUNTOS = "subject:(niveles OR hidrometria OR hidrometrico OR climatologia OR climatologico OR presas)"  # sólo ASCII (IMAP)
+ASUNTO_RE = re.compile(r"niveles|hidrometr|climatolog|presas|informe de las \d", re.I)   # 25-dic-2026: "Se envía el informe de las 14:00 horas." (sin "niveles")
+GMAIL_RAW_ASUNTOS = "subject:(niveles OR hidrometria OR hidrometrico OR climatologia OR climatologico OR presas OR \"informe de las\")"  # sólo ASCII (IMAP)
 
 
 def _norm_asunto(texto: str) -> str:
@@ -382,7 +385,7 @@ def buscar_por_asunto(mail, since: str):
     """UIDs de correos recientes cuyo asunto corresponde a niveles/boletines. None si la búsqueda falla."""
     encontrados, ok = set(), False
     consultas = [("X-GM-RAW", f'"newer_than:{LOOKBACK_DAYS}d {GMAIL_RAW_ASUNTOS}"')]
-    consultas += [("SUBJECT", f'(SINCE "{since}" SUBJECT "{t}")') for t in ("NIVELES", "HIDROMETRIA", "CLIMATOLOGIA", "PRESAS")]
+    consultas += [("SUBJECT", f'(SINCE "{since}" SUBJECT "{t}")') for t in ("NIVELES", "HIDROMETRIA", "CLIMATOLOGIA", "PRESAS", "INFORME DE LAS")]
     for tipo, crit in consultas:
         try:
             typ, data = (mail.uid("search", None, "X-GM-RAW", crit) if tipo == "X-GM-RAW"
