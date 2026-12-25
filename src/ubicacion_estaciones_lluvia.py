@@ -55,7 +55,7 @@ for k, t in MANUAL.items():
 # Coordenada de la plataforma GOES (catálogo DCS de CONAGUA, modelo servidor/goes_conagua_catalogo.json) o, si no la trae, de la localidad INEGI.
 COORD_GOES = {
     'puentesolidaridad': (17.815, -93.38333, 'Huimanguillo, Tab. (río Mezcalapa, Puente Solidaridad)', 'plataforma GOES 1A52F630'),
-    'macayomargenizquierda': (17.9585, -93.2795, 'Estructura El Macayo, margen izquierda (bifurcación Mezcalapa–Samaria–Carrizal)', 'aprox. junto a Macayo margen derecha (GOES 1563D3FA); su plataforma no trae coordenada'),
+    'macayomargenizquierda': (17.9585, -93.2795, 'Estructura de Control El Macayo, margen izquierda (Huimanguillo, Tab.)', 'aprox. junto a Macayo margen derecha (GOES 1563D3FA); su plataforma no trae coordenada'),
     'postapuentelosmonos': (17.980278, -92.976944, 'Centro, Tab. (río Carrizal, Puente Los Monos)', 'plataforma GOES 15DBF078'),
     'sanpedronichtaculum': (17.03467, -92.72706, 'El Bosque, Chis. (San Pedro Nichtalucum)', 'localidad INEGI'),
     'sanchezmagallanez': (18.176, -93.5152, 'Cárdenas, Tab. (Sánchez Magallanes)', 'plataforma GOES 15F346BE'),
