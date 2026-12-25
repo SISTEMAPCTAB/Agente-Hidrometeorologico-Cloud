@@ -7,7 +7,9 @@ del modelo): formato pseudo-binario Sutron, 12 valores cada 10 min (2 h; cada me
 reciente, 0.1 mm por cuenta. NO incluye estaciones de CFE (no se publican).
 Salida: data/goes_conagua/lluvia.json  ->  acumulado desde las 08:00 (ciclo vigente), 24 h y 1 h por estación.
 """
-import csv, json, os, statistics, urllib.parse, urllib.request
+import csv, json, os, statistics, sys, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import goes_ott
 from datetime import datetime, timedelta, timezone
 
 API = 'https://dadds-dcs-api.data.nesdis.noaa.gov/messages'
@@ -31,6 +33,9 @@ EST = {  # id GOES: (estación, bloque de lluvia, lat, lon, r contra CONAGUA)
     # No entran: Puente Solidaridad (formato OTT, otro decodificador), Macayo margen izquierda y Sánchez Magallanes (ningún bloque coincide, r <= 0.53)
     # y Zanapa (casi todos sus mensajes llegan como «Missing Data»).
     '15DBF078': ('Posta (Puente Los Monos)', 1, 17.980278, -92.976944, 0.96),
+    # Puente Solidaridad (río Mezcalapa) transmite en formato OTT (src/goes_ott.py, portado de Tide Tool/NOAA): canal 1 = CONTADOR de lluvia que sube
+    # y vuelve a 0 al pasar de 99; 0.2 mm por cuenta. Validado 31 días contra CONAGUA: r 0.97, escala 0.201 (Gilberto 24-dic: «es importante el dato»).
+    '1A52F630': ('Puente Solidaridad', 'ott1', 17.815, -93.38333, 0.97),
     '15F36052': ('Jonuta (ciudad)', 7, 18.090834, -92.13778, 0.842),
     '15646240': ('Jonuta 2 (puente)', 0, 18.100555, -92.16722, 0.829),
 }
@@ -70,8 +75,28 @@ def main():
         except Exception as e:
             print(a, 'sin respuesta:', type(e).__name__)
     m10 = {a: {} for a in EST}
+    ott = {}
+    for r in datos:   # formato OTT: muestras del contador; el incremento entre muestras consecutivas es la lluvia del intervalo
+        a = r.get('address')
+        if a in EST and str(EST[a][1]).startswith('ott') and r.get('infoCd') in ('G', '?'):
+            d = goes_ott.decodificar(r.get('externalData') or '')
+            for c in (d or {}).get('canales', []):
+                if c['canal'] == int(EST[a][1][3:]):
+                    for t, v in c['muestras']:
+                        if 0 <= v < 100:
+                            ott.setdefault(a, {})[t] = v
+    for a, cont in ott.items():
+        ts = sorted(cont)
+        for t1, t2 in zip(ts, ts[1:]):
+            dx = cont[t2] - cont[t1]
+            if dx < 0 and cont[t1] > 80 and cont[t2] < 20:
+                dx += 100
+            if 0 <= dx < 60 and (t2 - t1) <= timedelta(minutes=20):
+                m10[a][t2] = round(dx * 0.2, 1)
     for r in sorted(datos, key=lambda x: x.get('time') or ''):
         a, ext = r.get('address'), r.get('externalData') or ''
+        if a in EST and str(EST[a][1]).startswith('ott'):
+            continue
         if a not in EST or r.get('infoCd') not in ('G', '?') or not ext.startswith(('b', '`')) or ext[2:3] != '1':
             continue
         bl = bloque(ext, EST[a][1])
