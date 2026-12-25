@@ -37,11 +37,14 @@ EST = {  # id GOES: (estación, bloque de lluvia, lat, lon, r contra CONAGUA)
     # y vuelve a 0 al pasar de 99; 0.2 mm por cuenta. Validado 31 días contra CONAGUA: r 0.97, escala 0.201 (Gilberto 24-dic: «es importante el dato»).
     '1A52F630': ('Puente Solidaridad', 'ott1', 17.815, -93.38333, 0.97),
     # 24-dic-2026 (Gilberto: «busca cómo decodificarlas ahora que tienes con qué comparar»): automáticas del boletín, 31 días contra CONAGUA.
-    # Platanar: bloque 1, 0.1 mm por cuenta (r 0.993). Chapultenango: la r 0.96 de su bloque 0 era falsa (no es serie de lluvia: valores fijos,
-    # nivel o batería); queda fuera hasta identificar su trama.
+    # Platanar: bloque 1, 0.1 mm por cuenta (r 0.993). Chapultenango: su trama usa bloques de 6 valores (abajo).
     # Sin coincidencia (r <= 0.65): Huimanguillo, Chablé, Sánchez Magallanes, Macayo margen izquierda, Peñitas, San Pedro Nichtalucum; sin lluvia en la
     # trama: El Mango, Francisco I. Madero, Playa de Catazajá; sin mensajes guardados: Puente Tonalá, Tapilula, Sunuapa, Mezcalapa, Dos Patrias, San Julián.
     '15B27202': ('Platanar', 1, 17.577778, -93.3875, 0.993),
+    # Bloques de 6 valores (1 h de 10 min, 0.1 mm) en otra posición de la trama (Gilberto 24-dic «sí», seguir decodificando); 31 días contra CONAGUA:
+    '1A53912C': ('Chapultenango', 's6_0', 17.34139, -93.13111, 0.995),
+    '1A54067A': ('San Pedro Nichtalucum', 's6_0', 17.03467, -92.72706, 0.979),
+    '1A526352': ('Macayo margen izquierda', 's6_24', 17.9585, -93.2795, 0.996),
     '15F36052': ('Jonuta (ciudad)', 7, 18.090834, -92.13778, 0.842),
     '15646240': ('Jonuta 2 (puente)', 0, 18.100555, -92.16722, 0.829),
 }
@@ -114,9 +117,26 @@ def main():
             dx = c[t2] - c[t1]
             if 0 <= dx < 100 and (t2 - t1) <= timedelta(minutes=20):
                 m10[a][t2] = round(dx * 0.2, 1)
+    for r in sorted(datos, key=lambda x: x.get('time') or ''):   # bloques de 6 valores (1 h cada 10 min) a partir de la posición indicada
+        a, ext = r.get('address'), r.get('externalData') or ''
+        if a in EST and str(EST[a][1]).startswith('s6_') and r.get('infoCd') in ('G', '?') and ext.startswith(('b', '`')):
+            ini = int(EST[a][1][3:])
+            cuerpo, vals = ext[4:], []
+            for k in range(0, len(cuerpo) - len(cuerpo) % 3, 3):
+                tri = cuerpo[k:k + 3]
+                if any(not (63 <= ord(ch) <= 127) for ch in tri):
+                    break
+                v = v6(tri[0]) * 4096 + v6(tri[1]) * 64 + v6(tri[2])
+                vals.append(v - 262144 if v >= 131072 else v)
+            bl = vals[ini:ini + 6]
+            if len(bl) == 6:
+                t0 = datetime.fromisoformat(r['time'][:19]).replace(tzinfo=timezone.utc, minute=0, second=0)
+                for j, v in enumerate(bl):
+                    if 0 <= v < 1000:
+                        m10[a][t0 - timedelta(minutes=10 * j)] = v * 0.1
     for r in sorted(datos, key=lambda x: x.get('time') or ''):
         a, ext = r.get('address'), r.get('externalData') or ''
-        if a in EST and str(EST[a][1]).startswith(('ott', 'cnt')):
+        if a in EST and str(EST[a][1]).startswith(('ott', 'cnt', 's6_')):
             continue
         if a not in EST or r.get('infoCd') not in ('G', '?') or not ext.startswith(('b', '`')) or ext[2:3] != '1':
             continue
