@@ -22,10 +22,10 @@ const SECTIONS=[['mapa','Mapa situacional'],['resumen','Datos hidrometeorológic
 // 20-dic-2026 (Gilberto): «WeatherLink / CONAGUA» y «Lluvia registrada» se unen en «Lluvia observada» (tiempo real arriba, corte oficial SIH 24 h abajo; sihPage se dibuja dentro de weather-conagua-separado.js).
 // 29-nov-2026 (Gilberto): orden para el público: Ahora · Pronóstico · Ríos por cuenca · Lluvia y estaciones · Más información (grupos en portada-orden.js) · Temperatura y Estiaje dentro de Pronóstico (Estiaje al final), 29-nov-2026.
 const SYSTEMS={
- presas:{title:'Presas–Mezcalapa–Samaria y Carrizal',terms:['samaria','gonzalez','carrizal','mezcalapa','platanar','macayo','penitas']},
- serranos:{title:'Ríos Serranos–Grijalva',terms:['oxolotan','tapijulapa','teapa','puyacatengo','san joaquin','pueblo nuevo','rios de la sierra','pichucalco','gaviotas','el muelle','porvenir']},
+ presas:{title:'Presas–Mezcalapa–Samaria y Carrizal',terms:['samaria','gonzalez','carrizal','mezcalapa','platanar','macayo','penitas','huimanguillo','solidaridad','posta','ocotepec']},
+ serranos:{title:'Ríos Serranos–Grijalva',terms:['oxolotan','tapijulapa','teapa','puyacatengo','san joaquin','pueblo nuevo','rios de la sierra','pichucalco','gaviotas','el muelle','porvenir','rio de janeiro','chapultenango','zacajitic','mojostic','escalon','nichtalucum','nichtaculum']},
  tulija:{title:'Tulijá–Puxcatán–Chilapa',terms:['salto de agua','macuspana','tulija','puxcatan','chilapa']},
- usumacinta:{title:'Usumacinta',terms:['boca del cerro','san pedro','usumacinta']}
+ usumacinta:{title:'Usumacinta',terms:['boca del cerro','san pedro','usumacinta','jonuta','balancan','chacamax','chable'],excl:['nichtalucum','nichtaculum']}
 };
 const SUMMARY_ORDER={
  presas:['samaria','gonzalez','macayo','mezcalapa','platanar','penitas'],
@@ -83,7 +83,7 @@ function rainRows(id=null){
  for(const r of boletin){
   const day=String(r.fecha_hora_mensaje||'').slice(0,10),v=r.lluvia_24h_mm,txt=norm(r.estacion);
   if(day!==latestBoletin||r.estado_dato!=='observado'||!finite(v)||Number(v)<0)continue;
-  if(cfg&&!cfg.terms.some(t=>txt.includes(t)))continue;
+  if(cfg&&(!cfg.terms.some(t=>txt.includes(t))||(cfg.excl||[]).some(t=>txt.includes(t))))continue;
   boletinStations.add(canonEst(r.estacion));
   out.push({station:r.estacion,source:'CONAGUA Tabasco · boletín',h1:null,h6:null,h24:Number(v),h48:null,temp:null,hum:null,time:r.fecha_hora_mensaje,quality:'observado'});
  }
@@ -92,7 +92,7 @@ function rainRows(id=null){
  const goesSet=new Set();
  for(const r of (state.data.goesLluvia?.estaciones||[])){
   const t=Date.parse(r.hasta_utc||'');if(!(Date.now()-t<=3*3600e3))continue;
-  const txt=norm(r.estacion);if(cfg&&!cfg.terms.some(x=>txt.includes(x)))continue;
+  const txt=norm(r.estacion);if(cfg&&(!cfg.terms.some(x=>txt.includes(x))||(cfg.excl||[]).some(x=>txt.includes(x))))continue;
   goesSet.add(canonEst(r.estacion));
   out.push({station:r.estacion,source:'CONAGUA · GOES (satélite)',h1:r.lluvia_1h_mm,h6:null,h24:r.lluvia_24h_mm,h48:null,temp:null,hum:null,time:r.hasta_utc,quality:r.prevalidada_satelite?'GOES · escala pre-validada':'GOES · validada vs CONAGUA',goes:true});
  }
@@ -100,7 +100,7 @@ function rainRows(id=null){
   if(norm(r.estado_24h)!=='observado'||!finite(r.lluvia_24h_precedentes_mm))continue;
   if(norm(r.estacion)==='penitas'&&(Number(r.lluvia_24h_precedentes_mm)>150||r.advertencia))continue;
   const txt=norm(r.estacion);
-  if(cfg&&!cfg.terms.some(t=>txt.includes(t)))continue;
+  if(cfg&&(!cfg.terms.some(t=>txt.includes(t))||(cfg.excl||[]).some(t=>txt.includes(t))))continue;
   // No mezclar el corte anterior con el boletín vigente ni duplicar estaciones.
   if(latestBoletin&&(String(r.fecha_hora||'').slice(0,10)<latestBoletin||boletinStations.has(canonEst(r.estacion))))continue;
   if(goesSet.has(canonEst(r.estacion)))continue; // 24-dic: si la estación llega por GOES en tiempo real, manda el GOES
@@ -109,7 +109,7 @@ function rainRows(id=null){
  for(const r of weather()){
   if(!validWeather(r))continue;
   const txt=norm(`${r.nombre||''} ${r.ubicacion||''}`);
-  if(cfg&&!cfg.terms.some(t=>txt.includes(t)))continue;
+  if(cfg&&(!cfg.terms.some(t=>txt.includes(t))||(cfg.excl||[]).some(t=>txt.includes(t))))continue;
   const a=r.accumulations_mm||{};
   out.push({station:r.nombre,source:'WeatherLink',h1:a['1'],h6:a['6'],h24:m['24h']===true?a['24']:null,h48:m['48h']===true?a['48']:null,temp:fToC(r.temperature_f),hum:r.humidity_pct,time:r.observed_utc||r.last_updated_at,quality:r.quality||'Cloud',accumulationStatus:r.accumulation_status||{}});
  }
