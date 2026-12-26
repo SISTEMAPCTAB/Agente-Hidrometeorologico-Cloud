@@ -244,8 +244,8 @@ def niveles(ahora):
         disp = statistics.median([abs(x - des) for x in difs])
         tu = max(s)
         t_of = max(so)
-        # 25-dic-2026: si falta justo la lectura de la hora del boletín (un mensaje perdido), se usa la más cercana a <= 20 min
-        t_c = t_of if t_of in s else min((t for t in s if abs((t - t_of).total_seconds()) <= 1200), key=lambda t: abs((t - t_of).total_seconds()), default=None)
+        # 25-dic-2026: si falta justo la lectura de la hora del boletín (un mensaje perdido), se usa la más cercana a <= 60 min
+        t_c = t_of if t_of in s else min((t for t in s if abs((t - t_of).total_seconds()) <= 3600), key=lambda t: abs((t - t_of).total_seconds()), default=None)
         coincide = t_c is not None and abs(s[t_c] - des - so[t_of]) <= 0.10
         if disp > 0.03 or not coincide or (ahora - tu).total_seconds() > 2 * 3600:
             # 25-dic-2026: registrar por qué se descarta (Macuspana dejó de salir tras el boletín de las 18:00)
