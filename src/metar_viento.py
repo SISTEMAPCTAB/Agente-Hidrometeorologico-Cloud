@@ -26,7 +26,7 @@ def main():
         out['stations'].append({'nombre': EST[k], 'icao': k, 'latitude': m.get('lat'), 'longitude': m.get('lon'),
             'wind_mph': round(kt * 1.15078, 1) if isinstance(kt, (int, float)) else None,
             'wind_gust_mph': round(g * 1.15078, 1) if isinstance(g, (int, float)) else None,
-            'wind_dir_deg': dr if isinstance(dr, (int, float)) else None,   # 'VRB' = variable: sin rumbo
+            'wind_dir_deg': dr if isinstance(dr, (int, float)) and kt else None,   # 'VRB' = variable y calma (00000KT): sin rumbo
             'observed_utc': t.isoformat() if t else None, 'age_seconds': int((ahora - t).total_seconds()) if t else None,
             'raw': m.get('rawOb')})
     OUT.parent.mkdir(parents=True, exist_ok=True)
