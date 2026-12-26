@@ -1,19 +1,19 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-26T13:51:53.192874+00:00",
+ "run_utc": "2026-12-26T14:22:21.433150+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
    "icao": "MMCE",
    "latitude": 18.651,
    "longitude": -91.8,
-   "wind_mph": 4.6,
+   "wind_mph": 3.5,
    "wind_gust_mph": null,
-   "wind_dir_deg": 110,
-   "observed_utc": "2026-12-26T12:49:00+00:00",
-   "age_seconds": 3773,
-   "raw": "METAR MMCE 261249Z 11004KT 5SM SCT015 BKN040 20/15 A3020 RMK 8/700 HZY"
+   "wind_dir_deg": 100,
+   "observed_utc": "2026-12-26T13:43:00+00:00",
+   "age_seconds": 2361,
+   "raw": "METAR MMCE 261343Z 10003KT 7SM SCT015 BKN040 21/16 A3021 RMK 8/700"
   },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
@@ -23,9 +23,9 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-26T12:43:00+00:00",
-   "age_seconds": 4133,
-   "raw": "METAR MMVA 261243Z 00000KT 4SM OVC018 19/19 A3019 RMK 8/5// HZY"
+   "observed_utc": "2026-12-26T13:43:00+00:00",
+   "age_seconds": 2361,
+   "raw": "METAR MMVA 261343Z 00000KT 4SM BKN018 20/19 A3019 RMK 8/500 HZY"
   },
   {
    "nombre": "Aeropuerto de Veracruz (METAR)",
@@ -35,9 +35,9 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-26T12:43:00+00:00",
-   "age_seconds": 4133,
-   "raw": "METAR MMVR 261243Z 00000KT 6SM OVC050 17/16 A3022 RMK 8/5// HZ BINOVC"
+   "observed_utc": "2026-12-26T13:43:00+00:00",
+   "age_seconds": 2361,
+   "raw": "METAR MMVR 261343Z 00000KT 7SM OVC050 18/16 A3023 RMK 8/5// HZY BINOVC"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
@@ -47,9 +47,9 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-26T12:40:00+00:00",
-   "age_seconds": 4313,
-   "raw": "METAR MMMT 261240Z 00000KT 4SM OVC010CB 18/18 A3021 RMK 8/9// HZY"
+   "observed_utc": "2026-12-26T13:40:00+00:00",
+   "age_seconds": 2541,
+   "raw": "METAR MMMT 261340Z 00000KT 6SM BKN200 19/19 A3021 RMK 8/003"
   }
  ]
 }
