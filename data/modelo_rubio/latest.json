@@ -1,8 +1,8 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia · pronóstico experimental 0–72 h",
  "version": "V111kw",
- "calculado_utc": "2026-12-26T14:35:32.430Z",
- "lectura": "Lectura 26/12, 08:35",
+ "calculado_utc": "2026-12-26T14:47:33.978Z",
+ "lectura": "Lectura 26/12, 08:47",
  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2026-12-26 06 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2026-12-25; respaldo ensamble SMN / NOAA",
  "estaciones": [
   {
@@ -241,21 +241,21 @@
   {
    "estacion": "Río Puxcatán · Macuspana",
    "h24": {
-    "nivel_m": 7.54,
-    "gasto_m3s": 247.3,
+    "nivel_m": 7.69,
+    "gasto_m3s": 264.9,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 7.48,
-    "gasto_m3s": 240.5,
+    "nivel_m": 7.7,
+    "gasto_m3s": 262.8,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 8.0,
-    "gasto_m3s": 295.1,
+    "nivel_m": 8.25,
+    "gasto_m3s": 335.9,
     "situacion": "Normal"
    },
-   "pico": "8.00 m 29/12, 04:00"
+   "pico": "8.25 m 29/12, 04:00"
   }
  ],
  "etiquetas": "Río · estación hidrométrica",
@@ -634,50 +634,50 @@
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 0.6,
-   "Teapa": 0.6,
-   "San Joaquín": 0.6,
-   "Puyacatengo": 0.6,
-   "Pueblo Nuevo": 0.6
+   "Tapijulapa": 0.8,
+   "Teapa": 0.8,
+   "San Joaquín": 0.8,
+   "Puyacatengo": 0.8,
+   "Pueblo Nuevo": 0.8
   },
-  "edad_max_h": 0.6,
+  "edad_max_h": 0.8,
   "sin_lectura": [],
   "heredadas": [],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 0.6,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 0.6,
+    "nivel_h": 0.8,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 0.6,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.2
+    "gasto_h": 0.4
    },
    "González": {
-    "nivel_h": 0.6,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.2
+    "gasto_h": 0.4
    },
    "Boca del Cerro": {
-    "nivel_h": 0.6,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.2
+    "gasto_h": 0.4
    },
    "Salto de Agua": {
-    "nivel_h": 0.6,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.2
+    "gasto_h": 0.4
    },
    "Macuspana": {
-    "nivel_h": 0.6,
+    "nivel_h": 0.8,
     "estado": "observado",
-    "gasto_h": 0.2
+    "gasto_h": 0.4
    }
   },
   "version_codigo": "V111kw",
@@ -1779,147 +1779,147 @@
     ],
     [
      2,
-     7.59
+     7.6
     ],
     [
      4,
-     7.59
-    ],
-    [
-     6,
-     7.57
-    ],
-    [
-     8,
-     7.56
-    ],
-    [
-     10,
-     7.55
-    ],
-    [
-     12,
-     7.53
-    ],
-    [
-     14,
-     7.52
-    ],
-    [
-     16,
-     7.52
-    ],
-    [
-     18,
-     7.52
-    ],
-    [
-     20,
-     7.52
-    ],
-    [
-     22,
-     7.52
-    ],
-    [
-     24,
-     7.54
-    ],
-    [
-     26,
-     7.55
-    ],
-    [
-     28,
-     7.54
-    ],
-    [
-     30,
-     7.52
-    ],
-    [
-     32,
-     7.5
-    ],
-    [
-     34,
-     7.49
-    ],
-    [
-     36,
-     7.48
-    ],
-    [
-     38,
-     7.47
-    ],
-    [
-     40,
-     7.46
-    ],
-    [
-     42,
-     7.46
-    ],
-    [
-     44,
-     7.47
-    ],
-    [
-     46,
-     7.47
-    ],
-    [
-     48,
-     7.49
-    ],
-    [
-     50,
-     7.54
-    ],
-    [
-     52,
      7.62
     ],
     [
-     54,
+     6,
+     7.61
+    ],
+    [
+     8,
+     7.61
+    ],
+    [
+     10,
+     7.61
+    ],
+    [
+     12,
+     7.61
+    ],
+    [
+     14,
+     7.61
+    ],
+    [
+     16,
+     7.62
+    ],
+    [
+     18,
+     7.63
+    ],
+    [
+     20,
+     7.64
+    ],
+    [
+     22,
+     7.66
+    ],
+    [
+     24,
+     7.69
+    ],
+    [
+     26,
+     7.71
+    ],
+    [
+     28,
+     7.71
+    ],
+    [
+     30,
+     7.71
+    ],
+    [
+     32,
      7.7
     ],
     [
-     56,
+     34,
+     7.7
+    ],
+    [
+     36,
+     7.7
+    ],
+    [
+     38,
+     7.69
+    ],
+    [
+     40,
+     7.68
+    ],
+    [
+     42,
+     7.68
+    ],
+    [
+     44,
+     7.7
+    ],
+    [
+     46,
+     7.7
+    ],
+    [
+     48,
+     7.72
+    ],
+    [
+     50,
      7.77
     ],
     [
+     52,
+     7.85
+    ],
+    [
+     54,
+     7.94
+    ],
+    [
+     56,
+     8.01
+    ],
+    [
      58,
-     7.83
+     8.07
     ],
     [
      60,
-     7.89
+     8.13
     ],
     [
      62,
-     7.95
+     8.19
     ],
     [
      64,
-     7.98
+     8.22
     ],
     [
      66,
-     7.99
+     8.23
     ],
     [
      68,
-     8.0
+     8.25
     ],
     [
      70,
-     8.0
+     8.25
     ],
     [
      72,
-     8.0
+     8.25
     ]
    ]
   },
@@ -4071,23 +4071,23 @@
    "nivel_actual": 7.59,
    "cambios": {
     "h24": [
-     7.51,
-     7.54
+     7.85,
+     7.69
     ],
     "h36": [
-     7.4,
-     7.48
+     7.87,
+     7.7
     ],
     "h72": [
-     8.62,
-     8.0
+     9.25,
+     8.25
     ]
    }
   },
   "macuspana_serie_ajuste_m": {
-   "24": 0.0,
-   "36": 0.0,
-   "72": 0.0
+   "24": 0.15,
+   "36": 0.22,
+   "72": 0.25
   },
   "salto_h72_floodhub": [
    7.42,
@@ -4098,11 +4098,11 @@
    "Macuspana": 7.84,
    "Tapijulapa": 17.17,
    "Teapa": 34.87,
-   "San Joaquín": 23.05,
+   "San Joaquín": 23.06,
    "Pueblo Nuevo": 6.81
   },
   "sombra_tulija_capacidad_v111kj": {
-   "corrida": "2026-12-26T14:35:32.430Z",
+   "corrida": "2026-12-26T14:47:33.978Z",
    "h0": 7.24,
    "clase_h0": null,
    "h24": 7,
