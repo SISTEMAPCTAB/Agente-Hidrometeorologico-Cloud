@@ -247,9 +247,10 @@ def niveles(ahora):
         # 25-dic-2026: si falta justo la lectura de la hora del boletín (un mensaje perdido), se usa la más cercana a <= 60 min
         t_c = t_of if t_of in s else min((t for t in s if abs((t - t_of).total_seconds()) <= 3600), key=lambda t: abs((t - t_of).total_seconds()), default=None)
         coincide = t_c is not None and abs(s[t_c] - des - so[t_of]) <= 0.10
-        if disp > 0.03 or not coincide or (ahora - tu).total_seconds() > 2 * 3600:
+        lim = 0.05 if nom == 'Boca del Cerro' else 0.03   # 25-dic-2026 (Gilberto): Boca del Cerro con límite de 5 cm
+        if disp > lim or not coincide or (ahora - tu).total_seconds() > 2 * 3600:
             # 25-dic-2026: registrar por qué se descarta (Macuspana dejó de salir tras el boletín de las 18:00)
-            desc.append({'estacion': nom, 'razon': 'dispersión %.3f m' % disp if disp > 0.03 else ('no coincide con el boletín de %s (GOES %s, boletín %s)' % (t_of.strftime('%H:%MZ'), round(s[t_of] - des, 2) if t_of in s else 'sin lectura a esa hora', so[t_of]) if not coincide else 'última lectura GOES con más de 2 h (%s)' % tu.strftime('%H:%MZ')), 'ultimo_mensaje_utc': tx.get(a)})
+            desc.append({'estacion': nom, 'razon': 'dispersión %.3f m' % disp if disp > lim else ('no coincide con el boletín de %s (GOES %s, boletín %s)' % (t_of.strftime('%H:%MZ'), round(s[t_of] - des, 2) if t_of in s else 'sin lectura a esa hora', so[t_of]) if not coincide else 'última lectura GOES con más de 2 h (%s)' % tu.strftime('%H:%MZ')), 'ultimo_mensaje_utc': tx.get(a)})
             continue
         horas = [[t.strftime('%Y-%m-%dT%H:%MZ'), round(v - des, 2)] for t, v in sorted(s.items()) if t > t_of and t.minute == 0]
         out.append({'estacion': nom, 'rio': rio, 'id_goes': a, 'nivel_m': round(s[tu] - des, 2), 'hora_utc': tx.get(a, tu.strftime('%Y-%m-%dT%H:%MZ')),
