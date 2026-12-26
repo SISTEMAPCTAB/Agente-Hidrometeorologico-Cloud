@@ -1,7 +1,7 @@
 {
-  "run_utc": "2026-12-26T06:21:58.723504+00:00",
-  "run_local": "2026-12-26T00:21:58.723504-06:00",
-  "coverage_hours": 2700.34,
+  "run_utc": "2026-12-26T06:51:43.229606+00:00",
+  "run_local": "2026-12-26T00:51:43.229606-06:00",
+  "coverage_hours": 2700.84,
   "stations": [
     {
       "nombre": "ACALA PCIVILCHIAPAS",
@@ -18,7 +18,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-17T19:13:00+00:00",
       "last_updated_at": "Dec 17, 2026/ 1:13 PM",
-      "age_seconds": 731338,
+      "age_seconds": 733123,
       "temperature_f": 80.0,
       "humidity_pct": 63.0,
       "wind_mph": 1.0,
@@ -96,16 +96,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 59,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 43,
       "temperature_f": 60.0,
       "humidity_pct": 88.0,
-      "wind_mph": 2.0,
-      "wind_dir_deg": 20.0,
+      "wind_mph": 0.0,
+      "wind_dir_deg": null,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.32,
+      "barometer_inhg": 30.31,
       "source_url": "https://www.weatherlink.com/map/data/station/53d370e6-a6a4-424d-bb54-b4a4fa8b48a8",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -117,7 +117,7 @@
         "st_max_c": 15.6,
         "st_max_hora": "00:21",
         "st_hr": 88.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -132,12 +132,12 @@
         "n": 35
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 14.5,
+        "24": 9.7,
         "48": 69.1,
         "72": 69.1,
         "96": 69.1,
@@ -149,7 +149,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -160,8 +160,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 14.5,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 9.7,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "ASUR Villahermosa",
@@ -176,16 +176,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:36+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 23,
+      "observed_utc": "2026-12-26T06:51:36+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 7,
       "temperature_f": 68.0,
       "humidity_pct": 99.0,
-      "wind_mph": 0.0,
-      "wind_dir_deg": null,
+      "wind_mph": 1.0,
+      "wind_dir_deg": 40.0,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.21,
+      "barometer_inhg": 30.2,
       "source_url": "https://www.weatherlink.com/map/data/station/77ead3a5-9f34-4f2d-aa8d-2dfeed3eba4f",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -197,7 +197,7 @@
         "st_max_c": 20.0,
         "st_max_hora": "00:21",
         "st_hr": 99.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -212,12 +212,12 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 5.6,
+        "24": 4.8,
         "48": 8.9,
         "72": 8.9,
         "96": 8.9,
@@ -229,7 +229,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -240,8 +240,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 5.6,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 4.8,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "ATA",
@@ -256,9 +256,9 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:59.310323+00:00",
+      "observed_utc": "2026-12-26T06:51:43.708041+00:00",
       "last_updated_at": "--",
-      "age_seconds": 1798266119,
+      "age_seconds": 1798267903,
       "temperature_f": null,
       "humidity_pct": null,
       "wind_mph": null,
@@ -269,7 +269,7 @@
       "source_url": "https://www.weatherlink.com/map/data/station/4a24b77f-0bb9-4885-8258-d82b9487d759",
       "temp_dia": null,
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
@@ -313,16 +313,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 59,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 43,
       "temperature_f": 57.0,
       "humidity_pct": 95.0,
       "wind_mph": 4.0,
-      "wind_dir_deg": 278.0,
+      "wind_dir_deg": 269.0,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.27,
+      "barometer_inhg": 30.26,
       "source_url": "https://www.weatherlink.com/map/data/station/83de353f-1000-4ce4-90c2-f13d47f3bb3a",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -334,7 +334,7 @@
         "st_max_c": 13.9,
         "st_max_hora": "00:21",
         "st_hr": 95.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -349,7 +349,7 @@
         "n": 26
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
@@ -393,13 +393,13 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:36+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 23,
+      "observed_utc": "2026-12-26T06:51:36+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 8,
       "temperature_f": 68.0,
-      "humidity_pct": 94.0,
-      "wind_mph": 1.0,
-      "wind_dir_deg": 59.0,
+      "humidity_pct": 95.0,
+      "wind_mph": 0.0,
+      "wind_dir_deg": null,
       "wind_gust_mph": null,
       "wind_dir_text": null,
       "barometer_inhg": 30.25,
@@ -414,7 +414,7 @@
         "st_max_c": 20.0,
         "st_max_hora": "00:21",
         "st_hr": 94.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -429,12 +429,12 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 4.6,
+        "24": 3.8,
         "48": 19.6,
         "72": 19.6,
         "96": 19.6,
@@ -446,7 +446,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -457,8 +457,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 4.6,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 3.8,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "CHAPULTENANGO PCIVILCHIAPAS",
@@ -473,13 +473,13 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 59,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 44,
       "temperature_f": 59.0,
       "humidity_pct": 96.0,
-      "wind_mph": 0.0,
-      "wind_dir_deg": null,
+      "wind_mph": 1.0,
+      "wind_dir_deg": 71.0,
       "wind_gust_mph": null,
       "wind_dir_text": null,
       "barometer_inhg": 30.31,
@@ -494,7 +494,7 @@
         "st_max_c": 15.0,
         "st_max_hora": "00:21",
         "st_hr": 96.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -509,12 +509,12 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 26.4,
+        "24": 24.1,
         "48": 86.9,
         "72": 86.9,
         "96": 86.9,
@@ -526,7 +526,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -537,8 +537,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 26.4,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 24.1,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "CHILÓN PCIVILCHIAPAS",
@@ -555,7 +555,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-26T05:37:00+00:00",
       "last_updated_at": "Dec 25, 2026/ 11:37 PM",
-      "age_seconds": 2699,
+      "age_seconds": 4484,
       "temperature_f": 58.0,
       "humidity_pct": 89.0,
       "wind_mph": 0.0,
@@ -574,7 +574,7 @@
         "st_max_c": 15.6,
         "st_max_hora": "09:21",
         "st_hr": 89.0,
-        "n": 31
+        "n": 32
       },
       "temp_ayer": {
         "fecha": "2026-12-24",
@@ -651,7 +651,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-22T00:06:00+00:00",
       "last_updated_at": "Dec 21, 2026/ 6:06 PM",
-      "age_seconds": 368159,
+      "age_seconds": 369944,
       "temperature_f": 70.0,
       "humidity_pct": 85.0,
       "wind_mph": 1.0,
@@ -731,7 +731,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-08-11T22:30:00+00:00",
       "last_updated_at": "Aug 11, 2026/ 4:30 PM",
-      "age_seconds": 11778720,
+      "age_seconds": 11780504,
       "temperature_f": 90.0,
       "humidity_pct": 71.0,
       "wind_mph": 12.0,
@@ -788,7 +788,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-03-27T17:00:53+00:00",
       "last_updated_at": "Mar 27, 2026/ 11:00 AM",
-      "age_seconds": 23635267,
+      "age_seconds": 23637051,
       "temperature_f": 81.0,
       "humidity_pct": 9.0,
       "wind_mph": 2.0,
@@ -843,28 +843,28 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 60,
-      "temperature_f": 67.0,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 44,
+      "temperature_f": 66.0,
       "humidity_pct": 90.0,
       "wind_mph": 0.0,
       "wind_dir_deg": null,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.21,
+      "barometer_inhg": 30.2,
       "source_url": "https://www.weatherlink.com/map/data/station/518d187c-15e3-4e0c-acff-ef61f201d588",
       "temp_dia": {
         "fecha": "2026-12-26",
         "desde": "00:21",
         "max_c": 19.4,
         "max_hora": "00:21",
-        "min_c": 19.4,
-        "min_hora": "00:21",
+        "min_c": 18.9,
+        "min_hora": "00:51",
         "st_max_c": 19.4,
         "st_max_hora": "00:21",
         "st_hr": 90.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -879,7 +879,7 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": true,
       "accumulations_mm": {
         "1": 0.0,
@@ -925,7 +925,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-11-28T17:58:00+00:00",
       "last_updated_at": "Nov 28, 2026/ 11:58 AM",
-      "age_seconds": 2377440,
+      "age_seconds": 2379224,
       "temperature_f": null,
       "humidity_pct": null,
       "wind_mph": null,
@@ -982,7 +982,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-26T05:00:00+00:00",
       "last_updated_at": "Dec 25, 2026/ 11:00 PM",
-      "age_seconds": 4920,
+      "age_seconds": 6705,
       "temperature_f": null,
       "humidity_pct": null,
       "wind_mph": null,
@@ -1062,7 +1062,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-26T01:41:00+00:00",
       "last_updated_at": "Dec 25, 2026/ 7:41 PM",
-      "age_seconds": 16860,
+      "age_seconds": 18645,
       "temperature_f": 64.0,
       "humidity_pct": 87.0,
       "wind_mph": 0.0,
@@ -1097,11 +1097,11 @@
       },
       "increment_mm": null,
       "increment_method": "sin_dato",
-      "rollover_uncertain_24h": true,
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 3.0,
+        "24": 2.5,
         "48": 18.5,
         "72": 18.5,
         "96": 18.5,
@@ -1113,7 +1113,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -1124,8 +1124,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 3.0,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 2.5,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "JUÁREZ PCIVILCHIAPAS",
@@ -1140,28 +1140,28 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 60,
-      "temperature_f": 65.0,
-      "humidity_pct": 93.0,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 45,
+      "temperature_f": 64.0,
+      "humidity_pct": 94.0,
       "wind_mph": 0.0,
       "wind_dir_deg": null,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.25,
+      "barometer_inhg": 30.24,
       "source_url": "https://www.weatherlink.com/map/data/station/05721cd1-e674-4345-ae4b-f1c69587da25",
       "temp_dia": {
         "fecha": "2026-12-26",
         "desde": "00:21",
         "max_c": 18.3,
         "max_hora": "00:21",
-        "min_c": 18.3,
-        "min_hora": "00:21",
+        "min_c": 17.8,
+        "min_hora": "00:51",
         "st_max_c": 18.3,
         "st_max_hora": "00:21",
         "st_hr": 93.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -1176,12 +1176,12 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 23.9,
+        "24": 21.4,
         "48": 84.4,
         "72": 84.7,
         "96": 84.7,
@@ -1193,7 +1193,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -1204,8 +1204,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 23.9,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 21.4,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "La Pampa",
@@ -1222,7 +1222,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-11-26T20:15:00+00:00",
       "last_updated_at": "Nov 26, 2026/ 2:15 PM",
-      "age_seconds": 2542020,
+      "age_seconds": 2543805,
       "temperature_f": 71.0,
       "humidity_pct": 93.0,
       "wind_mph": 0.0,
@@ -1279,7 +1279,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-03T18:30:00+00:00",
       "last_updated_at": "Dec 03, 2026/ 12:30 PM",
-      "age_seconds": 1943520,
+      "age_seconds": 1945305,
       "temperature_f": null,
       "humidity_pct": null,
       "wind_mph": 6.0,
@@ -1359,7 +1359,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-26T06:00:00+00:00",
       "last_updated_at": "Dec 26, 2026/ 12:00 AM",
-      "age_seconds": 1320,
+      "age_seconds": 3105,
       "temperature_f": 66.0,
       "humidity_pct": 66.0,
       "wind_mph": 0.0,
@@ -1378,7 +1378,7 @@
         "st_max_c": 18.9,
         "st_max_hora": "00:00",
         "st_hr": 66.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -1392,8 +1392,8 @@
         "st_hr": 64.0,
         "n": 47
       },
-      "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_mm": null,
+      "increment_method": "sin_dato",
       "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
@@ -1437,16 +1437,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:22:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:22 AM",
-      "age_seconds": 0,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 46,
       "temperature_f": 63.0,
       "humidity_pct": 94.0,
-      "wind_mph": 0.0,
-      "wind_dir_deg": null,
+      "wind_mph": 1.0,
+      "wind_dir_deg": 209.0,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 29.93,
+      "barometer_inhg": 29.92,
       "source_url": "https://www.weatherlink.com/map/data/station/00f3c40c-9bbf-4d71-9ca0-5b035962e911",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -1458,7 +1458,7 @@
         "st_max_c": 17.2,
         "st_max_hora": "00:22",
         "st_hr": 94.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -1473,12 +1473,12 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 15.5,
+        "24": 14.5,
         "48": 48.8,
         "72": 48.8,
         "96": 48.8,
@@ -1490,7 +1490,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -1501,8 +1501,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 15.5,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 14.5,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "PALENQUE PCIVILCHIAPAS",
@@ -1517,16 +1517,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 60,
-      "temperature_f": 66.0,
-      "humidity_pct": 87.0,
-      "wind_mph": 0.0,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 46,
+      "temperature_f": null,
+      "humidity_pct": null,
+      "wind_mph": null,
       "wind_dir_deg": null,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.25,
+      "barometer_inhg": 30.24,
       "source_url": "https://www.weatherlink.com/map/data/station/58c7addf-e60b-414f-baec-0f1a2d7073da",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -1553,7 +1553,7 @@
         "n": 32
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
@@ -1599,7 +1599,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-26T06:00:00+00:00",
       "last_updated_at": "Dec 26, 2026/ 12:00 AM",
-      "age_seconds": 1321,
+      "age_seconds": 3106,
       "temperature_f": 65.0,
       "humidity_pct": 96.0,
       "wind_mph": 0.0,
@@ -1618,7 +1618,7 @@
         "st_max_c": 18.3,
         "st_max_hora": "00:00",
         "st_hr": 96.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -1632,8 +1632,8 @@
         "st_hr": 96.0,
         "n": 48
       },
-      "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_mm": null,
+      "increment_method": "sin_dato",
       "rollover_uncertain_24h": true,
       "accumulations_mm": {
         "1": 0.0,
@@ -1671,17 +1671,17 @@
       "nombre_fuente": "PICHUCALCO PCIVILCHIAPAS",
       "latitude": 17.512046894474906,
       "longitude": -93.12037257077688,
-      "daily_mm": 0.0,
+      "daily_mm": 0.3,
       "storm_mm": null,
       "storm_start": null,
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:22:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:22 AM",
-      "age_seconds": 1,
-      "temperature_f": 65.0,
-      "humidity_pct": 96.0,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 46,
+      "temperature_f": 64.0,
+      "humidity_pct": 97.0,
       "wind_mph": 0.0,
       "wind_dir_deg": null,
       "wind_gust_mph": null,
@@ -1693,12 +1693,12 @@
         "desde": "00:22",
         "max_c": 18.3,
         "max_hora": "00:22",
-        "min_c": 18.3,
-        "min_hora": "00:22",
+        "min_c": 17.8,
+        "min_hora": "00:51",
         "st_max_c": 18.3,
         "st_max_hora": "00:22",
         "st_hr": 96.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -1712,24 +1712,24 @@
         "st_hr": 84.0,
         "n": 48
       },
-      "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_mm": 0.3,
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": true,
       "accumulations_mm": {
-        "1": 0.0,
-        "6": 0.7,
+        "1": 0.3,
+        "6": 0.8,
         "24": 5.8,
-        "48": 10.4,
-        "72": 10.4,
-        "96": 10.4,
-        "120": 10.4,
-        "d08": 3.5,
+        "48": 10.7,
+        "72": 10.7,
+        "96": 10.7,
+        "120": 10.7,
+        "d08": 3.8,
         "c08": 6.9,
         "c06": 5.9
       },
       "accumulation_status": {
-        "1": "exacto_reconstruido",
-        "6": "exacto_reconstruido",
+        "1": "minimo_observado",
+        "6": "minimo_observado",
         "24": "minimo_observado",
         "48": "minimo_observado",
         "72": "minimo_observado",
@@ -1742,7 +1742,7 @@
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
       "reconstructed_24h_mm_raw": 5.8,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 1h/6h/24h/48h/72h/96h/120h"
     },
     {
       "nombre": "REFORMA PCIVILCHIAPAS",
@@ -1759,7 +1759,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-24T06:58:00+00:00",
       "last_updated_at": "Dec 24, 2026/ 12:58 AM",
-      "age_seconds": 170641,
+      "age_seconds": 172426,
       "temperature_f": 78.0,
       "humidity_pct": 100.0,
       "wind_mph": 0.0,
@@ -1837,11 +1837,11 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 61,
-      "temperature_f": 66.0,
-      "humidity_pct": 91.0,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 46,
+      "temperature_f": null,
+      "humidity_pct": null,
       "wind_mph": 0.0,
       "wind_dir_deg": null,
       "wind_gust_mph": null,
@@ -1873,12 +1873,12 @@
         "n": 26
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 1.3,
+        "24": 1.0,
         "48": 49.3,
         "72": 49.3,
         "96": 49.3,
@@ -1890,7 +1890,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -1901,8 +1901,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 1.3,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 1.0,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "SAN CAYETANO CONSOLA",
@@ -1917,16 +1917,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:22:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:22 AM",
-      "age_seconds": 1,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 46,
       "temperature_f": 66.0,
       "humidity_pct": 93.0,
       "wind_mph": 0.0,
       "wind_dir_deg": null,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.18,
+      "barometer_inhg": 30.17,
       "source_url": "https://www.weatherlink.com/map/data/station/a0fb45f0-742f-4136-98fb-024bcc3d9e36",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -1938,7 +1938,7 @@
         "st_max_c": 18.9,
         "st_max_hora": "00:22",
         "st_hr": 93.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -1953,12 +1953,12 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 24.4,
+        "24": 23.9,
         "48": 79.8,
         "72": 79.8,
         "96": 79.8,
@@ -1970,7 +1970,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -1981,8 +1981,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 24.4,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 23.9,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "SEMAR Capitanía de Pto. Alvarado, Ver.",
@@ -1997,16 +1997,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:06+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 55,
+      "observed_utc": "2026-12-26T06:51:44+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 2,
       "temperature_f": 67.0,
-      "humidity_pct": 85.0,
-      "wind_mph": 4.0,
-      "wind_dir_deg": 287.0,
+      "humidity_pct": 84.0,
+      "wind_mph": 7.0,
+      "wind_dir_deg": 298.0,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.29,
+      "barometer_inhg": 30.27,
       "source_url": "https://www.weatherlink.com/map/data/station/cf76e43a-f5ed-4822-9453-9804b01cc970",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -2018,7 +2018,7 @@
         "st_max_c": 19.4,
         "st_max_hora": "00:21",
         "st_hr": 85.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -2032,12 +2032,12 @@
         "st_hr": 73.0,
         "n": 32
       },
-      "increment_mm": 7.1,
-      "increment_method": "rollover_sin_puente",
+      "increment_mm": 0.0,
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": true,
       "accumulations_mm": {
         "1": 7.1,
-        "6": 14.2,
+        "6": 9.6,
         "24": 15.8,
         "48": 44.0,
         "72": 44.0,
@@ -2079,7 +2079,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-25T15:15:18+00:00",
       "last_updated_at": "Dec 25, 2026/ 9:15 AM",
-      "age_seconds": 54403,
+      "age_seconds": 56188,
       "temperature_f": 72.0,
       "humidity_pct": 81.0,
       "wind_mph": 7.0,
@@ -2157,13 +2157,13 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:19+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 42,
-      "temperature_f": 70.0,
+      "observed_utc": "2026-12-26T06:51:30+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 16,
+      "temperature_f": 69.0,
       "humidity_pct": 77.0,
-      "wind_mph": 2.0,
-      "wind_dir_deg": 70.0,
+      "wind_mph": 1.0,
+      "wind_dir_deg": 73.0,
       "wind_gust_mph": null,
       "wind_dir_text": null,
       "barometer_inhg": 30.21,
@@ -2173,12 +2173,12 @@
         "desde": "00:21",
         "max_c": 21.1,
         "max_hora": "00:21",
-        "min_c": 21.1,
-        "min_hora": "00:21",
+        "min_c": 20.6,
+        "min_hora": "00:51",
         "st_max_c": 21.1,
         "st_max_hora": "00:21",
         "st_hr": 77.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -2193,7 +2193,7 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
@@ -2237,9 +2237,9 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:15:00+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:15 AM",
-      "age_seconds": 421,
+      "observed_utc": "2026-12-26T06:45:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:45 AM",
+      "age_seconds": 407,
       "temperature_f": 66.0,
       "humidity_pct": 96.0,
       "wind_mph": 0.0,
@@ -2258,7 +2258,7 @@
         "st_max_c": 18.9,
         "st_max_hora": "00:15",
         "st_hr": 96.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -2273,12 +2273,12 @@
         "n": 48
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
-      "rollover_uncertain_24h": true,
+      "increment_method": "diferencia_diaria",
+      "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
         "6": 0.0,
-        "24": 13.2,
+        "24": 11.9,
         "48": 64.5,
         "72": 64.5,
         "96": 64.5,
@@ -2290,7 +2290,7 @@
       "accumulation_status": {
         "1": "exacto_reconstruido",
         "6": "exacto_reconstruido",
-        "24": "minimo_observado",
+        "24": "exacto_reconstruido",
         "48": "minimo_observado",
         "72": "minimo_observado",
         "96": "minimo_observado",
@@ -2301,8 +2301,8 @@
       "d08_desde_local": "2026-12-25T08:00:00-06:00",
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
-      "reconstructed_24h_mm_raw": 13.2,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 24h/48h/72h/96h/120h"
+      "reconstructed_24h_mm_raw": 11.9,
+      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 48h/72h/96h/120h"
     },
     {
       "nombre": "Urrutia",
@@ -2319,7 +2319,7 @@
       "rain_rate_mmh": null,
       "observed_utc": "2026-12-23T21:19:01+00:00",
       "last_updated_at": "Dec 23, 2026/ 3:19 PM",
-      "age_seconds": 205380,
+      "age_seconds": 207166,
       "temperature_f": 88.0,
       "humidity_pct": 85.0,
       "wind_mph": 0.0,
@@ -2362,7 +2362,7 @@
         "48": 0.0,
         "72": 0.0,
         "96": 0.0,
-        "120": 3.3,
+        "120": 3.0,
         "d08": 0.0,
         "c08": 0.0,
         "c06": 0.0
@@ -2374,7 +2374,7 @@
         "48": "exacto_reconstruido",
         "72": "exacto_reconstruido",
         "96": "exacto_reconstruido",
-        "120": "minimo_observado",
+        "120": "exacto_reconstruido",
         "d08": "exacto_reconstruido",
         "c08": "exacto_reconstruido"
       },
@@ -2382,7 +2382,7 @@
       "c08_hasta_local": "2026-12-25T08:00:00-06:00",
       "c06_hasta_local": "2026-12-25T06:00:00-06:00",
       "reconstructed_24h_mm_raw": 0.0,
-      "quality": "Cloud + ventanas con mínimo observado por cruce de medianoche: 120h"
+      "quality": "Cloud"
     },
     {
       "nombre": "Yaxhá - INSIVUMEH PETEN",
@@ -2397,16 +2397,16 @@
       "monthly_native_mm": null,
       "yearly_native_mm": null,
       "rain_rate_mmh": null,
-      "observed_utc": "2026-12-26T06:21:56+00:00",
-      "last_updated_at": "Dec 26, 2026/ 12:21 AM",
-      "age_seconds": 6,
+      "observed_utc": "2026-12-26T06:51:00+00:00",
+      "last_updated_at": "Dec 26, 2026/ 12:51 AM",
+      "age_seconds": 47,
       "temperature_f": 66.0,
       "humidity_pct": 94.0,
       "wind_mph": 3.0,
-      "wind_dir_deg": 208.0,
+      "wind_dir_deg": 174.0,
       "wind_gust_mph": null,
       "wind_dir_text": null,
-      "barometer_inhg": 30.07,
+      "barometer_inhg": 30.06,
       "source_url": "https://www.weatherlink.com/map/data/station/c7cd2939-bb5b-4724-a033-ee7fceaf240e",
       "temp_dia": {
         "fecha": "2026-12-26",
@@ -2418,7 +2418,7 @@
         "st_max_c": 18.9,
         "st_max_hora": "00:21",
         "st_hr": 94.0,
-        "n": 1
+        "n": 2
       },
       "temp_ayer": {
         "fecha": "2026-12-25",
@@ -2433,7 +2433,7 @@
         "n": 30
       },
       "increment_mm": 0.0,
-      "increment_method": "rollover_sin_puente",
+      "increment_method": "diferencia_diaria",
       "rollover_uncertain_24h": false,
       "accumulations_mm": {
         "1": 0.0,
