@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-26T08:17:02.845866-06:00",
+  "run_local": "2026-12-26T08:28:38.753902-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-26T06:00:00-06:00",
   "messages_scanned": 34,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 26,
-  "sources_updated": [],
+  "pdfs_skipped_duplicate_content": 25,
+  "sources_updated": [
+    "FUENTE2"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (35 correos)",
-  "max_uid_asunto": 69622,
-  "asuntos_locales_adicionales": 13,
+  "busqueda": "por asunto (36 correos)",
+  "max_uid_asunto": 69624,
+  "asuntos_locales_adicionales": 14,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69624",
+      "fecha": "2026-12-26T08:25",
+      "asunto": "Se envía Boletín de Hidrometría y Climatología de 8 am.",
+      "pdf": [
+        "Boletin del 26 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69622",
       "fecha": "2026-12-26T06:26",
@@ -204,14 +214,6 @@
       "uid": "69519",
       "fecha": "2026-12-24T08:34",
       "asunto": "​Se envía Boletín de Hidrometría y Climatología de 8 am",
-      "pdf": [
-        "Boletin del 24 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69513",
-      "fecha": "2026-12-24T06:20",
-      "asunto": "​Se envía Boletín de Hidrometría y Climatología de 6 am",
       "pdf": [
         "Boletin del 24 de Diciembre del 2026.pdf"
       ]
