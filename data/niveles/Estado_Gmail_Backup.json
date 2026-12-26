@@ -1,21 +1,31 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-26T06:25:02.730758-06:00",
+  "run_local": "2026-12-26T06:29:24.613194-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-25T18:00:00-06:00",
-  "messages_scanned": 33,
+  "messages_scanned": 34,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 24,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE2"
+  ],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (34 correos)",
-  "max_uid_asunto": 69604,
-  "asuntos_locales_adicionales": 12,
+  "busqueda": "por asunto (35 correos)",
+  "max_uid_asunto": 69622,
+  "asuntos_locales_adicionales": 13,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69622",
+      "fecha": "2026-12-26T06:26",
+      "asunto": "Se envía Boletín de Hidrometría y Climatología de 6 am",
+      "pdf": [
+        "Boletin del 26 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69604",
       "fecha": "2026-12-25T18:24",
@@ -206,14 +216,6 @@
       "asunto": "​Se envía Boletín de Hidrometría y Climatología de 6 am",
       "pdf": [
         "Boletin del 24 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69492",
-      "fecha": "2026-12-23T17:57",
-      "asunto": "SE ENVÍA REPORTE DE NIVELES DE LAS 18:00 HORAS",
-      "pdf": [
-        "Niveles del 23 de Diciembre del 2026.pdf"
       ]
     }
   ]
