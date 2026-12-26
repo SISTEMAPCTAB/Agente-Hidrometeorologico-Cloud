@@ -1,7 +1,7 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-26T11:52:30.761338+00:00",
+ "run_utc": "2026-12-26T12:21:56.030326+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
@@ -12,8 +12,32 @@
    "wind_gust_mph": null,
    "wind_dir_deg": null,
    "observed_utc": "2026-12-26T11:42:00+00:00",
-   "age_seconds": 630,
+   "age_seconds": 2396,
    "raw": "METAR MMCE 261142Z 00000KT 5SM SKC 19/15 A3020 RMK SLP233 5//// 9// HZY CI RTS"
+  },
+  {
+   "nombre": "Aeropuerto de Minatitlán (METAR)",
+   "icao": "MMMT",
+   "latitude": 18.098,
+   "longitude": -94.583,
+   "wind_mph": 0.0,
+   "wind_gust_mph": null,
+   "wind_dir_deg": null,
+   "observed_utc": "2026-12-26T11:40:00+00:00",
+   "age_seconds": 2516,
+   "raw": "METAR MMMT 261140Z 00000KT 4SM -RA OVC010CB 18/18 A3021 RMK SLP230 967 8/9// RTS"
+  },
+  {
+   "nombre": "Aeropuerto de Veracruz (METAR)",
+   "icao": "MMVR",
+   "latitude": 19.144,
+   "longitude": -96.189,
+   "wind_mph": 0.0,
+   "wind_gust_mph": null,
+   "wind_dir_deg": null,
+   "observed_utc": "2026-12-26T11:40:00+00:00",
+   "age_seconds": 2516,
+   "raw": "METAR MMVR 261140Z 00000KT 6SM OVC050 17/16 A3022 RMK SLP195 5//// 991 8/5// HZ BINOVC RTS"
   },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
@@ -24,32 +48,8 @@
    "wind_gust_mph": null,
    "wind_dir_deg": null,
    "observed_utc": "2026-12-26T09:41:00+00:00",
-   "age_seconds": 7890,
+   "age_seconds": 9656,
    "raw": "METAR MMVA 260941Z 00000KT 3SM BR HZ BKN015 19/19 A3018 RMK 8/500"
-  },
-  {
-   "nombre": "Aeropuerto de Veracruz (METAR)",
-   "icao": "MMVR",
-   "latitude": 19.144,
-   "longitude": -96.189,
-   "wind_mph": 0.0,
-   "wind_gust_mph": null,
-   "wind_dir_deg": null,
-   "observed_utc": "2026-12-26T04:49:00+00:00",
-   "age_seconds": 25410,
-   "raw": "METAR MMVR 260449Z 00000KT 8SM OVC065 19/16 A3030 RMK 8/07/"
-  },
-  {
-   "nombre": "Aeropuerto de Minatitlán (METAR)",
-   "icao": "MMMT",
-   "latitude": 18.098,
-   "longitude": -94.583,
-   "wind_mph": 0.0,
-   "wind_gust_mph": null,
-   "wind_dir_deg": null,
-   "observed_utc": "2026-12-26T02:40:00+00:00",
-   "age_seconds": 33150,
-   "raw": "METAR MMMT 260240Z 00000KT 7SM SCT010 BKN100 19/19 A3028 RMK SLP254 52013 8/580 RWY WET"
   }
  ]
 }
