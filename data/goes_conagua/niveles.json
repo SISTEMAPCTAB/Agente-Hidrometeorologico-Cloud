@@ -1,13 +1,39 @@
 {
- "run_utc": "2026-12-26T03:51:54Z",
+ "run_utc": "2026-12-26T04:22:18Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
+  {
+   "estacion": "Macuspana",
+   "rio": "Río Puxcatán",
+   "id_goes": "15B077F6",
+   "nivel_m": 7.3,
+   "hora_utc": "2026-12-26T03:42Z",
+   "boletin_m": 7.16,
+   "boletin_utc": "2026-12-26T00:00Z",
+   "despues_del_boletin_h": [
+    [
+     "2026-12-26T01:00Z",
+     7.24
+    ],
+    [
+     "2026-12-26T02:00Z",
+     7.27
+    ],
+    [
+     "2026-12-26T03:00Z",
+     7.3
+    ]
+   ],
+   "desfase_m": 0.15,
+   "dispersion_m": 0.02,
+   "pares": 23
+  },
   {
    "estacion": "González",
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.41,
-   "hora_utc": "2026-12-26T03:04Z",
+   "hora_utc": "2026-12-26T04:04Z",
    "boletin_m": 3.43,
    "boletin_utc": "2026-12-26T00:00Z",
    "despues_del_boletin_h": [
@@ -22,6 +48,10 @@
     [
      "2026-12-26T03:00Z",
      3.41
+    ],
+    [
+     "2026-12-26T04:00Z",
+     3.41
     ]
    ],
    "desfase_m": 0.03,
@@ -31,14 +61,9 @@
  ],
  "descartadas": [
   {
-   "estacion": "Macuspana",
-   "razon": "no coincide con el boletín de 00:00Z (GOES sin lectura a esa hora, boletín 7.16)",
-   "ultimo_mensaje_utc": "2026-12-26T03:42Z"
-  },
-  {
    "estacion": "Boca del Cerro",
    "razon": "dispersión 0.040 m",
-   "ultimo_mensaje_utc": "2026-12-26T03:07Z"
+   "ultimo_mensaje_utc": "2026-12-26T04:07Z"
   }
  ]
 }
