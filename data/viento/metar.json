@@ -1,7 +1,7 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-26T00:22:14.486149+00:00",
+ "run_utc": "2026-12-26T00:51:49.956783+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
@@ -10,9 +10,9 @@
    "longitude": -92.817,
    "wind_mph": 0.0,
    "wind_gust_mph": null,
-   "wind_dir_deg": 0,
+   "wind_dir_deg": null,
    "observed_utc": "2026-12-25T23:59:00+00:00",
-   "age_seconds": 1394,
+   "age_seconds": 3169,
    "raw": "METAR MMVA 252359Z RTD 00000KT 6SM OVC010 20/17 A3022 RMK SLP232 57003 942 8/5//"
   },
   {
@@ -24,7 +24,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 330,
    "observed_utc": "2026-12-25T23:51:00+00:00",
-   "age_seconds": 1874,
+   "age_seconds": 3649,
    "raw": "METAR MMVR 252351Z 33004KT 8SM FEW015 OVC070 20/15 A3027 RMK SLP214 57007 928 8/17/"
   },
   {
@@ -34,9 +34,9 @@
    "longitude": -91.8,
    "wind_mph": 0.0,
    "wind_gust_mph": null,
-   "wind_dir_deg": 0,
+   "wind_dir_deg": null,
    "observed_utc": "2026-12-25T23:47:00+00:00",
-   "age_seconds": 2114,
+   "age_seconds": 3889,
    "raw": "METAR MMCE 252347Z 00000KT 5SM SCT015 BKN070 22/15 A3023 RMK SLP233 52003 942 8/72/"
   },
   {
@@ -46,9 +46,9 @@
    "longitude": -94.583,
    "wind_mph": 0.0,
    "wind_gust_mph": null,
-   "wind_dir_deg": 0,
+   "wind_dir_deg": null,
    "observed_utc": "2026-12-25T23:40:00+00:00",
-   "age_seconds": 2534,
+   "age_seconds": 4309,
    "raw": "METAR MMMT 252340Z 00000KT 1 1/2SM -RA BKN010 OVC050 20/19 A3024 RMK SLP240 57003 940 8/7// RWY WET VRB COND"
   }
  ]
