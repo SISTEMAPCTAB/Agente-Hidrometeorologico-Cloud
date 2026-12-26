@@ -130,7 +130,7 @@ function tempTop(){return tabascoWeather().filter(r=>finite(r.temperature_f)).ma
 function priorityLevels(){return levels().map(r=>({...r,_score:(Number(r.delta_24h)>0?100+Number(r.delta_24h)*100:0)+(finite(r.distancia_namo)&&Number(r.distancia_namo)>-1?50:0)})).sort((a,b)=>b._score-a._score).slice(0,10)}
 function summaryLevelRows(){
   const selected=priorityLevels().map((r,i)=>({...r,_orig:i}));
-  const required=['salto de agua','macuspana'];
+  const required=['salto de agua','macuspana','samaria','gonzalez'];   // 25-dic-2026 (Gilberto): Samaria y Carrizal (González) siempre en el resumen
   for(const name of required){
     const row=levels().find(r=>norm(r.estacion)===name);
     if(row&&!selected.some(x=>norm(x.estacion)===name))selected.push({...row,_orig:selected.length});
