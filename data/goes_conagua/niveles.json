@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-26T03:22:03Z",
+ "run_utc": "2026-12-26T03:51:54Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -27,6 +27,18 @@
    "desfase_m": 0.03,
    "dispersion_m": 0.01,
    "pares": 43
+  }
+ ],
+ "descartadas": [
+  {
+   "estacion": "Macuspana",
+   "razon": "no coincide con el boletín de 00:00Z (GOES sin lectura a esa hora, boletín 7.16)",
+   "ultimo_mensaje_utc": "2026-12-26T03:42Z"
+  },
+  {
+   "estacion": "Boca del Cerro",
+   "razon": "dispersión 0.040 m",
+   "ultimo_mensaje_utc": "2026-12-26T03:07Z"
   }
  ]
 }
