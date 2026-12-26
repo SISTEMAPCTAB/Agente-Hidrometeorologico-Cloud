@@ -244,7 +244,9 @@ def niveles(ahora):
         disp = statistics.median([abs(x - des) for x in difs])
         tu = max(s)
         t_of = max(so)
-        coincide = t_of in s and abs(s[t_of] - des - so[t_of]) <= 0.10
+        # 25-dic-2026: si falta justo la lectura de la hora del boletín (un mensaje perdido), se usa la más cercana a <= 20 min
+        t_c = t_of if t_of in s else min((t for t in s if abs((t - t_of).total_seconds()) <= 1200), key=lambda t: abs((t - t_of).total_seconds()), default=None)
+        coincide = t_c is not None and abs(s[t_c] - des - so[t_of]) <= 0.10
         if disp > 0.03 or not coincide or (ahora - tu).total_seconds() > 2 * 3600:
             # 25-dic-2026: registrar por qué se descarta (Macuspana dejó de salir tras el boletín de las 18:00)
             desc.append({'estacion': nom, 'razon': 'dispersión %.3f m' % disp if disp > 0.03 else ('no coincide con el boletín de %s (GOES %s, boletín %s)' % (t_of.strftime('%H:%MZ'), round(s[t_of] - des, 2) if t_of in s else 'sin lectura a esa hora', so[t_of]) if not coincide else 'última lectura GOES con más de 2 h (%s)' % tu.strftime('%H:%MZ')), 'ultimo_mensaje_utc': tx.get(a)})
