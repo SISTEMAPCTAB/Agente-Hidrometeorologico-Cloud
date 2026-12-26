@@ -233,11 +233,12 @@ def niveles(ahora):
             if 0 < v < 100000:
                 m10[a][t0 - timedelta(minutes=10 * j)] = v / 100
     of = oficiales(desde)
-    out = []
+    out = []; desc = []
     for a, (nom, rio, _) in NIV.items():
         s, so = m10[a], of.get(nom) or {}
         difs = [s[t] - so[t] for t in so if t in s]
         if not s or len(difs) < 6:
+            desc.append({'estacion': nom, 'razon': 'sin mensajes GOES' if not s else f'solo {len(difs)} pares con el boletín', 'ultimo_mensaje_utc': tx.get(a)})
             continue
         des = statistics.median(difs)
         disp = statistics.median([abs(x - des) for x in difs])
@@ -245,6 +246,8 @@ def niveles(ahora):
         t_of = max(so)
         coincide = t_of in s and abs(s[t_of] - des - so[t_of]) <= 0.10
         if disp > 0.03 or not coincide or (ahora - tu).total_seconds() > 2 * 3600:
+            # 25-dic-2026: registrar por qué se descarta (Macuspana dejó de salir tras el boletín de las 18:00)
+            desc.append({'estacion': nom, 'razon': 'dispersión %.3f m' % disp if disp > 0.03 else ('no coincide con el boletín de %s (GOES %s, boletín %s)' % (t_of.strftime('%H:%MZ'), round(s[t_of] - des, 2) if t_of in s else 'sin lectura a esa hora', so[t_of]) if not coincide else 'última lectura GOES con más de 2 h (%s)' % tu.strftime('%H:%MZ')), 'ultimo_mensaje_utc': tx.get(a)})
             continue
         horas = [[t.strftime('%Y-%m-%dT%H:%MZ'), round(v - des, 2)] for t, v in sorted(s.items()) if t > t_of and t.minute == 0]
         out.append({'estacion': nom, 'rio': rio, 'id_goes': a, 'nivel_m': round(s[tu] - des, 2), 'hora_utc': tx.get(a, tu.strftime('%Y-%m-%dT%H:%MZ')),
@@ -252,7 +255,7 @@ def niveles(ahora):
                     'desfase_m': round(des, 3), 'dispersion_m': round(disp, 3), 'pares': len(difs)})
     json.dump({'run_utc': ahora.strftime('%Y-%m-%dT%H:%M:%SZ'),
                'fuente': 'Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar',
-               'estaciones': out}, open('data/goes_conagua/niveles.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+               'estaciones': out, 'descartadas': desc}, open('data/goes_conagua/niveles.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(len(out), 'niveles GOES')
 
 
