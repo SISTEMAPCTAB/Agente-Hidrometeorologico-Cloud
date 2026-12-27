@@ -156,7 +156,7 @@ def main():
     if summary:
         fields = list(summary[0].keys())
         with SUMMARY_CSV.open("w", encoding="utf-8-sig", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fields, quoting=csv.QUOTE_ALL)
+            w = csv.DictWriter(f, fieldnames=fields, quoting=csv.QUOTE_ALL, extrasaction="ignore")
             w.writeheader()
             w.writerows(summary)
 
