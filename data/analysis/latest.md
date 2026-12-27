@@ -1,10 +1,10 @@
-CORTE: 2026-12-27 09:33
+CORTE: 2026-12-27 11:00
 # ANÁLISIS INTEGRAL HIDROMETEOROLÓGICO
 Grijalva–Usumacinta • Ríos Serranos • Sistema de Presas • Samaria–Carrizal y corrientes asociadas
 Actualización: 27 de December de 2026
 
 ## SÍNTESIS GENERAL
-Al corte de las 09:33 h, la lectura debe mantenerse integrada y no por cuencas aisladas. La señal hidrométrica más reciente tiene como referencia principal el corte vigente de niveles y la lluvia observada/prevista sobre Guatemala, Chiapas y Tabasco. El mayor cambio de 24 h entre estaciones observadas es Macuspana +0.16 m/24 h. La prioridad operativa es confirmar cualquier cambio de escenario con coincidencia de lluvia, saturación, niveles, caudales y operación de presas; el pronóstico por sí solo no constituye una creciente confirmada.
+Al corte de las 11:00 h, la lectura debe mantenerse integrada y no por cuencas aisladas. La señal hidrométrica más reciente tiene como referencia principal el corte vigente de niveles y la lluvia observada/prevista sobre Guatemala, Chiapas y Tabasco. El mayor cambio de 24 h entre estaciones observadas es Macuspana +0.16 m/24 h. La prioridad operativa es confirmar cualquier cambio de escenario con coincidencia de lluvia, saturación, niveles, caudales y operación de presas; el pronóstico por sí solo no constituye una creciente confirmada.
 
 ## 1. Situación meteorológica regional y bajas presiones en vigilancia
 Las bajas presiones, vaguadas, ondas tropicales y otros sistemas deben valorarse por ubicación, trayectoria, organización y capacidad de modificar el transporte de humedad hacia el sureste de México. Su sola presencia no implica amenaza hidrológica para Tabasco.
@@ -17,7 +17,7 @@ Las bajas presiones, vaguadas, ondas tropicales y otros sistemas deben valorarse
 
 ## 2. Cuenca del Usumacinta
 Boca del Cerro registra 13.12 m, con variación de 24 h -0.29 m. En la cuenca alta de Guatemala, El Tigre reporta 11.07 m y 3321.7 m³/s; El Porvenir/La Pasión 4.40 m y 813.1 m³/s. La secuencia de vigilancia se mantiene Guatemala → Boca del Cerro/Tenosique → Balancán → Emiliano Zapata → Jonuta → Centla.
-Pronóstico SMN para Usumacinta: 0-24 h: 25 a 50 mm; 24-48 h: 50 a 75 mm; 48-72 h: 50 a 75 mm; 72-96 h: 25 a 50 mm.
+Pronóstico SMN para Usumacinta: 0-24 h: 50 a 75 mm; 24-48 h: 50 a 75 mm; 48-72 h: 25 a 50 mm; 72-96 h: 5 a 25 mm.
 
 | Indicador | Dato | Interpretación |
 |---|---|---|
@@ -26,7 +26,7 @@ Pronóstico SMN para Usumacinta: 0-24 h: 25 a 50 mm; 24-48 h: 50 a 75 mm; 48-72 
 
 ## 3. Ríos Serranos y Bajo Grijalva
 Los Ríos Serranos tienen respuesta más rápida que el Usumacinta. Oxolotán 34.45 m, Tapijulapa 16.81 m, Teapa 34.36 m y Puyacatengo 25.02 m. Deben vigilarse primero lluvia horaria y estaciones aguas arriba antes de esperar una respuesta en el Grijalva de Villahermosa.
-Pronóstico SMN Bajo Grijalva–Ríos de la Sierra: 0-24 h: 5 a 25 mm; 24-48 h: 75 a 150 mm; 48-72 h: 75 a 150 mm; 72-96 h: 50 a 75 mm.
+Pronóstico SMN Bajo Grijalva–Ríos de la Sierra: 0-24 h: 75 a 150 mm; 24-48 h: 25 a 50 mm; 48-72 h: 50 a 75 mm; 72-96 h: 5 a 25 mm.
 
 | Subcuenca/corriente | Respuesta esperada | Implicación |
 |---|---|---|
@@ -73,7 +73,7 @@ Samaria registra 11.82 m y González/Carrizal 3.48 m. El gasto de Peñitas no de
 Las bajas presiones y perturbaciones identificadas deben mantenerse en vigilancia meteorológica, pero no son por sí solas motivo para elevar la alerta hidrológica. El escalamiento debe apoyarse en modificación del pronóstico de lluvia, persistencia de acumulados, aumento de saturación y respuesta observada en niveles y caudales.
 
 ## 9. Conclusión general
-El diagnóstico integrado del corte de las 09:33 h se mantiene condicionado por la evolución conjunta de Guatemala–Usumacinta–Boca del Cerro, Ríos Serranos–Pichucalco–Grijalva bajo, la cascada de presas y Peñitas/cuenca libre–Mezcalapa–Samaria–Carrizal. Ningún componente debe interpretarse de manera aislada. La señal operativa debe escalar únicamente cuando coincidan magnitud, persistencia y respuesta observada.
+El diagnóstico integrado del corte de las 11:00 h se mantiene condicionado por la evolución conjunta de Guatemala–Usumacinta–Boca del Cerro, Ríos Serranos–Pichucalco–Grijalva bajo, la cascada de presas y Peñitas/cuenca libre–Mezcalapa–Samaria–Carrizal. Ningún componente debe interpretarse de manera aislada. La señal operativa debe escalar únicamente cuando coincidan magnitud, persistencia y respuesta observada.
 
 ## 10. Recomendaciones de monitoreo
 - Actualizar cada 6–12 horas lluvia observada y pronosticada en Guatemala, Chiapas y Tabasco cuando exista señal relevante.
@@ -84,10 +84,10 @@ El diagnóstico integrado del corte de las 09:33 h se mantiene condicionado por 
 - Mantener las bajas presiones en vigilancia meteorológica y escalar sólo si su evolución modifica la amenaza de lluvia regional.
 
 ## Lluvia observada complementaria
-- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 5.8 mm/24 h
-- WeatherLink: OSTUACÁN PCIVILCHIAPAS 3.6 mm/24 h
-- WeatherLink: JUÁREZ PCIVILCHIAPAS 3.0 mm/24 h
-- WeatherLink: IXHUATAN PCIVILCHIAPAS 3.0 mm/24 h
+- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 8.9 mm/24 h
+- WeatherLink: OSTUACÁN PCIVILCHIAPAS 5.1 mm/24 h
+- WeatherLink: JUÁREZ PCIVILCHIAPAS 4.1 mm/24 h
+- WeatherLink: IXHUATAN PCIVILCHIAPAS 3.8 mm/24 h
 - WeatherLink: SEMAR E.I.O. Cd. del Carmen. 2.8 mm/24 h
 - CONAGUA: PUYACATENGO 17.4 mm/24 h
 - CONAGUA: TEAPA 15.0 mm/24 h
@@ -99,7 +99,7 @@ El diagnóstico integrado del corte de las 09:33 h se mantiene condicionado por 
 | Producto | Fecha/hora del mensaje | Fecha/hora de recolección | Uso operativo |
 |---|---|---|---|
 | CONAGUA Tabasco / FUENTE2 | 2026-12-27T08:28:08-06:00 | 2026-12-27T08:32:03.624637-06:00 | Corte local de niveles, gasto, lluvia y temperatura. |
-| Frontera Sur / FUENTE1 | 2026-12-26T10:20:57-06:00 | 2026-12-26T10:26:00.535188-06:00 | Presas, Alto/Medio Grijalva y complemento Alto Usumacinta/Lacantún. |
+| Frontera Sur / FUENTE1 | 2026-12-27T10:25:19-06:00 | 2026-12-27T10:31:51.887976-06:00 | Presas, Alto/Medio Grijalva y complemento Alto Usumacinta/Lacantún. |
 
 Regla de calidad: un vacío no equivale a cero; no se inventan valores. Cuando una variable no se publica en el corte más reciente, se conserva s/d o el último dato válido únicamente cuando el producto operativo lo admite y queda identificado como heredado.
 
