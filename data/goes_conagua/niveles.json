@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-27T14:42:05Z",
+ "run_utc": "2026-12-27T15:12:24Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -7,33 +7,38 @@
    "rio": "Río Puxcatán",
    "id_goes": "15B077F6",
    "nivel_m": 7.72,
-   "hora_utc": "2026-12-27T13:42Z",
+   "hora_utc": "2026-12-27T14:42Z",
    "boletin_m": 7.75,
    "boletin_utc": "2026-12-27T14:00Z",
    "despues_del_boletin_h": [],
    "desfase_m": 0.16,
    "dispersion_m": 0.01,
-   "pares": 22
+   "pares": 23
   },
   {
    "estacion": "González",
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.53,
-   "hora_utc": "2026-12-27T14:04Z",
+   "hora_utc": "2026-12-27T15:04Z",
    "boletin_m": 3.48,
    "boletin_utc": "2026-12-27T14:00Z",
-   "despues_del_boletin_h": [],
+   "despues_del_boletin_h": [
+    [
+     "2026-12-27T15:00Z",
+     3.53
+    ]
+   ],
    "desfase_m": 0.03,
    "dispersion_m": 0.01,
-   "pares": 43
+   "pares": 42
   }
  ],
  "descartadas": [
   {
    "estacion": "Boca del Cerro",
    "razon": "dispersión 0.070 m",
-   "ultimo_mensaje_utc": "2026-12-27T14:07Z"
+   "ultimo_mensaje_utc": "2026-12-27T15:07Z"
   }
  ]
 }
