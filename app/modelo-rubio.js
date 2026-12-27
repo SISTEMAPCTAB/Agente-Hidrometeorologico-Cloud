@@ -40,7 +40,14 @@ async function show(auto){
  // 16-dic-2026 (Gilberto, V111iy): Tulijá y Puxcatán se publican en los tres plazos con el mismo criterio que los demás ríos.
  const enCal=e=>false,CAL='<td colspan="3" style="text-align:center;color:#6b7280;font-style:italic">En calibración</td>';
  // 30-nov-2026 (Gilberto): 'Río · estación · Gráfico': clic en el nombre abre la gráfica 0–72 h (serie central que exporta el modelo, V111gb).
- const SER=d.series||{},serDe=e=>{if(enCal(e))return null;const n=nrm(String(e.estacion).split('·').pop());for(const [k,v] of Object.entries(SER)){const kk=nrm(k);if(kk===n||n.startsWith(kk)||kk.startsWith(n)||(kk==='pichucalco'&&n==='san joaquin')){const sg=d.sesgo_v107o||{},c={};for(const h of [24,36,72]){const x=+sg[k+'|'+h];if(Number.isFinite(x))c[h]=x}const NF={'Macuspana':9.85,'Salto de Agua':10.99,'El Muelle':7.23},w=(v.namo==null&&NF[k])?{...v,namo:NF[k]}:v;return Object.keys(c).length?{...w,sesgo:c}:w}}return null};
+ const SER=d.series||{},serDe=e=>{if(enCal(e))return null;const n=nrm(String(e.estacion).split('·').pop());for(const [k,v] of Object.entries(SER)){const kk=nrm(k);if(kk===n||n.startsWith(kk)||kk.startsWith(n)||(kk==='pichucalco'&&n==='san joaquin')){const sg=d.sesgo_v107o||{},c={};for(const h of [24,36,72]){const x=+sg[k+'|'+h];if(Number.isFinite(x))c[h]=x}const NF={'Macuspana':9.85,'Salto de Agua':10.99,'El Muelle':7.23},w=(v.namo==null&&NF[k])?{...v,namo:NF[k]}:v;return Object.keys(c).length?{...w,sesgo:c}:w}}
+  // 27-dic-2026 (Gilberto): gráfica de El Muelle. El modelo pronostica El Muelle como Gaviotas + diferencia observada El Muelle − Gaviotas
+  // (bloque de El Muelle del modelo), así que su curva es la de Gaviotas recorrida esa diferencia (tomada del propio pronóstico a 24 h).
+  // Referencia: NAME de CONAGUA 7.23 m (sin NAMO; el río va entre dos muros).
+  if(n==='el muelle'&&SER['Gaviotas']){const fg=(d.estaciones||[]).find(x=>/gaviotas/i.test(x.estacion)),fm=(d.estaciones||[]).find(x=>/muelle/i.test(x.estacion));
+   const dd=Number(fm?.h24?.nivel_m)-Number(fg?.h24?.nivel_m);if(Number.isFinite(dd)){const G=SER['Gaviotas'];
+    return {estacion:'El Muelle',namo:7.23,name:7.23,p:(G.p||[]).map(([t,h])=>[t,+(Number(h)+dd).toFixed(2)])}}}
+  return null};
  // 22-dic-2026 (Gilberto): orden hidrológico (Mezcalapa, Sierra→Grijalva, Puxcatán–Tulijá, Usumacinta); app.js define ordenHidro.
  if(typeof window.ordenHidro==='function')d.estaciones=window.ordenHidro(d.estaciones);
  window.__serMR=d.estaciones.map(e=>serDe(e));window.__nomMR=d.estaciones.map(e=>String(e.estacion));window.__calcMR=d.calculado_utc;
