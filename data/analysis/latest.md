@@ -84,11 +84,11 @@ El diagnóstico integrado del corte de las 11:00 h se mantiene condicionado por 
 - Mantener las bajas presiones en vigilancia meteorológica y escalar sólo si su evolución modifica la amenaza de lluvia regional.
 
 ## Lluvia observada complementaria
-- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 8.9 mm/24 h
-- WeatherLink: OSTUACÁN PCIVILCHIAPAS 5.1 mm/24 h
-- WeatherLink: JUÁREZ PCIVILCHIAPAS 4.1 mm/24 h
-- WeatherLink: IXHUATAN PCIVILCHIAPAS 3.8 mm/24 h
-- WeatherLink: SEMAR E.I.O. Cd. del Carmen. 2.8 mm/24 h
+- WeatherLink: CHAPULTENANGO PCIVILCHIAPAS 10.1 mm/24 h
+- WeatherLink: OSTUACÁN PCIVILCHIAPAS 7.1 mm/24 h
+- WeatherLink: JUÁREZ PCIVILCHIAPAS 6.4 mm/24 h
+- WeatherLink: IXHUATAN PCIVILCHIAPAS 4.5 mm/24 h
+- WeatherLink: AMATÁN PCIVILCHIAPAS 3.3 mm/24 h
 - CONAGUA: PUYACATENGO 17.4 mm/24 h
 - CONAGUA: TEAPA 15.0 mm/24 h
 - CONAGUA: GONZÁLEZ 8.0 mm/24 h
