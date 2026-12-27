@@ -78,11 +78,12 @@ const ORDEN_HIDRO=['samaria','gonzalez','oxolotan','tapijulapa','puyacatengo','t
 window.ORDEN_HIDRO=ORDEN_HIDRO;
 function ordenHidro(rows,nom=r=>r.estacion){const k=r=>{const n=norm(String(nom(r)||'').split('·').pop());const i=ORDEN_HIDRO.findIndex(x=>n===x||n.startsWith(x));return i<0?999:i};return rows.map((r,i)=>[r,i]).sort((a,b)=>k(a[0])-k(b[0])||a[1]-b[1]).map(x=>x[0])}
 window.ordenHidro=ordenHidro;
-// 27-dic-2026 (Gilberto): El Muelle no tiene NAMO; en la tabla se compara con el umbral del malecón (7.50 m, 9-nov-2020 a ~10 cm de rebasar
+// 27-dic-2026 (Gilberto): El Muelle no tiene NAMO; primero se usó el umbral del malecón y luego Gilberto pidió el NAME de CONAGUA (7.23 m).
+// Antes: en la tabla se compara con el umbral del malecón (7.50 m, 9-nov-2020 a ~10 cm de rebasar
 // la protección de la potabilizadora). Sólo referencia en la tabla: no entra al semáforo ni a «río más cerca de su NAMO».
-const UMBRAL_MALECON={'el muelle':7.50};
+const UMBRAL_MALECON={'el muelle':7.23};
 function umbralMalecon(r){const u=UMBRAL_MALECON[String(r.estacion||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()],v=Number(r.ultimo_nivel);
- if(!u||!finite(r.ultimo_nivel))return's/d';const d=v-u;return `${Math.abs(d).toFixed(2)} m ${d<0?'abajo':'arriba'} del umbral del malecón (${u.toFixed(2)} m)`}
+ if(!u||!finite(r.ultimo_nivel))return's/d';const d=v-u;return `${Math.abs(d).toFixed(2)} m ${d<0?'abajo':'arriba'} del NAME de CONAGUA (${u.toFixed(2)} m)`}
 function levelTable(rows,summary=false,preserveOrder=false){if(!rows.length)return'<p class="muted">Sin datos válidos.</p>';const rr=ordenHidro([...rows]);return `<div class="table-wrap"><table><thead><tr>${summary?'<th>Sistema / río</th>':''}<th>Estación</th><th>Nivel</th><th>Δ24 h</th><th>Tendencia</th><th>Dist. NAMO</th><th>Estado</th></tr></thead><tbody>${rr.map(r0=>{const r=goesFila(r0);return `<tr>${summary?`<td>${esc(r.rio||'s/d')}</td>`:''}<td><b>${esc(r.estacion||'s/d')}</b></td><td>${fmt(r.ultimo_nivel)} m${r._goes||goesNivelTxt(r)}</td><td>${finite(r.delta_24h)?`${Number(r.delta_24h)>=0?'+':''}${fmt(r.delta_24h)} m`:'s/d'}</td><td>${esc(r.tendencia||'s/d')}</td><td>${finite(r.distancia_namo)?`${Math.abs(Number(r.distancia_namo)).toFixed(2)} m ${Number(r.distancia_namo)<0?'abajo':'arriba'}`:umbralMalecon(r)}</td><td>${esc(levelState(r))}</td></tr>`}).join('')}</tbody></table></div>`}
 function validWeather(r){return Number(r.age_seconds)<7200&&!/rezagado|heredado/i.test(r.quality||'')}
 // 18-nov-2026 (Gilberto: "que el agente no repita estaciones"): clave común para la misma estación con otra grafía (PTE TONALA = PUENTE TONALÁ)
