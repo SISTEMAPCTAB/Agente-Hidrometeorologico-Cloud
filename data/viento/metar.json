@@ -1,31 +1,19 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-27T12:52:00.595197+00:00",
+ "run_utc": "2026-12-27T13:42:18.667602+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
    "icao": "MMMT",
    "latitude": 18.098,
    "longitude": -94.583,
-   "wind_mph": 0.0,
+   "wind_mph": 6.9,
    "wind_gust_mph": null,
-   "wind_dir_deg": null,
-   "observed_utc": "2026-12-27T11:40:00+00:00",
-   "age_seconds": 4320,
-   "raw": "METAR MMMT 271140Z 00000KT 7SM BKN030 BKN200 21/20 A3019 RMK SLP224 957 8/508 RTS"
-  },
-  {
-   "nombre": "Aeropuerto de Veracruz (METAR)",
-   "icao": "MMVR",
-   "latitude": 19.144,
-   "longitude": -96.189,
-   "wind_mph": 13.8,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 30,
-   "observed_utc": "2026-12-27T11:40:00+00:00",
-   "age_seconds": 4320,
-   "raw": "METAR MMVR 271140Z 03012KT 7SM FEW060 22/17 A3024 RMK SLP113 5//// 918 8/030 HZY RTS"
+   "wind_dir_deg": 310,
+   "observed_utc": "2026-12-27T12:58:00+00:00",
+   "age_seconds": 2658,
+   "raw": "METAR MMMT 271258Z 31006KT 5SM -DZ BKN025 OVC050 22/20 A3021 RMK 8/7// RWY WET"
   },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
@@ -35,9 +23,21 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-27T09:01:00+00:00",
-   "age_seconds": 13860,
-   "raw": "METAR MMVA 270901Z RTD 00000KT 4SM BKN020 21/20 A3013 RMK SLP201 5//// 967 8/500 HZY RTS"
+   "observed_utc": "2026-12-27T12:50:00+00:00",
+   "age_seconds": 3138,
+   "raw": "METAR MMVA 271250Z 00000KT 5SM SCT020 OVC070 20/19 A3018 RMK 8/52/ HZY"
+  },
+  {
+   "nombre": "Aeropuerto de Veracruz (METAR)",
+   "icao": "MMVR",
+   "latitude": 19.144,
+   "longitude": -96.189,
+   "wind_mph": 4.6,
+   "wind_gust_mph": 16.1,
+   "wind_dir_deg": 340,
+   "observed_utc": "2026-12-27T12:40:00+00:00",
+   "age_seconds": 3738,
+   "raw": "METAR MMVR 271240Z 34004G14KT 7SM FEW060 21/17 A3025 RMK 8/030 HZY"
   }
  ]
 }
