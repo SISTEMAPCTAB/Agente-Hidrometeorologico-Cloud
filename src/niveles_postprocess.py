@@ -371,7 +371,7 @@ def write_csv(rows):
     ]
     CUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with CUT_CSV.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields, quoting=csv.QUOTE_ALL)
+        w = csv.DictWriter(f, fieldnames=fields, quoting=csv.QUOTE_ALL, extrasaction="ignore")   # 27-dic: campos sólo-JSON (namo_referencia de El Muelle)
         w.writeheader()
         w.writerows(rows)
 
