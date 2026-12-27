@@ -40,7 +40,7 @@ async function show(auto){
  // 16-dic-2026 (Gilberto, V111iy): Tulijá y Puxcatán se publican en los tres plazos con el mismo criterio que los demás ríos.
  const enCal=e=>false,CAL='<td colspan="3" style="text-align:center;color:#6b7280;font-style:italic">En calibración</td>';
  // 30-nov-2026 (Gilberto): 'Río · estación · Gráfico': clic en el nombre abre la gráfica 0–72 h (serie central que exporta el modelo, V111gb).
- const SER=d.series||{},serDe=e=>{if(enCal(e))return null;const n=nrm(String(e.estacion).split('·').pop());for(const [k,v] of Object.entries(SER)){const kk=nrm(k);if(kk===n||n.startsWith(kk)||kk.startsWith(n)||(kk==='pichucalco'&&n==='san joaquin')){const sg=d.sesgo_v107o||{},c={};for(const h of [24,36,72]){const x=+sg[k+'|'+h];if(Number.isFinite(x))c[h]=x}const NF={'Macuspana':9.85,'Salto de Agua':10.99},w=(v.namo==null&&NF[k])?{...v,namo:NF[k]}:v;return Object.keys(c).length?{...w,sesgo:c}:w}}return null};
+ const SER=d.series||{},serDe=e=>{if(enCal(e))return null;const n=nrm(String(e.estacion).split('·').pop());for(const [k,v] of Object.entries(SER)){const kk=nrm(k);if(kk===n||n.startsWith(kk)||kk.startsWith(n)||(kk==='pichucalco'&&n==='san joaquin')){const sg=d.sesgo_v107o||{},c={};for(const h of [24,36,72]){const x=+sg[k+'|'+h];if(Number.isFinite(x))c[h]=x}const NF={'Macuspana':9.85,'Salto de Agua':10.99,'El Muelle':7.23},w=(v.namo==null&&NF[k])?{...v,namo:NF[k]}:v;return Object.keys(c).length?{...w,sesgo:c}:w}}return null};
  // 22-dic-2026 (Gilberto): orden hidrológico (Mezcalapa, Sierra→Grijalva, Puxcatán–Tulijá, Usumacinta); app.js define ordenHidro.
  if(typeof window.ordenHidro==='function')d.estaciones=window.ordenHidro(d.estaciones);
  window.__serMR=d.estaciones.map(e=>serDe(e));window.__nomMR=d.estaciones.map(e=>String(e.estacion));window.__calcMR=d.calculado_utc;
@@ -102,7 +102,7 @@ async function show(auto){
  mrHTML=viejo+aviso+
   '<section class="panel wide"><h2>Modelo Hidrológico AMH-TAB · pronóstico 0–72 h de todos los ríos</h2>'+
   '<p class="muted">Corrida '+esc(d.version||'')+' · calculada '+fdate(d.calculado_utc)+' · '+estado+'<br>Lluvia futura: '+esc(textoLluvia(d.lluvia_futura||'s/d'))+'</p>'+
-  '<div class="table-wrap"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div><p class="muted">Río La Sierra en Pueblo Nuevo (Centro): ya incluye los ríos Tacotalpa (Tapijulapa), Teapa y Puyacatengo.</p>'+desbHTML+'</section>'+
+  '<div class="table-wrap"><table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div><p class="muted">Río Grijalva (El Muelle): no tiene NAMO; el río pasa confinado entre dos muros de protección contra inundaciones, uno en cada margen, y se usa como referencia el NAME de CONAGUA (7.23 m). Río La Sierra en Pueblo Nuevo (Centro): ya incluye los ríos Tacotalpa (Tapijulapa), Teapa y Puyacatengo.</p>'+desbHTML+'</section>'+
   (picos?'<section class="panel wide"><h2>Picos esperados 0–72 h · Sierra</h2><div class="table-wrap"><table><thead><tr><th>Río · estación</th><th>Gasto pico</th><th>Nivel pico</th><th>Hora</th>'+((d.picos_sierra_alto||[]).length?'<th>Escenario alto (boletín SMN)</th>':'')+'</tr></thead><tbody>'+picos+'</tbody></table></div><p class="muted">Los picos pueden caer entre las columnas H+36 y H+72 del cuadro. Escenario alto: lluvia del boletín SMN 96 h del día convertida a su percentil 90 observado; no es el pronóstico central.</p></section>':'')+
   mal+acu+
  '<section class="panel wide"><p class="muted">'+(d.notas||[]).map(x=>esc(textoLluvia(x))).join('<br>')+'<br>Gasto en m³/s.</p>'+

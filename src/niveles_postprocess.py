@@ -441,6 +441,13 @@ def main():
             "ciclo_operativo": f"{start.isoformat()} -> {(start + timedelta(days=1)).isoformat()}",
             "grafica_png": None,
         }
+        # 27-dic-2026 (Gilberto): El Muelle no tiene NAMO; el río pasa confinado entre dos muros de protección contra inundaciones
+        # (uno en cada margen), así que se usa el NAME de CONAGUA (7.23 m) como referencia en lugar de NAMO, en semáforo, pronóstico y avisos.
+        if row["distancia_namo"] is None and station == "El Muelle" and finite(meta.get("name")) and finite(current.get("nivel")):
+            row["distancia_namo"] = current["nivel"] - meta["name"]
+            row["namo_referencia"] = "NAME CONAGUA"
+            row["namo_referencia_nota"] = ("El Muelle no tiene NAMO: el río pasa confinado entre dos muros de protección contra inundaciones, "
+                                           f"uno en cada margen; se usa el NAME de CONAGUA ({meta['name']:.2f} m).")
         row["grafica_png"] = plot_station(meta, series, base, row, cutoff)
         summary.append(row)
         systems[meta["rio"]][station] = series
