@@ -486,6 +486,13 @@ def main():
     except Exception as exc:
         print("Revisión de pluviómetros no disponible:", exc)
 
+    # 27-dic-2026 (Gilberto): estaciones que ya no transmiten (data/catalogos/weatherlink_retiradas.json) fuera de todos los productos.
+    try:
+        _ret = {str(x).strip().lower() for x in json.loads((Path(__file__).resolve().parents[1] / "data/catalogos/weatherlink_retiradas.json").read_text(encoding="utf-8"))["estaciones"]}
+        raw = [x for x in raw if str(x.get("nombre") or x.get("name") or "").strip().lower() not in _ret]
+        rows = [x for x in rows if str(x.get("Estacion") or "").strip().lower() not in _ret]
+    except Exception as exc:
+        print("Lista de retiradas no disponible:", exc)
     state["last_run_utc"] = now_utc.isoformat()
     write_json(STATE_PATH, state)
     write_json(LATEST_JSON, {
