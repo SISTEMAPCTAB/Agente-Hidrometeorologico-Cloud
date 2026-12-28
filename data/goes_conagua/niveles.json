@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-28T02:22:18Z",
+ "run_utc": "2026-12-28T02:51:45Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -7,26 +7,13 @@
    "rio": "Río Puxcatán",
    "id_goes": "15B077F6",
    "nivel_m": 7.73,
-   "hora_utc": "2026-12-28T01:42Z",
-   "boletin_m": 7.72,
-   "boletin_utc": "2026-12-27T22:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2026-12-27T23:00Z",
-     7.71
-    ],
-    [
-     "2026-12-28T00:00Z",
-     7.72
-    ],
-    [
-     "2026-12-28T01:00Z",
-     7.73
-    ]
-   ],
+   "hora_utc": "2026-12-28T02:42Z",
+   "boletin_m": 7.73,
+   "boletin_utc": "2026-12-28T02:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.15,
    "dispersion_m": 0.01,
-   "pares": 21
+   "pares": 23
   },
   {
    "estacion": "González",
@@ -34,29 +21,12 @@
    "id_goes": "15B7C64C",
    "nivel_m": 3.51,
    "hora_utc": "2026-12-28T02:04Z",
-   "boletin_m": 3.46,
-   "boletin_utc": "2026-12-27T22:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2026-12-27T23:00Z",
-     3.5
-    ],
-    [
-     "2026-12-28T00:00Z",
-     3.5
-    ],
-    [
-     "2026-12-28T01:00Z",
-     3.51
-    ],
-    [
-     "2026-12-28T02:00Z",
-     3.51
-    ]
-   ],
+   "boletin_m": 3.48,
+   "boletin_utc": "2026-12-28T02:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.03,
    "dispersion_m": 0.02,
-   "pares": 40
+   "pares": 44
   }
  ],
  "descartadas": [
