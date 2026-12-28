@@ -1,19 +1,19 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-28T21:31:48.137635+00:00",
+ "run_utc": "2026-12-28T22:01:52.174174+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
    "icao": "MMVA",
    "latitude": 17.998,
    "longitude": -92.817,
-   "wind_mph": 0.0,
+   "wind_mph": 6.9,
    "wind_gust_mph": null,
-   "wind_dir_deg": null,
-   "observed_utc": "2026-12-28T20:47:00+00:00",
-   "age_seconds": 2688,
-   "raw": "METAR MMVA 282047Z 00000KT 6SM OVC018 24/20 A3000 RMK SLP161 57020 984 8/5//"
+   "wind_dir_deg": 360,
+   "observed_utc": "2026-12-28T21:43:00+00:00",
+   "age_seconds": 1132,
+   "raw": "METAR MMVA 282143Z 36006KT 6SM OVC018 24/20 A3000 RMK 8/5//"
   },
   {
    "nombre": "Aeropuerto de Veracruz (METAR)",
@@ -23,21 +23,21 @@
    "wind_mph": 12.7,
    "wind_gust_mph": null,
    "wind_dir_deg": 10,
-   "observed_utc": "2026-12-28T20:43:00+00:00",
-   "age_seconds": 2928,
-   "raw": "METAR MMVR 282043Z 01011KT 8SM FEW020 OVC040 23/15 A3007 RMK SLP150 57029 981 8/8// HZY BINOVC"
+   "observed_utc": "2026-12-28T21:43:00+00:00",
+   "age_seconds": 1132,
+   "raw": "METAR MMVR 282143Z 01011KT 8SM FEW020 OVC040 23/15 A3007 RMK 8/8// HZY BINOVC"
   },
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
    "icao": "MMCE",
    "latitude": 18.651,
    "longitude": -91.8,
-   "wind_mph": 4.6,
+   "wind_mph": 12.7,
    "wind_gust_mph": null,
-   "wind_dir_deg": 30,
-   "observed_utc": "2026-12-28T20:40:00+00:00",
-   "age_seconds": 3108,
-   "raw": "METAR MMCE 282040Z 03004KT 5SM OVC015 23/19 A3003 RMK SLP165 57026 980 8/7// VRB CONDS"
+   "wind_dir_deg": 40,
+   "observed_utc": "2026-12-28T21:40:00+00:00",
+   "age_seconds": 1312,
+   "raw": "METAR MMCE 282140Z 04011KT 5SM OVC015 23/18 A3003 RMK 8/7// HZY"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
@@ -47,9 +47,9 @@
    "wind_mph": 13.8,
    "wind_gust_mph": null,
    "wind_dir_deg": 330,
-   "observed_utc": "2026-12-28T20:40:00+00:00",
-   "age_seconds": 3108,
-   "raw": "METAR MMMT 282040Z 33012KT 10SM BKN030 OVC100 23/19 A3004 RMK SLP173 57030 983 8/57/"
+   "observed_utc": "2026-12-28T21:40:00+00:00",
+   "age_seconds": 1312,
+   "raw": "METAR MMMT 282140Z 33012KT 10SM BKN030 BKN120 23/18 A3003 RMK 8/580"
   }
  ]
 }
