@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-28T16:01:47Z",
+ "run_utc": "2026-12-28T16:31:48Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -25,12 +25,16 @@
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.48,
-   "hora_utc": "2026-12-28T15:04Z",
+   "hora_utc": "2026-12-28T16:04Z",
    "boletin_m": 3.51,
    "boletin_utc": "2026-12-28T14:00Z",
    "despues_del_boletin_h": [
     [
      "2026-12-28T15:00Z",
+     3.48
+    ],
+    [
+     "2026-12-28T16:00Z",
      3.48
     ]
    ],
@@ -43,7 +47,7 @@
   {
    "estacion": "Boca del Cerro",
    "razon": "dispersión 0.120 m",
-   "ultimo_mensaje_utc": "2026-12-28T15:07Z"
+   "ultimo_mensaje_utc": "2026-12-28T16:07Z"
   }
  ]
 }
