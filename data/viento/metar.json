@@ -1,7 +1,7 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-28T01:21:56.129804+00:00",
+ "run_utc": "2026-12-28T01:52:20.392184+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Veracruz (METAR)",
@@ -12,7 +12,7 @@
    "wind_gust_mph": 33.4,
    "wind_dir_deg": 360,
    "observed_utc": "2026-12-28T00:44:00+00:00",
-   "age_seconds": 2276,
+   "age_seconds": 4100,
    "raw": "METAR MMVR 280044Z 36018G29KT 8SM OVC040 22/14 A3018 RMK 8/5//"
   },
   {
@@ -24,7 +24,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 40,
    "observed_utc": "2026-12-28T00:41:00+00:00",
-   "age_seconds": 2456,
+   "age_seconds": 4280,
    "raw": "METAR MMVA 280041Z 04004KT 2SM DZ BKN006 OVC070 21/20 A3012 RMK 8/52/ WET RWY"
   },
   {
@@ -36,7 +36,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 40,
    "observed_utc": "2026-12-28T00:40:00+00:00",
-   "age_seconds": 2516,
+   "age_seconds": 4340,
    "raw": "METAR MMCE 280040Z 04007KT 5SM BKN020 OVC070 24/20 A3012 RMK 8/72/ BINOVC"
   },
   {
@@ -48,7 +48,7 @@
    "wind_gust_mph": 20.7,
    "wind_dir_deg": 330,
    "observed_utc": "2026-12-28T00:40:00+00:00",
-   "age_seconds": 2516,
+   "age_seconds": 4340,
    "raw": "METAR MMMT 280040Z 33008G18KT 8SM BKN040 OVC200 22/19 A3016 RMK 8/508"
   }
  ]
