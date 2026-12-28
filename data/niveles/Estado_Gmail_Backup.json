@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-28T09:31:22.229302-06:00",
+  "run_local": "2026-12-28T10:19:45.619435-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-28T08:00:00-06:00",
   "messages_scanned": 31,
-  "levels_processed_now": 0,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 22,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (35 correos)",
-  "max_uid_asunto": 69762,
+  "busqueda": "por asunto (36 correos)",
+  "max_uid_asunto": 69768,
   "asuntos_locales_adicionales": 13,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69768",
+      "fecha": "2026-12-28T10:16",
+      "asunto": "SE ENVÍA INFORMACIÓN DE NIVELES DE LAS 10:00 HORAS",
+      "pdf": [
+        "Niveles del 28 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69762",
       "fecha": "2026-12-28T08:47",
@@ -207,14 +215,14 @@
       "pdf": [
         "Niveles del 25 de Diciembre del 2026..pdf"
       ]
-    },
-    {
-      "uid": "69601",
-      "fecha": "2026-12-25T16:28",
-      "asunto": "Se envía el informe de las 16:00 horas.",
-      "pdf": [
-        "Niveles del 25 de Diciembre del 2026..pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-28T10:00:00-06:00",
+    "corte": "2026-12-28T10:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
