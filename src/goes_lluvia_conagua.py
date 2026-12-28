@@ -262,8 +262,63 @@ def niveles(ahora):
     print(len(out), 'niveles GOES')
 
 
+# 28-dic-2026 (Gilberto: «de acuerdo»): temperatura del aire de las estaciones GOES cuyo canal se confirmó contra el boletín CONAGUA
+# (30 días, nov-dic 2026): Boca del Cerro bloque 2 (máx r 0.92, −1.4 °C; mín r 0.78, +0.9 °C) y Balancán bloque 4 contra San Pedro
+# (máx r 0.91, +1.7 °C; mín r 0.83, +0.7 °C). Centésimas de °C. Lectura informativa: la máxima y mínima oficiales siguen siendo las del boletín.
+TEMP = {'15B2D2FA': ('Boca del Cerro', 2), '1564323C': ('Balancán', 4)}
+
+
+def temperatura(ahora):
+    from zoneinfo import ZoneInfo
+    mx = ZoneInfo('America/Mexico_City')
+    desde = ahora - timedelta(hours=30)
+    serie = {a: {} for a in TEMP}
+    for a in TEMP:
+        q = [('platforms', a), ('timeFrom', desde.strftime('%Y-%m-%dT%H:%M:%S.000Z')), ('timeTo', ahora.strftime('%Y-%m-%dT%H:%M:%S.000Z')),
+             ('pageSize', 500), ('sortField', 'time'), ('asc', 'false')]
+        try:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(q),
+                          headers={'User-Agent': 'Mozilla/5.0 (Agente Hidrometeorologico)', 'Accept': 'application/json'}), timeout=60))
+        except Exception as e:
+            print(a, 'temperatura sin respuesta:', type(e).__name__); continue
+        for r in d.get('data') or []:
+            ext = r.get('externalData') or ''
+            if r.get('infoCd') not in ('G', '?') or not ext.startswith(('b', '`')) or ext[2:3] != '1':
+                continue
+            bl = bloque(ext, TEMP[a][1])
+            if not bl:
+                continue
+            t0 = datetime.fromisoformat(r['time'][:19]).replace(tzinfo=timezone.utc, minute=0, second=0)
+            for j, v in enumerate(bl):
+                if 0 < v < 4500:
+                    serie[a][t0 - timedelta(minutes=10 * j)] = v / 100
+    out = []
+    hoy8 = datetime.now(mx).replace(hour=8, minute=0, second=0, microsecond=0)
+    if datetime.now(mx) < hoy8:
+        hoy8 -= timedelta(days=1)
+    for a, (nom, _) in TEMP.items():
+        s = serie[a]
+        if not s:
+            continue
+        tu = max(s)
+        if (ahora - tu).total_seconds() > 3 * 3600:
+            continue
+        dia = [v for t, v in s.items() if t >= hoy8.astimezone(timezone.utc)]
+        out.append({'estacion': nom, 'id_goes': a, 'temp_c': round(s[tu], 1), 'hora_utc': tu.strftime('%Y-%m-%dT%H:%MZ'),
+                    'max_desde_08_c': round(max(dia), 1) if dia else None, 'min_desde_08_c': round(min(dia), 1) if dia else None,
+                    'min_ultimas_24h_c': round(min(v for t, v in s.items() if (ahora - t).total_seconds() <= 86400), 1)})
+    json.dump({'run_utc': ahora.strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'fuente': 'Estación de CONAGUA vía satélite GOES (NOAA DADDS); canal de temperatura confirmado contra el boletín CONAGUA; lectura informativa',
+               'estaciones': out}, open('data/goes_conagua/temperatura.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(len(out), 'temperaturas GOES')
+
+
 if __name__ == '__main__':
     main()
+    try:
+        temperatura(datetime.now(timezone.utc))
+    except Exception as e:
+        print('temperatura GOES:', e)
     try:
         niveles(datetime.now(timezone.utc))
     except Exception as e:

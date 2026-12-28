@@ -42,7 +42,9 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
   const c=Promise.all([fetch(BASE+'/data/weatherlink/latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch(BASE+'/data/weatherlink/extra_latest.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([w,x])=>{DATA.weather=w;DATA.weatherExtra=x}).then(()=>t2mV111ao());
   const h=Date.now()-(O.th||0)<1800000?Promise.resolve():fetch(BASE+'/data/niveles/Clima_CONAGUA/historico.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){O.hist=d;O.th=Date.now()}});
   const sp=O.sp!==undefined?Promise.resolve():fetch('datos/sensacion_percentiles_v111fi.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{O.sp=d||null});
-  return Promise.all([a,b,c,h,sp])}
+  // 28-dic-2026 (Gilberto): temperatura de estaciones GOES confirmadas contra el boletín (Boca del Cerro, Balancán)
+  const gt=fetch(BASE+'/data/goes_conagua/temperatura.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{O.gt=d||null});
+  return Promise.all([a,b,c,h,sp,gt])}
  function wl(){return [...(DATA?.weather?.stations||[]),...(DATA?.weatherExtra?.stations||[])].filter(s=>Number.isFinite(+s.latitude)&&!(window.EXCLUIR_LLUVIA_V111bz?.has?.(s.nombre)))}
  function pronostico(la,lo,obsNow){ // máximo y mínimo ECMWF de los pasos futuros, corregido con observado − ECMWF actual
   const d=window.Z111ao?.doc;if(!d||!d.pasos||typeof bilV111ao!=='function')return null;
@@ -86,7 +88,11 @@ const chip=t=>t?'<span style="display:inline-block;padding:1px 7px;border-radius
   const fx=x=>Number.isFinite(x)&&x!==0?x.toFixed(1)+' °C':'—';
  // V111gg: nombres con acento sólo en pantalla (las claves de los datos no cambian)
  const NOM={'BALANCAN':'BALANCÁN','OXOLOTAN':'OXOLOTÁN'},nom=x=>NOM[x]||x;
- const sinWL=(f,k)=>{if(f.w&&f.td)return '<span class="muted">'+esc(f.w.s.nombre)+' reporta desde las '+esc(f.td.desde)+(k==='min_c'?' (sin la madrugada)':'')+'</span>';
+ const GOES_T={'BOCA DE CERRO':'Boca del Cerro','BOCA DEL CERRO':'Boca del Cerro','SAN PEDRO':'Balancán','BALANCAN':'Balancán'};
+ const goesT=(f,k)=>{const n=GOES_T[f.e],g=n&&(O.gt?.estaciones||[]).find(x=>x.estacion===n);if(!g)return '';
+  const v=k==='min_c'?g.min_ultimas_24h_c:g.max_desde_08_c,h=new Date(g.hora_utc).toLocaleTimeString('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit'});
+  return Number.isFinite(v)?fx(v)+' <small class="muted">GOES '+esc(n)+' · ahora '+fx(g.temp_c)+' ('+h+')</small>':''};
+ const sinWL=(f,k)=>{const gq=goesT(f,k);if(gq&&!(f.w&&f.td))return gq;if(f.w&&f.td)return '<span class="muted">'+esc(f.w.s.nombre)+' reporta desde las '+esc(f.td.desde)+(k==='min_c'?' (sin la madrugada)':'')+'</span>';
   const r=f.wr,v=r?.s?.temp_dia?.[k];
   return '<span class="muted">sin WeatherLink a ≤ 15 km'+(r&&Number.isFinite(v)?'<br><small>referencia: '+esc(r.s.nombre)+' ('+r.d.toFixed(0)+' km) '+fx(v)+'</small>':'')+'</span>'};
   const peor=[];
