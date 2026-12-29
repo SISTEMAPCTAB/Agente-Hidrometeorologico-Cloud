@@ -140,6 +140,12 @@ jobs:
           # Si falla, se conserva el archivo anterior y no se detiene WeatherLink.
           python3 src/goes_lluvia_conagua.py || { echo "Aviso: falló la lluvia GOES; se conserva la anterior."; git checkout -- data/goes_conagua/lluvia.json 2>/dev/null || true; }
 
+      - name: Pronóstico Meteorológico General del SMN (29-dic-2026)
+        if: steps.freshness.outputs.stale == 'true'
+        shell: bash
+        run: |
+          python3 src/smn_general.py || { echo "Aviso: falló el SMN general; se conserva el anterior."; git checkout -- data/fuentes_publicas/smn_general.json 2>/dev/null || true; }
+
       - name: Viento de aeropuertos METAR (25-dic-2026)
         if: steps.freshness.outputs.stale == 'true'
         shell: bash
@@ -171,6 +177,7 @@ jobs:
           [ -f data/goes_conagua/lluvia.json ] && PRODUCTOS+=(data/goes_conagua/lluvia.json)
           [ -f data/goes_conagua/niveles.json ] && PRODUCTOS+=(data/goes_conagua/niveles.json)
           [ -f data/goes_conagua/temperatura.json ] && PRODUCTOS+=(data/goes_conagua/temperatura.json)
+          [ -f data/fuentes_publicas/smn_general.json ] && PRODUCTOS+=(data/fuentes_publicas/smn_general.json)
           [ -f data/viento/metar.json ] && PRODUCTOS+=(data/viento/metar.json)
 
           if [ "${{ steps.collect.outputs.extra_ok }}" != "true" ]; then
