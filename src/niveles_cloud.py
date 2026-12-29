@@ -54,7 +54,8 @@ def is_levels_subject(subject: str) -> bool:
     s = norm(subject)
     if "informe de niveles" in s or "niveles del" in s:
         return True
-    return bool(re.search(r"(?:reporte\s+de\s+)?niveles\s+de\s+las\s+\d{1,2}(?::\d{2})?", s))
+    # 28-dic-2026: CONAGUA mandó "SE ENVÍA INFORMACIÓN DE NIVELES DE, LAS 18:00 HORAS" (coma tras "DE"): se acepta puntuación.
+    return bool(re.search(r"(?:reporte\s+de\s+)?niveles\s+de[\s,.;:]+las\s+\d{1,2}(?::\d{2})?", s))
 
 
 def soap_post(payload: dict) -> dict:

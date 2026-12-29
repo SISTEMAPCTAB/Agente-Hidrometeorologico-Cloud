@@ -205,9 +205,9 @@ def is_levels_subject_extra(subject: str) -> bool:
     """
     s = niveles.norm(subject)
     # 25-dic-2026: Hidrología Operativa Tabasco mandó "Se envía el informe de las 14:00 horas." con el PDF "Niveles del 25 ..."
-    if re.search(r"informe\s+de\s+las\s+\d{1,2}(?::\d{2})?\s*(?:hrs?\b|horas?\b|a\.?\s?m|p\.?\s?m|$)", s):
+    if re.search(r"informe\s+de[\s,.;:]+las\s+\d{1,2}(?::\d{2})?\s*(?:hrs?\b|horas?\b|a\.?\s?m|p\.?\s?m|$)", s):
         return True
-    return bool(re.search(r"niveles\s+de\s+\d{1,2}(?::\d{2})?\s*(?:a\.?\s?m\.?|p\.?\s?m\.?|hrs?\b|horas?\b)|niveles\s+de\s+\d{1,2}:\d{2}", s))
+    return bool(re.search(r"niveles\s+de[\s,.;:]+\d{1,2}(?::\d{2})?\s*(?:a\.?\s?m\.?|p\.?\s?m\.?|hrs?\b|horas?\b)|niveles\s+de[\s,.;:]+\d{1,2}:\d{2}", s))
 
 
 def _cut_time(rows):
