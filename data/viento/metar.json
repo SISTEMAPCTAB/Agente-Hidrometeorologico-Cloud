@@ -1,8 +1,20 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-29T17:32:02.260290+00:00",
+ "run_utc": "2026-12-29T18:02:00.071418+00:00",
  "stations": [
+  {
+   "nombre": "Aeropuerto de Veracruz (METAR)",
+   "icao": "MMVR",
+   "latitude": 19.144,
+   "longitude": -96.189,
+   "wind_mph": 6.9,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 360,
+   "observed_utc": "2026-12-29T17:48:00+00:00",
+   "age_seconds": 840,
+   "raw": "METAR MMVR 291748Z 36006KT 7SM FEW015 OVC040 23/15 A3015 RMK SLP196 58007 917 8/7// HZY"
+  },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
    "icao": "MMVA",
@@ -11,21 +23,9 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-29T16:48:00+00:00",
-   "age_seconds": 2642,
-   "raw": "METAR MMVA 291648Z 00000KT 6SM BKN020 OVC060 22/20 A3012 RMK 8/52/"
-  },
-  {
-   "nombre": "Aeropuerto de Veracruz (METAR)",
-   "icao": "MMVR",
-   "latitude": 19.144,
-   "longitude": -96.189,
-   "wind_mph": 9.2,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 10,
-   "observed_utc": "2026-12-29T16:43:00+00:00",
-   "age_seconds": 2942,
-   "raw": "METAR MMVR 291643Z 01008KT 7SM FEW015 OVC040 23/15 A3018 RMK 8/7// HZY"
+   "observed_utc": "2026-12-29T17:46:00+00:00",
+   "age_seconds": 960,
+   "raw": "METAR MMVA 291746Z 00000KT 6SM BKN018 OVC060 22/20 A3010 RMK SLP191 57014 910 8/52/"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
@@ -35,21 +35,21 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-29T16:41:00+00:00",
-   "age_seconds": 3062,
-   "raw": "METAR MMMT 291641Z 00000KT 10SM BKN060 OVC200 22/19 A3016 RMK 8/508"
+   "observed_utc": "2026-12-29T17:41:00+00:00",
+   "age_seconds": 1260,
+   "raw": "METAR MMMT 291741Z 00000KT 10SM OVC200 22/19 A3013 RMK SLP203 57013 900 8/008"
   },
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
    "icao": "MMCE",
    "latitude": 18.651,
    "longitude": -91.8,
-   "wind_mph": 8.1,
+   "wind_mph": 9.2,
    "wind_gust_mph": null,
-   "wind_dir_deg": 40,
-   "observed_utc": "2026-12-29T16:40:00+00:00",
-   "age_seconds": 3122,
-   "raw": "METAR MMCE 291640Z 04007KT 7SM BKN015 BKN070 25/18 A3013 RMK 8/530"
+   "wind_dir_deg": 50,
+   "observed_utc": "2026-12-29T17:40:00+00:00",
+   "age_seconds": 1320,
+   "raw": "METAR MMCE 291740Z 05008KT 7SM FEW015 BKN040 BKN070 25/18 A3011 RMK SLP192 57009 901 8/830"
   }
  ]
 }
