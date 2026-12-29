@@ -1,7 +1,7 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-29T02:32:18.561092+00:00",
+ "run_utc": "2026-12-29T03:02:40.897434+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
@@ -11,33 +11,33 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-29T01:45:00+00:00",
-   "age_seconds": 2838,
-   "raw": "METAR MMVA 290145Z 00000KT 5SM BKN015 OVC040 21/20 A3005 RMK 8/8// HZY"
+   "observed_utc": "2026-12-29T02:47:00+00:00",
+   "age_seconds": 940,
+   "raw": "METAR MMVA 290247Z 00000KT 5SM BKN015 OVC040 21/20 A3008 RMK SLP181 52020 981 8/8// HZY"
   },
   {
    "nombre": "Aeropuerto de Veracruz (METAR)",
    "icao": "MMVR",
    "latitude": 19.144,
    "longitude": -96.189,
-   "wind_mph": 5.8,
+   "wind_mph": 6.9,
    "wind_gust_mph": null,
    "wind_dir_deg": 350,
-   "observed_utc": "2026-12-29T01:45:00+00:00",
-   "age_seconds": 2838,
-   "raw": "METAR MMVR 290145Z 35005KT 7SM FEW015 OVC040 21/16 A3012 RMK 8/8//"
+   "observed_utc": "2026-12-29T02:44:00+00:00",
+   "age_seconds": 1120,
+   "raw": "METAR MMVR 290244Z 35006KT 7SM FEW020 OVC040 21/16 A3015 RMK SLP189 52017 973 8/8//"
   },
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
    "icao": "MMCE",
    "latitude": 18.651,
    "longitude": -91.8,
-   "wind_mph": 0.0,
+   "wind_mph": 11.5,
    "wind_gust_mph": null,
-   "wind_dir_deg": null,
-   "observed_utc": "2026-12-29T01:40:00+00:00",
-   "age_seconds": 3138,
-   "raw": "METAR MMCE 290140Z 00000KT 5SM BKN015 OVC070 21/19 A3008 RMK 8/72/"
+   "wind_dir_deg": 10,
+   "observed_utc": "2026-12-29T02:40:00+00:00",
+   "age_seconds": 1360,
+   "raw": "METAR MMCE 290240Z 01010KT 5SM BKN015 OVC070 22/19 A3009 RMK SLP185 52014 970 8/72/"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
@@ -48,7 +48,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 350,
    "observed_utc": "2026-12-29T01:40:00+00:00",
-   "age_seconds": 3138,
+   "age_seconds": 4960,
    "raw": "METAR MMMT 290140Z 35007KT 10SM SCT030 BKN100 22/18 A3008 RMK 8/580"
   }
  ]
