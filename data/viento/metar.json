@@ -1,8 +1,20 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-29T18:32:39.439373+00:00",
+ "run_utc": "2026-12-29T19:02:25.897455+00:00",
  "stations": [
+  {
+   "nombre": "Aeropuerto de Veracruz (METAR)",
+   "icao": "MMVR",
+   "latitude": 19.144,
+   "longitude": -96.189,
+   "wind_mph": 11.5,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 360,
+   "observed_utc": "2026-12-29T18:44:00+00:00",
+   "age_seconds": 1105,
+   "raw": "METAR MMVR 291844Z 36010KT 7SM FEW015 OVC040 24/15 A3012 RMK 8/7// HZY"
+  },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
    "icao": "MMVA",
@@ -11,45 +23,33 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-29T09:12:00+00:00",
-   "age_seconds": 33639,
-   "raw": "METAR MMVA 290912Z RTD 00000KT 4SM BKN015 20/20 A3006 RMK SLP178 57006 990 8/500 HZY RTS"
-  },
-  {
-   "nombre": "Aeropuerto de Veracruz (METAR)",
-   "icao": "MMVR",
-   "latitude": 19.144,
-   "longitude": -96.189,
-   "wind_mph": 9.2,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 330,
-   "observed_utc": "2026-12-29T04:44:00+00:00",
-   "age_seconds": 49719,
-   "raw": "METAR MMVR 290444Z 33008KT 7SM OVC040 21/16 A3017 RMK 8/5//"
-  },
-  {
-   "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
-   "icao": "MMCE",
-   "latitude": 18.651,
-   "longitude": -91.8,
-   "wind_mph": 11.5,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 10,
-   "observed_utc": "2026-12-29T02:40:00+00:00",
-   "age_seconds": 57159,
-   "raw": "METAR MMCE 290240Z 01010KT 5SM BKN015 OVC070 22/19 A3009 RMK SLP185 52014 970 8/72/"
+   "observed_utc": "2026-12-29T18:41:00+00:00",
+   "age_seconds": 1285,
+   "raw": "METAR MMVA 291841Z 00000KT 2SM -RA OVC008 21/20 A3008 RMK 8/7// -RAB39 VRB CONDS"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
    "icao": "MMMT",
    "latitude": 18.098,
    "longitude": -94.583,
-   "wind_mph": 8.1,
+   "wind_mph": 0.0,
    "wind_gust_mph": null,
-   "wind_dir_deg": 350,
-   "observed_utc": "2026-12-29T01:40:00+00:00",
-   "age_seconds": 60759,
-   "raw": "METAR MMMT 290140Z 35007KT 10SM SCT030 BKN100 22/18 A3008 RMK 8/580"
+   "wind_dir_deg": null,
+   "observed_utc": "2026-12-29T18:40:00+00:00",
+   "age_seconds": 1345,
+   "raw": "METAR MMMT 291840Z 00000KT 10SM BKN060 OVC200 23/18 A3010 RMK 8/508"
+  },
+  {
+   "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
+   "icao": "MMCE",
+   "latitude": 18.651,
+   "longitude": -91.8,
+   "wind_mph": 12.7,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 30,
+   "observed_utc": "2026-12-29T18:40:00+00:00",
+   "age_seconds": 1345,
+   "raw": "METAR MMCE 291840Z 03011KT 7SM SCT015 OVC040 25/17 A3008 RMK 8/8// BINOVC"
   }
  ]
 }
