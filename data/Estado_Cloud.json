@@ -1,13 +1,12 @@
 {
   "agent": "Agente-Hidrometeorologico-Cloud",
-  "run_utc": "2026-12-28T16:46:48.466914+00:00",
-  "run_local": "2026-12-28T10:46:48.466914-06:00",
+  "run_utc": "2026-12-29T15:57:08.865045+00:00",
+  "run_local": "2026-12-29T09:57:08.865045-06:00",
   "accounts": [
     {
       "label": "fuente1",
-      "ok": false,
-      "messages_scanned": 0,
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='correo.tabasco.gob.mx', port=443): Max retries exceeded with url: /service/soap (Caused by ConnectTimeoutError(<HTTPSConnection(host='correo.tabasco.gob.mx', port=443) at 0x7f01927e5dc0>, 'Connection to correo.tabasco.gob.mx timed out. (connect timeout=45)'))"
+      "ok": true,
+      "messages_scanned": 150
     }
   ],
   "fuente1_secondary_account_configured": true,
@@ -17,7 +16,15 @@
   },
   "sources": {
     "FUENTE1": {
-      "status": "not_found"
+      "status": "ok",
+      "account": "fuente1",
+      "subject": "Boletín Hidrométrico, Climatológico y de Presas 28-diciembre-2026",
+      "message_id": "7821",
+      "original_filename": "Boletin 28-12-2026.pdf",
+      "message_time": "2026-12-28T11:18:11-06:00",
+      "bulletin_date": "2026-12-28",
+      "bytes": 624618,
+      "text_chars": 10594
     },
     "FUENTE2": {
       "status": "not_found"
