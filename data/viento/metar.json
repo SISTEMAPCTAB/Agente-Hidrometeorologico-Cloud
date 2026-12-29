@@ -1,20 +1,8 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-29T01:31:55.350613+00:00",
+ "run_utc": "2026-12-29T02:03:04.363116+00:00",
  "stations": [
-  {
-   "nombre": "Aeropuerto de Veracruz (METAR)",
-   "icao": "MMVR",
-   "latitude": 19.144,
-   "longitude": -96.189,
-   "wind_mph": 5.8,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 360,
-   "observed_utc": "2026-12-29T00:48:00+00:00",
-   "age_seconds": 2635,
-   "raw": "METAR MMVR 290048Z 36005KT 7SM FEW015 BKN040 21/16 A3010 RMK 8/800"
-  },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
    "icao": "MMVA",
@@ -23,9 +11,21 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-29T00:43:00+00:00",
-   "age_seconds": 2935,
-   "raw": "METAR MMVA 290043Z 00000KT 5SM OVC015 21/20 A3004 RMK 8/5// HZY"
+   "observed_utc": "2026-12-29T01:45:00+00:00",
+   "age_seconds": 1084,
+   "raw": "METAR MMVA 290145Z 00000KT 5SM BKN015 OVC040 21/20 A3005 RMK 8/8// HZY"
+  },
+  {
+   "nombre": "Aeropuerto de Veracruz (METAR)",
+   "icao": "MMVR",
+   "latitude": 19.144,
+   "longitude": -96.189,
+   "wind_mph": 5.8,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 350,
+   "observed_utc": "2026-12-29T01:45:00+00:00",
+   "age_seconds": 1084,
+   "raw": "METAR MMVR 290145Z 35005KT 7SM FEW015 OVC040 21/16 A3012 RMK 8/8//"
   },
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
@@ -35,21 +35,21 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-29T00:40:00+00:00",
-   "age_seconds": 3115,
-   "raw": "METAR MMCE 290040Z 00000KT 5SM OVC015 21/19 A3006 RMK 8/7//"
+   "observed_utc": "2026-12-29T01:40:00+00:00",
+   "age_seconds": 1384,
+   "raw": "METAR MMCE 290140Z 00000KT 5SM BKN015 OVC070 21/19 A3008 RMK 8/72/"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
    "icao": "MMMT",
    "latitude": 18.098,
    "longitude": -94.583,
-   "wind_mph": 6.9,
+   "wind_mph": 8.1,
    "wind_gust_mph": null,
-   "wind_dir_deg": 330,
-   "observed_utc": "2026-12-29T00:40:00+00:00",
-   "age_seconds": 3115,
-   "raw": "METAR MMMT 290040Z 33006KT 8SM BKN030 BKN090 22/18 A3006 RMK 8/580"
+   "wind_dir_deg": 350,
+   "observed_utc": "2026-12-29T01:40:00+00:00",
+   "age_seconds": 1384,
+   "raw": "METAR MMMT 290140Z 35007KT 10SM SCT030 BKN100 22/18 A3008 RMK 8/580"
   }
  ]
 }
