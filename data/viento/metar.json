@@ -1,20 +1,8 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-30T12:32:34.380428+00:00",
+ "run_utc": "2026-12-30T13:01:53.415814+00:00",
  "stations": [
-  {
-   "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
-   "icao": "MMCE",
-   "latitude": 18.651,
-   "longitude": -91.8,
-   "wind_mph": 0.0,
-   "wind_gust_mph": null,
-   "wind_dir_deg": null,
-   "observed_utc": "2026-12-30T11:50:00+00:00",
-   "age_seconds": 2554,
-   "raw": "METAR MMCE 301150Z 00000KT 7SM SKC 20/17 A3004 RMK SLP168 5//// 966 RTS"
-  },
   {
    "nombre": "Aeropuerto de Veracruz (METAR)",
    "icao": "MMVR",
@@ -23,21 +11,21 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-30T11:49:00+00:00",
-   "age_seconds": 2614,
-   "raw": "METAR MMVR 301149Z 00000KT 7SM SKC 16/15 A3005 RMK SLP156 5//// 984 RTS"
+   "observed_utc": "2026-12-30T12:46:00+00:00",
+   "age_seconds": 953,
+   "raw": "METAR MMVR 301246Z 00000KT 8SM FEW050 16/15 A3007 RMK 8/500 BR HZ"
   },
   {
-   "nombre": "Aeropuerto de Minatitlán (METAR)",
-   "icao": "MMMT",
-   "latitude": 18.098,
-   "longitude": -94.583,
+   "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
+   "icao": "MMCE",
+   "latitude": 18.651,
+   "longitude": -91.8,
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-30T11:40:00+00:00",
-   "age_seconds": 3154,
-   "raw": "METAR MMMT 301140Z 00000KT 8SM OVC200 18/18 A3004 RMK SLP173 973 8/008 RTS"
+   "observed_utc": "2026-12-30T12:45:00+00:00",
+   "age_seconds": 1013,
+   "raw": "METAR MMCE 301245Z 00000KT 7SM SCT090 BKN260 20/18 A3005 RMK 8/038"
   },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
@@ -47,9 +35,21 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-30T09:16:00+00:00",
-   "age_seconds": 11794,
-   "raw": "METAR MMVA 300916Z RTD 00000KT 3SM BR HZ BKN016 19/19 A3000 RMK SLP157 5//// 971 8/5// RTS"
+   "observed_utc": "2026-12-30T12:45:00+00:00",
+   "age_seconds": 1013,
+   "raw": "METAR MMVA 301245Z COR 00000KT 2SM BR HZ BKN018 19/19 A3002 RMK 8/500"
+  },
+  {
+   "nombre": "Aeropuerto de Minatitlán (METAR)",
+   "icao": "MMMT",
+   "latitude": 18.098,
+   "longitude": -94.583,
+   "wind_mph": 0.0,
+   "wind_gust_mph": null,
+   "wind_dir_deg": null,
+   "observed_utc": "2026-12-30T12:40:00+00:00",
+   "age_seconds": 1313,
+   "raw": "METAR MMMT 301240Z 00000KT 8SM OVC200 19/19 A3006 RMK 8/008"
   }
  ]
 }
