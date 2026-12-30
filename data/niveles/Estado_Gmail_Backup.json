@@ -1,21 +1,29 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-29T17:34:58.569648-06:00",
+  "run_local": "2026-12-29T18:08:41.166993-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-29T16:00:00-06:00",
-  "messages_scanned": 31,
-  "levels_processed_now": 0,
+  "messages_scanned": 32,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 21,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [],
-  "busqueda": "por asunto (42 correos)",
-  "max_uid_asunto": 69837,
+  "busqueda": "por asunto (43 correos)",
+  "max_uid_asunto": 69840,
   "asuntos_locales_adicionales": 13,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69840",
+      "fecha": "2026-12-29T18:06",
+      "asunto": "SE ENVÍA INFORMACIÓN DE NIVELES DE LAS 18:00 HORAS",
+      "pdf": [
+        "Nivel del 29 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69837",
       "fecha": "2026-12-29T16:17",
@@ -207,14 +215,14 @@
       "pdf": [
         "Niveles del 27 de Diciembre del 2026.pdf"
       ]
-    },
-    {
-      "uid": "69686",
-      "fecha": "2026-12-27T10:46",
-      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 27-12-2026 (10:30 horas)",
-      "pdf": [
-        "Reporte y Seguimiento Meteorológico 27-12-2026 (10_30 hrs).pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-29T18:00:00-06:00",
+    "corte": "2026-12-29T18:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
