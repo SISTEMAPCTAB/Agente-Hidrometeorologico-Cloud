@@ -1,20 +1,8 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2026-12-30T18:33:09.754618+00:00",
+ "run_utc": "2026-12-30T19:02:09.651216+00:00",
  "stations": [
-  {
-   "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
-   "icao": "MMCE",
-   "latitude": 18.651,
-   "longitude": -91.8,
-   "wind_mph": 9.2,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 40,
-   "observed_utc": "2026-12-30T17:54:00+00:00",
-   "age_seconds": 2349,
-   "raw": "METAR MMCE 301754Z 04008KT 7SM FEW015 24/19 A3006 RMK SLP175 57013 967 8/100"
-  },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
    "icao": "MMVA",
@@ -23,9 +11,21 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2026-12-30T17:54:00+00:00",
-   "age_seconds": 2349,
-   "raw": "METAR MMVA 301754Z 00000KT 6SM SCT020 BKN060 25/20 A3003 RMK SLP171 57010 970 8/460"
+   "observed_utc": "2026-12-30T18:48:00+00:00",
+   "age_seconds": 849,
+   "raw": "METAR MMVA 301848Z 00000KT 6SM SCT020TCU BKN060 26/19 A3000 RMK 8/260"
+  },
+  {
+   "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
+   "icao": "MMCE",
+   "latitude": 18.651,
+   "longitude": -91.8,
+   "wind_mph": 6.9,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 40,
+   "observed_utc": "2026-12-30T18:45:00+00:00",
+   "age_seconds": 1029,
+   "raw": "METAR MMCE 301845Z 04006KT 7SM SKC 25/19 A3003"
   },
   {
    "nombre": "Aeropuerto de Veracruz (METAR)",
@@ -34,22 +34,22 @@
    "longitude": -96.189,
    "wind_mph": 4.6,
    "wind_gust_mph": null,
-   "wind_dir_deg": 120,
-   "observed_utc": "2026-12-30T17:47:00+00:00",
-   "age_seconds": 2769,
-   "raw": "METAR MMVR 301747Z 12004KT 8SM FEW050 26/15 A3007 RMK SLP169 58007 977 8/500 HZY"
+   "wind_dir_deg": 50,
+   "observed_utc": "2026-12-30T18:44:00+00:00",
+   "age_seconds": 1089,
+   "raw": "METAR MMVR 301844Z 05004KT 8SM FEW050 27/16 A3004 RMK 8/500 HZY"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
    "icao": "MMMT",
    "latitude": 18.098,
    "longitude": -94.583,
-   "wind_mph": 8.1,
+   "wind_mph": 6.9,
    "wind_gust_mph": null,
    "wind_dir_deg": 10,
-   "observed_utc": "2026-12-30T17:40:00+00:00",
-   "age_seconds": 3189,
-   "raw": "METAR MMMT 301740Z 01007KT 10SM BKN040 BKN200 23/20 A3008 RMK SLP186 57003 967 8/508"
+   "observed_utc": "2026-12-30T18:40:00+00:00",
+   "age_seconds": 1329,
+   "raw": "METAR MMMT 301840Z 01006KT 10SM BKN020 BKN200 24/20 A3004 RMK 8/508"
   }
  ]
 }
