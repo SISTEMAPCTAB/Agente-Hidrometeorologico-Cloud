@@ -1,14 +1,16 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-31T10:24:16.213311-06:00",
+  "run_local": "2026-12-31T10:26:45.876680-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-31T10:00:00-06:00",
-  "messages_scanned": 30,
+  "messages_scanned": 31,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 20,
-  "sources_updated": [],
+  "sources_updated": [
+    "FUENTE1"
+  ],
   "errors": [],
   "mensajes_con_error": [
     {
@@ -17,11 +19,19 @@
       "error": "RuntimeError: ERROR COMPAT: Error: No se pudo identificar la hora del corte.\n    at /home/runner/work/Agente-Hidrometeorologico-Cloud/Agente-Hidrometeorologico-Cloud/src/procesar_niveles.js:22:158"
     }
   ],
-  "busqueda": "por asunto (35 correos)",
-  "max_uid_asunto": 69929,
+  "busqueda": "por asunto (36 correos)",
+  "max_uid_asunto": 69931,
   "asuntos_locales_adicionales": 8,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69931",
+      "fecha": "2026-12-31T10:24",
+      "asunto": "Boletín Hidrométrico, Climatológico y de Presas 31-12-2026",
+      "pdf": [
+        "Boletin 31-12-2026.pdf"
+      ]
+    },
     {
       "uid": "69929",
       "fecha": "2026-12-31T10:18",
@@ -210,14 +220,6 @@
       "uid": "69812",
       "fecha": "2026-12-29T08:30",
       "asunto": "SE ENVIA BOLETIN DE HIDROMETRXIACX Y CLIMATOLOGIA DE 8:00 AM",
-      "pdf": [
-        "Boletin del 29 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69808",
-      "fecha": "2026-12-29T06:18",
-      "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 6:00 AM",
       "pdf": [
         "Boletin del 29 de Diciembre del 2026.pdf"
       ]
