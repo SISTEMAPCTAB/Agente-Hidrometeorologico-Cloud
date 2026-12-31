@@ -64,7 +64,7 @@ async function show(){
  const source='<p class="muted">Corte oficial: '+esc(mat?.date||'s/d')+' · '+validity+'. Escala anterior y actual corresponden al mismo informe, no a dos publicaciones independientes. <a href="'+esc(mat?.url||'#')+'" target="_blank" rel="noopener noreferrer">Informe matutino oficial ↗</a></p>'+sourceState;
  root.innerHTML=
   panel('Lluvia observada · 24 y 48 h',rainTable+'<p class="muted">Puente Tonalá · lluvia observada por CONAGUA; no equivale a nivel del río.</p>')+
-  panel('WeatherLink · vigilancia regional complementaria',weatherTable+'<p class="muted">Las estaciones del occidente de Tabasco siguen perteneciendo a sus apartados originales; esta vista es referencia adicional sin reasignar subcuenca. CitrusMax, Veracruz, conserva la fecha original y no se presenta como dato vigente.</p>')+
+  panel('WeatherLink · vigilancia regional complementaria',weatherTable+'<p class="muted">Las estaciones del occidente de Tabasco siguen perteneciendo a sus apartados originales; esta vista es referencia adicional sin reasignar subcuenca.</p>')+
   panel('Coatzacoalcos–Tonalá · niveles',levelTable+source)+
   panel('Gráficas hidrométricas · evolución del Tonalá','<div class="hydro48-grid"><article class="hydro48-card"><div class="hydro48-head"><strong>San José del Carmen · Río Tonalá</strong><span>CONAGUA Golfo Centro</span></div>'+chart(doc?.history?.['san-jose-del-carmen'],tonal?.namo_m)+'</article><article class="hydro48-card"><div class="hydro48-head"><strong>Agua Dulce · Río Aguadulcita</strong><span>CONAGUA Golfo Centro</span></div>'+chart(doc?.history?.['agua-dulce'],dulce?.namo_m)+'</article></div>');
 }
