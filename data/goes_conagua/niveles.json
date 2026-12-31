@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-31T18:02:21Z",
+ "run_utc": "2026-12-31T18:32:01Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -8,14 +8,9 @@
    "id_goes": "15B077F6",
    "nivel_m": 6.81,
    "hora_utc": "2026-12-31T17:42Z",
-   "boletin_m": 6.88,
-   "boletin_utc": "2026-12-31T16:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2026-12-31T17:00Z",
-     6.81
-    ]
-   ],
+   "boletin_m": 6.82,
+   "boletin_utc": "2026-12-31T18:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.13,
    "dispersion_m": 0.01,
    "pares": 20
@@ -25,25 +20,20 @@
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.48,
-   "hora_utc": "2026-12-31T17:04Z",
-   "boletin_m": 3.49,
-   "boletin_utc": "2026-12-31T16:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2026-12-31T17:00Z",
-     3.48
-    ]
-   ],
+   "hora_utc": "2026-12-31T18:04Z",
+   "boletin_m": 3.48,
+   "boletin_utc": "2026-12-31T18:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.01,
    "dispersion_m": 0.0,
-   "pares": 37
+   "pares": 39
   }
  ],
  "descartadas": [
   {
    "estacion": "Boca del Cerro",
-   "razon": "dispersión 0.065 m",
-   "ultimo_mensaje_utc": "2026-12-31T17:07Z"
+   "razon": "dispersión 0.070 m",
+   "ultimo_mensaje_utc": "2026-12-31T18:07Z"
   }
  ]
 }
