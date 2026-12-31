@@ -63,7 +63,7 @@ async function apply(force=false){
       }
       if(source.includes('conagua')){
         const r=by.get(station);
-        const g=goes.get(station.replace(/ \(.*\)$/,''));
+        const g=goes.has(station)?goes.get(station):goes.get(station.replace(/ \(.*\)$/,''));
         cell.textContent=r&&finite(r.lluvia_hoy_desde_08_mm)?Number(r.lluvia_hoy_desde_08_mm).toFixed(1)+' mm':(g!==undefined?g.toFixed(1)+' mm':'s/d');
       }else{
         cell.textContent='—';
