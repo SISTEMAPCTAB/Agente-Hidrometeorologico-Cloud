@@ -3,7 +3,9 @@
 const URL='../data/niveles/Lluvia_CONAGUA/ultimo_corte.json';
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
-let cache=null,loading=null,timer=null;
+let cache=null,loading=null,timer=null,goes=new Map();
+// 30-dic-2026: HOY desde 08:00 de las GOES (antes salían s/d y la columna desplazaba "Día cerrado").
+function cargarGoes(){return fetch('../data/goes_conagua/lluvia.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const m=new Map();for(const e of (d&&d.estaciones)||[])if(finite(e.lluvia_desde_08_mm))m.set(norm(e.estacion),Number(e.lluvia_desde_08_mm));goes=m}).catch(()=>{})}
 
 async function data(force=false){
   if(!force&&cache)return cache;
@@ -30,7 +32,7 @@ function latestByStation(rows){
 async function apply(force=false){
   const content=document.getElementById('content');
   if(!content)return;
-  const rows=await data(force), by=latestByStation(rows);
+  const rows=await data(force), by=latestByStation(rows);await cargarGoes();
   const sections=[...content.querySelectorAll('section.panel.wide')].filter(s=>/lluvia observada/i.test(s.querySelector('h2')?.textContent||''));
   for(const sec of sections){
     const table=sec.querySelector('table');
@@ -40,8 +42,8 @@ async function apply(force=false){
     const sourceIdx=head.findIndex(x=>x==='fuente');
     if(stationIdx<0||sourceIdx<0)continue;
 
-    let todayIdx=head.findIndex(x=>x==='hoy desde 08:00'||x==='hoy');
-    if(todayIdx<0){
+    let todayIdx=head.findIndex(x=>x==='hoy desde 08:00'||x==='hoy');let nueva=false;
+    if(todayIdx<0){nueva=true;
       const th=document.createElement('th');
       th.textContent='HOY desde 08:00';
       const sourceTh=table.querySelectorAll('thead th')[sourceIdx];
@@ -53,7 +55,7 @@ async function apply(force=false){
       if(tr.cells.length<=stationIdx)continue;
       const station=norm(tr.cells[stationIdx]?.textContent);
       const source=norm(tr.cells[sourceIdx]?.textContent);
-      let cell=tr.cells[todayIdx];
+      let cell=nueva?null:tr.cells[todayIdx];
       if(!cell){
         cell=document.createElement('td');
         const ref=tr.cells[sourceIdx];
@@ -61,7 +63,8 @@ async function apply(force=false){
       }
       if(source.includes('conagua')){
         const r=by.get(station);
-        cell.textContent=r&&finite(r.lluvia_hoy_desde_08_mm)?Number(r.lluvia_hoy_desde_08_mm).toFixed(1)+' mm':'s/d';
+        const g=goes.get(station.replace(/ \(.*\)$/,''));
+        cell.textContent=r&&finite(r.lluvia_hoy_desde_08_mm)?Number(r.lluvia_hoy_desde_08_mm).toFixed(1)+' mm':(g!==undefined?g.toFixed(1)+' mm':'s/d');
       }else{
         cell.textContent='—';
       }
