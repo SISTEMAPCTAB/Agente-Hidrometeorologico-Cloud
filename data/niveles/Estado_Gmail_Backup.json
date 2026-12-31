@@ -1,13 +1,13 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-31T15:34:59.585377-06:00",
+  "run_local": "2026-12-31T16:19:26.545231-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-31T12:00:00-06:00",
   "messages_scanned": 29,
-  "levels_processed_now": 0,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
-  "pdfs_skipped_duplicate_content": 19,
+  "pdfs_skipped_duplicate_content": 18,
   "sources_updated": [],
   "errors": [],
   "mensajes_con_error": [
@@ -17,11 +17,19 @@
       "error": "RuntimeError: ERROR COMPAT: Error: No se pudo identificar la hora del corte.\n    at /home/runner/work/Agente-Hidrometeorologico-Cloud/Agente-Hidrometeorologico-Cloud/src/procesar_niveles.js:22:158"
     }
   ],
-  "busqueda": "por asunto (37 correos)",
-  "max_uid_asunto": 69938,
+  "busqueda": "por asunto (38 correos)",
+  "max_uid_asunto": 69943,
   "asuntos_locales_adicionales": 8,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69943",
+      "fecha": "2026-12-31T16:17",
+      "asunto": "SE ENVÍA INFORMACIÓNDE NIVELES DE LAS 16:00 HORAS",
+      "pdf": [
+        "Niveles del 31 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69938",
       "fecha": "2026-12-31T12:08",
@@ -213,14 +221,14 @@
       "pdf": [
         "Boletin 29-12-2026.pdf"
       ]
-    },
-    {
-      "uid": "69818",
-      "fecha": "2026-12-29T10:07",
-      "asunto": "SE ENVÍA INFORMACIÓN DE NIVELES DE LAS 10:00 HORAS",
-      "pdf": [
-        "Nivel del 29 de Diciembre del 2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-31T16:00:00-06:00",
+    "corte": "2026-12-31T16:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
