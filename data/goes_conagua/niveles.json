@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-31T12:02:17Z",
+ "run_utc": "2026-12-31T12:31:55Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -8,54 +8,9 @@
    "id_goes": "15B077F6",
    "nivel_m": 6.99,
    "hora_utc": "2026-12-31T11:42Z",
-   "boletin_m": 7.3,
-   "boletin_utc": "2026-12-31T00:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2026-12-31T01:00Z",
-     7.25
-    ],
-    [
-     "2026-12-31T02:00Z",
-     7.23
-    ],
-    [
-     "2026-12-31T03:00Z",
-     7.21
-    ],
-    [
-     "2026-12-31T04:00Z",
-     7.18
-    ],
-    [
-     "2026-12-31T05:00Z",
-     7.16
-    ],
-    [
-     "2026-12-31T06:00Z",
-     7.13
-    ],
-    [
-     "2026-12-31T07:00Z",
-     7.11
-    ],
-    [
-     "2026-12-31T08:00Z",
-     7.08
-    ],
-    [
-     "2026-12-31T09:00Z",
-     7.05
-    ],
-    [
-     "2026-12-31T10:00Z",
-     7.02
-    ],
-    [
-     "2026-12-31T11:00Z",
-     6.99
-    ]
-   ],
+   "boletin_m": 6.96,
+   "boletin_utc": "2026-12-31T12:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.14,
    "dispersion_m": 0.02,
    "pares": 20
@@ -64,66 +19,21 @@
    "estacion": "González",
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
-   "nivel_m": 3.48,
-   "hora_utc": "2026-12-31T11:04Z",
+   "nivel_m": 3.49,
+   "hora_utc": "2026-12-31T12:04Z",
    "boletin_m": 3.49,
-   "boletin_utc": "2026-12-31T00:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2026-12-31T01:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T02:00Z",
-     3.5
-    ],
-    [
-     "2026-12-31T03:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T04:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T05:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T06:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T07:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T08:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T09:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T10:00Z",
-     3.49
-    ],
-    [
-     "2026-12-31T11:00Z",
-     3.48
-    ]
-   ],
+   "boletin_utc": "2026-12-31T12:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.01,
    "dispersion_m": 0.0,
-   "pares": 38
+   "pares": 39
   }
  ],
  "descartadas": [
   {
    "estacion": "Boca del Cerro",
-   "razon": "dispersión 0.055 m",
-   "ultimo_mensaje_utc": "2026-12-31T11:07Z"
+   "razon": "dispersión 0.060 m",
+   "ultimo_mensaje_utc": "2026-12-31T12:07Z"
   }
  ]
 }
