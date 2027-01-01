@@ -1,10 +1,10 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2027-01-01T10:33:12.957433-06:00",
+  "run_local": "2027-01-01T10:45:16.386736-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2027-01-01T10:00:00-06:00",
-  "messages_scanned": 29,
+  "messages_scanned": 31,
   "levels_processed_now": 0,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 20,
@@ -17,11 +17,27 @@
       "error": "RuntimeError: ERROR COMPAT: Error: No se pudo identificar la hora del corte.\n    at /home/runner/work/Agente-Hidrometeorologico-Cloud/Agente-Hidrometeorologico-Cloud/src/procesar_niveles.js:22:158"
     }
   ],
-  "busqueda": "por asunto (33 correos)",
-  "max_uid_asunto": 69978,
-  "asuntos_locales_adicionales": 6,
+  "busqueda": "por asunto (35 correos)",
+  "max_uid_asunto": 69981,
+  "asuntos_locales_adicionales": 8,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69981",
+      "fecha": "2027-01-01T10:44",
+      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 01-01-2026 (10:30 horas)",
+      "pdf": [
+        "Reporte y Seguimiento Meteorológico 01-01-2027 (10_30 hrs).pdf"
+      ]
+    },
+    {
+      "uid": "69980",
+      "fecha": "2027-01-01T10:43",
+      "asunto": "Seguimiento Meteorológico y Reporte Climatológico 01-01-2026 (10:30 horas)",
+      "pdf": [
+        "Reporte y Seguimiento Meteorológico 01-01-2027 (10_30 hrs).pdf"
+      ]
+    },
     {
       "uid": "69978",
       "fecha": "2027-01-01T10:26",
@@ -204,22 +220,6 @@
       "asunto": "SE ENVIA BOLETIN DE HIDROMETRIA Y CLIMATOLOGIA DE 6:00 AM",
       "pdf": [
         "Boletin del 30 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69840",
-      "fecha": "2026-12-29T18:06",
-      "asunto": "SE ENVÍA INFORMACIÓN DE NIVELES DE LAS 18:00 HORAS",
-      "pdf": [
-        "Nivel del 29 de Diciembre del 2026.pdf"
-      ]
-    },
-    {
-      "uid": "69837",
-      "fecha": "2026-12-29T16:17",
-      "asunto": "SE ENVÍA INFORMACIÓN DE NIVELES DE LAS 16:00 HORAS",
-      "pdf": [
-        "Nivel del 29 de Diciembre del 2026.pdf"
       ]
     }
   ]
