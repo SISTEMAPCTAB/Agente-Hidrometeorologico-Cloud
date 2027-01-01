@@ -1,31 +1,31 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2027-01-01T14:31:58.364573+00:00",
+ "run_utc": "2027-01-01T15:01:47.111107+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
    "icao": "MMCE",
    "latitude": 18.651,
    "longitude": -91.8,
-   "wind_mph": 12.7,
+   "wind_mph": 13.8,
    "wind_gust_mph": null,
    "wind_dir_deg": 120,
-   "observed_utc": "2027-01-01T13:45:00+00:00",
-   "age_seconds": 2818,
-   "raw": "METAR MMCE 011345Z 12011KT 7SM SKC 21/16 A3016"
+   "observed_utc": "2027-01-01T14:45:00+00:00",
+   "age_seconds": 1007,
+   "raw": "METAR MMCE 011445Z 12012KT 7SM SKC 22/16 A3019 RMK SLP220 5//// 909"
   },
   {
    "nombre": "Aeropuerto de Villahermosa (METAR)",
    "icao": "MMVA",
    "latitude": 17.998,
    "longitude": -92.817,
-   "wind_mph": 8.1,
+   "wind_mph": 9.2,
    "wind_gust_mph": null,
    "wind_dir_deg": 50,
-   "observed_utc": "2027-01-01T13:45:00+00:00",
-   "age_seconds": 2818,
-   "raw": "METAR MMVA 011345Z 05007KT 5SM FEW020 19/19 A3011 RMK 8/500 HZY"
+   "observed_utc": "2027-01-01T14:42:00+00:00",
+   "age_seconds": 1187,
+   "raw": "METAR MMVA 011442Z 05008KT 5SM SCT020 21/19 A3014 RMK SLP205 52021 903 8/100 HZY"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
@@ -35,9 +35,9 @@
    "wind_mph": 0.0,
    "wind_gust_mph": null,
    "wind_dir_deg": null,
-   "observed_utc": "2027-01-01T13:40:00+00:00",
-   "age_seconds": 3118,
-   "raw": "METAR MMMT 011340Z 00000KT 5SM BKN040 BKN200 19/19 A3015 RMK 8/508"
+   "observed_utc": "2027-01-01T14:40:00+00:00",
+   "age_seconds": 1307,
+   "raw": "METAR MMMT 011440Z 00000KT 5SM BKN040 21/20 A3017 RMK SLP217 52023 910 8/500 HZY"
   },
   {
    "nombre": "Aeropuerto de Veracruz (METAR)",
@@ -46,10 +46,10 @@
    "longitude": -96.189,
    "wind_mph": 2.3,
    "wind_gust_mph": null,
-   "wind_dir_deg": 250,
-   "observed_utc": "2027-01-01T13:40:00+00:00",
-   "age_seconds": 3118,
-   "raw": "METAR MMVR 011340Z 25002KT 3/4SM BR FU SCT080 18/18 A3015 RMK 8/030 ISOL CI"
+   "wind_dir_deg": 270,
+   "observed_utc": "2027-01-01T14:40:00+00:00",
+   "age_seconds": 1307,
+   "raw": "METAR MMVR 011440Z 27002KT 1SM BR FU BKN070 20/19 A3017 RMK SLP191 52022 916 8/030"
   }
  ]
 }
