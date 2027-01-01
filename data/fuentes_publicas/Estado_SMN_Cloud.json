@@ -1,21 +1,9 @@
 {
   "agent": "SMN Cloud Fast",
-  "run_utc": "2027-01-01T17:12:08.862315+00:00",
+  "run_utc": "2027-01-01T19:11:56.462591+00:00",
   "complete": true,
   "errors": [],
   "before": {
-    "smn96": {
-      "aviso": "365",
-      "fecha": "31 de Diciembre del 2026.",
-      "emision": "10:00h"
-    },
-    "smn360": {
-      "aviso": "365",
-      "fecha": "31 de Diciembre del 2026.",
-      "emision": "10:00h"
-    }
-  },
-  "detected": {
     "smn96": {
       "aviso": "01",
       "fecha": "01 de Diciembre del 2027.",
@@ -27,8 +15,20 @@
       "emision": "10:00h"
     }
   },
+  "detected": {
+    "smn96": {
+      "aviso": "365",
+      "fecha": "31 de Diciembre del 2026.",
+      "emision": "10:00h"
+    },
+    "smn360": {
+      "aviso": "365",
+      "fecha": "31 de Diciembre del 2026.",
+      "emision": "10:00h"
+    }
+  },
   "decision": {
-    "smn96": "nuevo_o_igual",
+    "smn96": "rechazado_por_ser_mas_antiguo",
     "smn360": "nuevo_o_igual"
   },
   "published": {
