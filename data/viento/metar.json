@@ -1,7 +1,7 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2027-01-01T17:01:59.326507+00:00",
+ "run_utc": "2027-01-01T17:32:00.425119+00:00",
  "stations": [
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
@@ -12,7 +12,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 120,
    "observed_utc": "2027-01-01T16:45:00+00:00",
-   "age_seconds": 1019,
+   "age_seconds": 2820,
    "raw": "METAR MMCE 011645Z 12011KT 7SM SKC 23/15 A3019"
   },
   {
@@ -24,7 +24,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 40,
    "observed_utc": "2027-01-01T16:41:00+00:00",
-   "age_seconds": 1259,
+   "age_seconds": 3060,
    "raw": "METAR MMVA 011641Z 04009KT 6SM FEW020 24/19 A3014 RMK 8/100"
   },
   {
@@ -36,7 +36,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": null,
    "observed_utc": "2027-01-01T16:40:00+00:00",
-   "age_seconds": 1319,
+   "age_seconds": 3120,
    "raw": "METAR MMMT 011640Z 00000KT 7SM BKN040 24/20 A3017 RMK 8/500"
   },
   {
@@ -48,7 +48,7 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 170,
    "observed_utc": "2027-01-01T16:40:00+00:00",
-   "age_seconds": 1319,
+   "age_seconds": 3120,
    "raw": "METAR MMVR 011640Z 17006KT 7SM SKC 26/18 A3018 RMK HZY"
   }
  ]
