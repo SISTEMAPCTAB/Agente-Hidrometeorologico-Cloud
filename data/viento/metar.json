@@ -1,31 +1,43 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2027-01-01T01:31:53.662683+00:00",
+ "run_utc": "2027-01-01T02:02:18.627029+00:00",
  "stations": [
-  {
-   "nombre": "Aeropuerto de Veracruz (METAR)",
-   "icao": "MMVR",
-   "latitude": 19.144,
-   "longitude": -96.189,
-   "wind_mph": 5.8,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 70,
-   "observed_utc": "2027-01-01T00:46:00+00:00",
-   "age_seconds": 2753,
-   "raw": "METAR MMVR 010046Z 07005KT 7SM SKC 23/20 A3007"
-  },
   {
    "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
    "icao": "MMCE",
    "latitude": 18.651,
    "longitude": -91.8,
-   "wind_mph": 11.5,
+   "wind_mph": 9.2,
    "wind_gust_mph": null,
-   "wind_dir_deg": 30,
-   "observed_utc": "2027-01-01T00:40:00+00:00",
-   "age_seconds": 3113,
-   "raw": "METAR MMCE 010040Z 03010KT 7SM SKC 24/17 A3008"
+   "wind_dir_deg": 40,
+   "observed_utc": "2027-01-01T01:46:00+00:00",
+   "age_seconds": 978,
+   "raw": "METAR MMCE 010146Z 04008KT 7SM SKC 24/17 A3012"
+  },
+  {
+   "nombre": "Aeropuerto de Veracruz (METAR)",
+   "icao": "MMVR",
+   "latitude": 19.144,
+   "longitude": -96.189,
+   "wind_mph": 3.5,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 80,
+   "observed_utc": "2027-01-01T01:44:00+00:00",
+   "age_seconds": 1098,
+   "raw": "METAR MMVR 010144Z 08003KT 7SM FEW015 23/21 A3010 RMK 8/100"
+  },
+  {
+   "nombre": "Aeropuerto de Villahermosa (METAR)",
+   "icao": "MMVA",
+   "latitude": 17.998,
+   "longitude": -92.817,
+   "wind_mph": 6.9,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 40,
+   "observed_utc": "2027-01-01T01:40:00+00:00",
+   "age_seconds": 1338,
+   "raw": "METAR MMVA 010140Z 04006KT 5SM SCT020 21/18 A3008 RMK 8/100 HZY"
   },
   {
    "nombre": "Aeropuerto de Minatitlán (METAR)",
@@ -36,20 +48,8 @@
    "wind_gust_mph": null,
    "wind_dir_deg": 40,
    "observed_utc": "2027-01-01T00:40:00+00:00",
-   "age_seconds": 3113,
+   "age_seconds": 4938,
    "raw": "METAR MMMT 010040Z 04011KT 10SM FEW040 23/20 A3007 RMK 8/100"
-  },
-  {
-   "nombre": "Aeropuerto de Villahermosa (METAR)",
-   "icao": "MMVA",
-   "latitude": 17.998,
-   "longitude": -92.817,
-   "wind_mph": 6.9,
-   "wind_gust_mph": null,
-   "wind_dir_deg": 40,
-   "observed_utc": "2027-01-01T00:40:00+00:00",
-   "age_seconds": 3113,
-   "raw": "METAR MMVA 010040Z 04006KT 5SM SCT020 22/17 A3005 RMK 8/100 HZY"
   }
  ]
 }
