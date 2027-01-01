@@ -1,11 +1,11 @@
 {
   "agent": "Gmail Backup Cloud",
-  "run_local": "2026-12-31T17:35:26.678618-06:00",
+  "run_local": "2026-12-31T18:07:51.116081-06:00",
   "configured": true,
   "gmail_user": "gsegoviaq1@gmail.com",
   "current_level_time_before_run": "2026-12-31T16:00:00-06:00",
-  "messages_scanned": 29,
-  "levels_processed_now": 0,
+  "messages_scanned": 30,
+  "levels_processed_now": 1,
   "levels_skipped_not_newer": 0,
   "pdfs_skipped_duplicate_content": 19,
   "sources_updated": [],
@@ -17,11 +17,19 @@
       "error": "RuntimeError: ERROR COMPAT: Error: No se pudo identificar la hora del corte.\n    at /home/runner/work/Agente-Hidrometeorologico-Cloud/Agente-Hidrometeorologico-Cloud/src/procesar_niveles.js:22:158"
     }
   ],
-  "busqueda": "por asunto (38 correos)",
-  "max_uid_asunto": 69943,
+  "busqueda": "por asunto (39 correos)",
+  "max_uid_asunto": 69948,
   "asuntos_locales_adicionales": 8,
   "mensajes_sin_pdf_omitidos": 0,
   "revisados": [
+    {
+      "uid": "69948",
+      "fecha": "2026-12-31T18:06",
+      "asunto": "SE ENVÍA INFORMACIÓN DE NIVELES DE LAS 18:00 HORAS",
+      "pdf": [
+        "Niveles del 31 de Diciembre del 2026.pdf"
+      ]
+    },
     {
       "uid": "69943",
       "fecha": "2026-12-31T16:17",
@@ -213,14 +221,14 @@
       "pdf": [
         "Reporte y Seguimiento Meteorológico 29-12-2026 (10_30 hrs).pdf"
       ]
-    },
-    {
-      "uid": "69820",
-      "fecha": "2026-12-29T10:29",
-      "asunto": "Boletín Hidrométrico, Climatológico y de Presas 29-diciembre-2026",
-      "pdf": [
-        "Boletin 29-12-2026.pdf"
-      ]
     }
-  ]
+  ],
+  "lluvia_conagua": {
+    "intentado": true,
+    "actualizada": true,
+    "corte_niveles": "2026-12-31T18:00:00-06:00",
+    "corte": "2026-12-31T18:00:00-06:00",
+    "estaciones": 69,
+    "observadas_24h": 64
+  }
 }
