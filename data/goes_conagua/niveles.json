@@ -1,5 +1,5 @@
 {
- "run_utc": "2027-01-02T13:02:24Z",
+ "run_utc": "2027-01-02T13:31:57Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -20,10 +20,15 @@
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.42,
-   "hora_utc": "2027-01-02T12:04Z",
+   "hora_utc": "2027-01-02T13:04Z",
    "boletin_m": 3.49,
    "boletin_utc": "2027-01-02T12:00Z",
-   "despues_del_boletin_h": [],
+   "despues_del_boletin_h": [
+    [
+     "2027-01-02T13:00Z",
+     3.42
+    ]
+   ],
    "desfase_m": 0.01,
    "dispersion_m": 0.01,
    "pares": 37
@@ -33,10 +38,15 @@
    "rio": "Río Usumacinta",
    "id_goes": "15B2D2FA",
    "nivel_m": 13.45,
-   "hora_utc": "2027-01-02T12:07Z",
+   "hora_utc": "2027-01-02T13:07Z",
    "boletin_m": 13.47,
    "boletin_utc": "2027-01-02T12:00Z",
-   "despues_del_boletin_h": [],
+   "despues_del_boletin_h": [
+    [
+     "2027-01-02T13:00Z",
+     13.45
+    ]
+   ],
    "desfase_m": -0.04,
    "dispersion_m": 0.02,
    "pares": 21
