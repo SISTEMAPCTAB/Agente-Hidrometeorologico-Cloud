@@ -1,8 +1,8 @@
 {
  "producto": "Modelo Grijalva-Usumacinta Rubio/Segovia · pronóstico experimental 0–72 h",
  "version": "V111kw",
- "calculado_utc": "2027-01-02T15:47:50.016Z",
- "lectura": "Lectura 02/01, 09:47",
+ "calculado_utc": "2027-01-02T16:12:48.885Z",
+ "lectura": "Lectura 02/01, 10:12",
  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2027-01-02 06 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2027-01-01; respaldo ensamble SMN / NOAA",
  "estaciones": [
   {
@@ -53,19 +53,19 @@
    "estacion": "Río Pichucalco · San Joaquín",
    "h24": {
     "nivel_m": 20.47,
-    "gasto_m3s": 27,
+    "gasto_m3s": 22,
     "situacion": "Normal",
-    "nivel_crudo_m": 20.73
+    "nivel_crudo_m": 20.72
    },
    "h36": {
     "nivel_m": 20.7,
-    "gasto_m3s": 27,
+    "gasto_m3s": 20.9,
     "situacion": "Normal",
     "nivel_crudo_m": 20.7
    },
    "h72": {
     "nivel_m": 20.5,
-    "gasto_m3s": 27,
+    "gasto_m3s": 19.2,
     "situacion": "Normal",
     "nivel_crudo_m": 20.67
    },
@@ -103,13 +103,13 @@
    },
    "h36": {
     "nivel_m": 4.95,
-    "gasto_m3s": 154.3,
+    "gasto_m3s": 154.1,
     "situacion": "Normal",
     "nivel_crudo_m": 4.95
    },
    "h72": {
     "nivel_m": 4.8,
-    "gasto_m3s": 145.6,
+    "gasto_m3s": 145.5,
     "situacion": "Normal",
     "nivel_crudo_m": 4.8
    },
@@ -118,43 +118,43 @@
   {
    "estacion": "Río Usumacinta · Boca del Cerro",
    "h24": {
-    "nivel_m": 13.47,
-    "gasto_m3s": 1694.9,
+    "nivel_m": 13.43,
+    "gasto_m3s": 1633.9,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 13.43,
-    "gasto_m3s": 1662.7,
+    "nivel_m": 13.34,
+    "gasto_m3s": 1556.6,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 13.37,
-    "gasto_m3s": 1604.7,
+    "nivel_m": 13.17,
+    "gasto_m3s": 1406.3,
     "situacion": "Normal"
    },
-   "pico": "13.48 m · 1705 m³/s 03/01, 06:00"
+   "pico": "sin ascenso"
   },
   {
    "estacion": "Río Samaria · Samaria",
    "h24": {
     "nivel_m": 11.68,
-    "gasto_m3s": 319.6,
+    "gasto_m3s": 320.4,
     "situacion": "Normal",
     "nivel_crudo_m": 11.68
    },
    "h36": {
     "nivel_m": 11.69,
-    "gasto_m3s": 322.6,
+    "gasto_m3s": 323.6,
     "situacion": "Normal",
     "nivel_crudo_m": 11.69
    },
    "h72": {
-    "nivel_m": 11.59,
-    "gasto_m3s": 330.1,
+    "nivel_m": 11.6,
+    "gasto_m3s": 331.8,
     "situacion": "Normal",
     "nivel_crudo_m": 11.71
    },
-   "pico": "11.69 m · 323 m³/s 03/01, 21:00"
+   "pico": "11.69 m · 324 m³/s 03/01, 22:00"
   },
   {
    "estacion": "Río Carrizal · González",
@@ -166,13 +166,13 @@
    },
    "h36": {
     "nivel_m": 3.49,
-    "gasto_m3s": 46.2,
+    "gasto_m3s": 46.3,
     "situacion": "Normal",
     "nivel_crudo_m": 3.49
    },
    "h72": {
     "nivel_m": 3.46,
-    "gasto_m3s": 47.1,
+    "gasto_m3s": 47.3,
     "situacion": "Normal",
     "nivel_crudo_m": 3.5
    },
@@ -190,11 +190,11 @@
     "nivel_m": 3.61,
     "gasto_m3s": 477,
     "situacion": "Normal",
-    "nivel_crudo_m": 3.64
+    "nivel_crudo_m": 3.63
    },
    "h72": {
     "nivel_m": 3.48,
-    "gasto_m3s": 456,
+    "gasto_m3s": 457,
     "situacion": "Normal",
     "nivel_crudo_m": 3.58
    },
@@ -222,18 +222,18 @@
   {
    "estacion": "Río Tulijá · Salto de Agua",
    "h24": {
-    "nivel_m": 3.98,
-    "gasto_m3s": 148.4,
+    "nivel_m": 3.96,
+    "gasto_m3s": 120.4,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 3.95,
-    "gasto_m3s": 134.6,
+    "nivel_m": 3.92,
+    "gasto_m3s": 110.1,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 3.9,
-    "gasto_m3s": 105.8,
+    "nivel_m": 3.87,
+    "gasto_m3s": 90.1,
     "situacion": "Normal"
    },
    "pico": "sin ascenso"
@@ -241,21 +241,21 @@
   {
    "estacion": "Río Puxcatán · Macuspana",
    "h24": {
-    "nivel_m": 4.65,
-    "gasto_m3s": 157.1,
+    "nivel_m": 4.67,
+    "gasto_m3s": 88.2,
     "situacion": "Normal"
    },
    "h36": {
-    "nivel_m": 4.49,
-    "gasto_m3s": 145.4,
+    "nivel_m": 4.5,
+    "gasto_m3s": 80.7,
     "situacion": "Normal"
    },
    "h72": {
-    "nivel_m": 4.18,
-    "gasto_m3s": 121.5,
+    "nivel_m": 4.2,
+    "gasto_m3s": 66.9,
     "situacion": "Normal"
    },
-   "pico": "5.17 m 02/01, 09:00"
+   "pico": "5.20 m 02/01, 10:00"
   }
  ],
  "etiquetas": "Río · estación hidrométrica",
@@ -265,25 +265,25 @@
    "estacion": "Río Tacotalpa · Tapijulapa",
    "gasto_m3s": 53,
    "nivel_m": 16.65,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   },
   {
    "estacion": "Río Teapa · Teapa",
    "gasto_m3s": 63,
    "nivel_m": 34.09,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
    "gasto_m3s": 27,
    "nivel_m": 20.82,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   },
   {
    "estacion": "Río Puyacatengo · Puyacatengo",
    "gasto_m3s": 7,
    "nivel_m": 24.88,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   }
  ],
  "picos_sierra_alto": [
@@ -291,25 +291,25 @@
    "estacion": "Río Tacotalpa · Tapijulapa",
    "gasto_m3s": 53,
    "nivel_m": 16.65,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   },
   {
    "estacion": "Río Teapa · Teapa",
    "gasto_m3s": 63,
    "nivel_m": 34.09,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   },
   {
    "estacion": "Río Pichucalco · San Joaquín",
    "gasto_m3s": 27,
    "nivel_m": 20.82,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   },
   {
    "estacion": "Río Puyacatengo · Puyacatengo",
    "gasto_m3s": 7,
    "nivel_m": 24.88,
-   "hora": "H+0 · 02/01, 09:00"
+   "hora": "H+0 · 02/01, 10:00"
   }
  ],
  "lluvia_acumulada": {
@@ -324,7 +324,7 @@
     "dias_tot": 8,
     "pronosticada_96h_mm": 2,
     "smn360_mm": 2,
-    "total_mm": 122,
+    "total_mm": 123,
     "mediana_mm": 238,
     "maximo_mm": 504,
     "maximo_txt": "2020 (1,746 m³/s)",
@@ -386,7 +386,7 @@
     "smn360b_min_mm": 2,
     "smn360b_max_mm": 8,
     "total_alto_mm": 149,
-    "pct_mediana_alto": 60,
+    "pct_mediana_alto": 61,
     "pct_maximo_alto": 25
    },
    {
@@ -396,7 +396,7 @@
     "dias_tot": 8,
     "pronosticada_96h_mm": 4,
     "smn360_mm": 2,
-    "total_mm": 139,
+    "total_mm": 140,
     "mediana_mm": 163,
     "maximo_mm": 835,
     "maximo_txt": "2020 (236 m³/s)",
@@ -468,7 +468,7 @@
     "dias_tot": 8,
     "pronosticada_96h_mm": 2,
     "smn360_mm": 2,
-    "total_mm": 50,
+    "total_mm": 51,
     "mediana_mm": 106,
     "maximo_mm": 1227,
     "maximo_txt": "1973 (1,995 m³/s)",
@@ -522,7 +522,7 @@
     "maximo_txt": null,
     "pct_mediana": null,
     "pct_maximo": null,
-    "lectura": "34 % del umbral de crecida mayor de Samaria · Bajo · crecida mayor de Samaria ≥ 965 m³/s · Samaria hasta 330 m³/s en 72 h = Peñitas 330 m³/s (≈ 278 a Samaria) + cuenca libre ≈ 52 m³/s",
+    "lectura": "34 % del umbral de crecida mayor de Samaria · Bajo · crecida mayor de Samaria ≥ 965 m³/s · Samaria hasta 332 m³/s en 72 h = Peñitas 334 m³/s (≈ 282 a Samaria) + cuenca libre ≈ 50 m³/s",
     "observada_desde": "2026-12-25",
     "smn360_puntual_txt": "5 a 25",
     "smn360_max_mm": 8,
@@ -637,7 +637,7 @@
  "recesion_v107v": {
   "Tapijulapa": {
    "d24_m": -0.12,
-   "lluvia72_mm": 0.4,
+   "lluvia72_mm": 0.5,
    "r": 0.45,
    "ajustados": 72
   },
@@ -649,13 +649,13 @@
   },
   "San Joaquín": {
    "d24_m": -0.2,
-   "lluvia72_mm": 0.5,
+   "lluvia72_mm": 0.6,
    "r": 0.45,
    "ajustados": 72
   },
   "Puyacatengo": {
    "d24_m": -0.05,
-   "lluvia72_mm": 0.9,
+   "lluvia72_mm": 1,
    "r": 0.3,
    "ajustados": 72
   },
@@ -663,10 +663,10 @@
    "d24_m": -0.36,
    "lluvia72_mm": 0.4,
    "r": 0.6,
-   "ajustados": 2
+   "ajustados": 3
   },
   "Macuspana": {
-   "d24_m": -0.85,
+   "d24_m": -0.86,
    "lluvia72_mm": 0,
    "r": 0.6,
    "ajustados": 72
@@ -675,63 +675,63 @@
    "d24_m": -0.33,
    "lluvia72_mm": 0.6,
    "r": 0.65,
-   "ajustados": 46
+   "ajustados": 47
   },
   "Gaviotas": {
    "d24_m": -0.1,
    "lluvia72_mm": 0.6,
    "r": 0.55,
-   "ajustados": 44
+   "ajustados": 45
   }
  },
  "calidad_entrada": {
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 1.8,
-   "Teapa": 1.8,
-   "San Joaquín": 1.8,
-   "Puyacatengo": 1.8,
-   "Pueblo Nuevo": 1.8
+   "Tapijulapa": 2.2,
+   "Teapa": 2.2,
+   "San Joaquín": 2.2,
+   "Puyacatengo": 2.2,
+   "Pueblo Nuevo": 2.2
   },
-  "edad_max_h": 1.8,
+  "edad_max_h": 2.2,
   "sin_lectura": [],
   "heredadas": [],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 1.8,
+    "nivel_h": 2.2,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 1.8,
+    "nivel_h": 2.2,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 1.8,
+    "nivel_h": 2.2,
     "estado": "observado",
-    "gasto_h": 1.4
+    "gasto_h": 0.1
    },
    "González": {
-    "nivel_h": 1.8,
+    "nivel_h": 2.2,
     "estado": "observado",
-    "gasto_h": 1.4
+    "gasto_h": 0.1
    },
    "Boca del Cerro": {
-    "nivel_h": 1.8,
+    "nivel_h": 2.2,
     "estado": "observado",
-    "gasto_h": 1.4
+    "gasto_h": 0.1
    },
    "Salto de Agua": {
-    "nivel_h": 1.8,
+    "nivel_h": 2.2,
     "estado": "observado",
-    "gasto_h": 1.4
+    "gasto_h": 0.1
    },
    "Macuspana": {
-    "nivel_h": 1.1,
+    "nivel_h": 2.2,
     "estado": "observado",
-    "gasto_h": 1.4
+    "gasto_h": 0.1
    }
   },
   "version_codigo": "V111kw",
@@ -804,7 +804,7 @@
     ],
     [
      28,
-     5
+     4.99
     ],
     [
      30,
@@ -824,19 +824,19 @@
     ],
     [
      38,
-     4.94
-    ],
-    [
-     40,
      4.93
     ],
     [
-     42,
+     40,
      4.92
     ],
     [
-     44,
+     42,
      4.91
+    ],
+    [
+     44,
+     4.9
     ],
     [
      46,
@@ -876,7 +876,7 @@
     ],
     [
      64,
-     4.83
+     4.82
     ],
     [
      66,
@@ -888,7 +888,7 @@
     ],
     [
      70,
-     4.81
+     4.8
     ],
     [
      72,
@@ -915,139 +915,139 @@
     ],
     [
      6,
-     13.47
-    ],
-    [
-     8,
-     13.47
-    ],
-    [
-     10,
-     13.47
-    ],
-    [
-     12,
-     13.47
-    ],
-    [
-     14,
-     13.47
-    ],
-    [
-     16,
-     13.48
-    ],
-    [
-     18,
-     13.48
-    ],
-    [
-     20,
-     13.48
-    ],
-    [
-     22,
-     13.48
-    ],
-    [
-     24,
-     13.47
-    ],
-    [
-     26,
-     13.46
-    ],
-    [
-     28,
-     13.46
-    ],
-    [
-     30,
      13.45
     ],
     [
-     32,
+     8,
+     13.45
+    ],
+    [
+     10,
+     13.45
+    ],
+    [
+     12,
+     13.45
+    ],
+    [
+     14,
+     13.45
+    ],
+    [
+     16,
+     13.45
+    ],
+    [
+     18,
      13.44
+    ],
+    [
+     20,
+     13.44
+    ],
+    [
+     22,
+     13.44
+    ],
+    [
+     24,
+     13.43
+    ],
+    [
+     26,
+     13.41
+    ],
+    [
+     28,
+     13.4
+    ],
+    [
+     30,
+     13.38
+    ],
+    [
+     32,
+     13.37
     ],
     [
      34,
-     13.44
+     13.35
     ],
     [
      36,
-     13.43
+     13.34
     ],
     [
      38,
-     13.43
+     13.33
     ],
     [
      40,
-     13.43
+     13.31
     ],
     [
      42,
-     13.42
+     13.3
     ],
     [
      44,
-     13.42
+     13.29
     ],
     [
      46,
-     13.41
+     13.28
     ],
     [
      48,
-     13.41
+     13.26
     ],
     [
      50,
-     13.41
+     13.26
     ],
     [
      52,
-     13.4
+     13.25
     ],
     [
      54,
-     13.4
+     13.24
     ],
     [
      56,
-     13.39
+     13.23
     ],
     [
      58,
-     13.39
+     13.22
     ],
     [
      60,
-     13.39
+     13.21
     ],
     [
      62,
-     13.38
+     13.2
     ],
     [
      64,
-     13.38
+     13.19
     ],
     [
      66,
-     13.38
+     13.19
     ],
     [
      68,
-     13.37
+     13.18
     ],
     [
      70,
-     13.37
+     13.17
     ],
     [
      72,
-     13.37
+     13.17
     ]
    ]
   },
@@ -1114,11 +1114,11 @@
     ],
     [
      28,
-     11.68
+     11.69
     ],
     [
      30,
-     11.68
+     11.69
     ],
     [
      32,
@@ -1134,7 +1134,7 @@
     ],
     [
      38,
-     11.68
+     11.69
     ],
     [
      40,
@@ -1142,7 +1142,7 @@
     ],
     [
      42,
-     11.67
+     11.68
     ],
     [
      44,
@@ -1150,7 +1150,7 @@
     ],
     [
      46,
-     11.66
+     11.67
     ],
     [
      48,
@@ -1158,7 +1158,7 @@
     ],
     [
      50,
-     11.65
+     11.66
     ],
     [
      52,
@@ -1166,7 +1166,7 @@
     ],
     [
      54,
-     11.64
+     11.65
     ],
     [
      56,
@@ -1186,7 +1186,7 @@
     ],
     [
      64,
-     11.61
+     11.62
     ],
     [
      66,
@@ -1194,7 +1194,7 @@
     ],
     [
      68,
-     11.6
+     11.61
     ],
     [
      70,
@@ -1202,7 +1202,7 @@
     ],
     [
      72,
-     11.59
+     11.6
     ]
    ]
   },
@@ -1273,7 +1273,7 @@
     ],
     [
      30,
-     3.47
+     3.48
     ],
     [
      32,
@@ -1305,7 +1305,7 @@
     ],
     [
      46,
-     3.48
+     3.49
     ],
     [
      48,
@@ -1329,7 +1329,7 @@
     ],
     [
      58,
-     3.47
+     3.48
     ],
     [
      60,
@@ -1353,7 +1353,7 @@
     ],
     [
      70,
-     3.46
+     3.47
     ],
     [
      72,
@@ -1412,7 +1412,7 @@
     ],
     [
      22,
-     3.66
+     3.65
     ],
     [
      24,
@@ -1468,7 +1468,7 @@
     ],
     [
      50,
-     3.55
+     3.56
     ],
     [
      52,
@@ -1480,7 +1480,7 @@
     ],
     [
      56,
-     3.53
+     3.54
     ],
     [
      58,
@@ -1527,297 +1527,297 @@
     ],
     [
      2,
-     4.05
-    ],
-    [
-     4,
-     4.05
-    ],
-    [
-     6,
-     4.04
-    ],
-    [
-     8,
-     4.03
-    ],
-    [
-     10,
-     4.03
-    ],
-    [
-     12,
      4.02
     ],
     [
-     14,
+     4,
+     4.02
+    ],
+    [
+     6,
      4.01
     ],
     [
-     16,
+     8,
      4.01
     ],
     [
-     18,
+     10,
      4.0
     ],
     [
-     20,
+     12,
+     4.0
+    ],
+    [
+     14,
      3.99
     ],
     [
-     22,
-     3.99
-    ],
-    [
-     24,
+     16,
      3.98
     ],
     [
+     18,
+     3.98
+    ],
+    [
+     20,
+     3.97
+    ],
+    [
+     22,
+     3.97
+    ],
+    [
+     24,
+     3.96
+    ],
+    [
      26,
-     3.97
-    ],
-    [
-     28,
-     3.97
-    ],
-    [
-     30,
-     3.96
-    ],
-    [
-     32,
-     3.96
-    ],
-    [
-     34,
      3.95
     ],
     [
-     36,
+     28,
+     3.95
+    ],
+    [
+     30,
      3.94
+    ],
+    [
+     32,
+     3.93
+    ],
+    [
+     34,
+     3.93
+    ],
+    [
+     36,
+     3.92
     ],
     [
      38,
-     3.94
+     3.91
     ],
     [
      40,
-     3.93
+     3.91
     ],
     [
      42,
-     3.93
+     3.9
     ],
     [
      44,
-     3.92
+     3.89
     ],
     [
      46,
-     3.92
+     3.89
     ],
     [
      48,
-     3.91
+     3.88
     ],
     [
      50,
-     3.91
+     3.88
     ],
     [
      52,
-     3.9
+     3.87
     ],
     [
      54,
-     3.9
+     3.87
     ],
     [
      56,
-     3.89
+     3.86
     ],
     [
      58,
-     3.89
+     3.86
     ],
     [
      60,
-     3.88
+     3.86
     ],
     [
      62,
-     3.88
+     3.85
     ],
     [
      64,
-     3.88
+     3.85
     ],
     [
      66,
-     3.87
+     3.84
     ],
     [
      68,
-     3.87
+     3.84
     ],
     [
      70,
-     3.86
+     3.83
     ],
     [
      72,
-     3.86
+     3.83
     ]
    ],
    "floodhub": [
     [
      0,
-     4.06
+     4.03
     ],
     [
      2,
-     4.06
+     4.03
     ],
     [
      4,
-     4.05
+     4.02
     ],
     [
      6,
-     4.05
+     4.02
     ],
     [
      8,
-     4.04
+     4.01
     ],
     [
      10,
-     4.03
+     4.0
     ],
     [
      12,
-     4.03
+     4.0
     ],
     [
      14,
-     4.03
+     4.0
     ],
     [
      16,
-     4.02
+     3.99
     ],
     [
      18,
-     4.02
+     3.99
     ],
     [
      20,
-     4.01
+     3.98
     ],
     [
      22,
-     4.01
+     3.98
     ],
     [
      24,
-     4.01
+     3.98
     ],
     [
      26,
-     4.0
+     3.97
     ],
     [
      28,
-     4.0
+     3.97
     ],
     [
      30,
-     3.99
+     3.96
     ],
     [
      32,
-     3.99
+     3.96
     ],
     [
      34,
-     3.98
+     3.95
     ],
     [
      36,
-     3.98
+     3.95
     ],
     [
      38,
-     3.97
+     3.94
     ],
     [
      40,
-     3.97
+     3.94
     ],
     [
      42,
-     3.97
+     3.94
     ],
     [
      44,
-     3.96
-    ],
-    [
-     46,
-     3.96
-    ],
-    [
-     48,
-     3.95
-    ],
-    [
-     50,
-     3.95
-    ],
-    [
-     52,
-     3.95
-    ],
-    [
-     54,
-     3.94
-    ],
-    [
-     56,
-     3.94
-    ],
-    [
-     58,
-     3.94
-    ],
-    [
-     60,
      3.93
     ],
     [
-     62,
+     46,
+     3.93
+    ],
+    [
+     48,
      3.92
+    ],
+    [
+     50,
+     3.92
+    ],
+    [
+     52,
+     3.92
+    ],
+    [
+     54,
+     3.91
+    ],
+    [
+     56,
+     3.91
+    ],
+    [
+     58,
+     3.91
+    ],
+    [
+     60,
+     3.9
+    ],
+    [
+     62,
+     3.89
     ],
     [
      64,
-     3.92
+     3.89
     ],
     [
      66,
-     3.91
+     3.88
     ],
     [
      68,
-     3.91
+     3.88
     ],
     [
      70,
-     3.91
+     3.88
     ],
     [
      72,
-     3.9
+     3.87
     ]
    ],
    "floodhub_emision_utc": "2027-01-02T09:57"
@@ -1829,7 +1829,7 @@
    "p": [
     [
      0,
-     5.17
+     5.2
     ],
     [
      2,
@@ -1845,7 +1845,7 @@
     ],
     [
      8,
-     4.94
+     4.96
     ],
     [
      10,
@@ -1861,11 +1861,11 @@
     ],
     [
      16,
-     4.79
+     4.8
     ],
     [
      18,
-     4.75
+     4.76
     ],
     [
      20,
@@ -1873,71 +1873,71 @@
     ],
     [
      22,
-     4.68
+     4.7
     ],
     [
      24,
-     4.65
+     4.67
     ],
     [
      26,
-     4.62
+     4.64
     ],
     [
      28,
-     4.59
+     4.61
     ],
     [
      30,
-     4.57
+     4.58
     ],
     [
      32,
-     4.54
+     4.55
     ],
     [
      34,
-     4.52
+     4.53
     ],
     [
      36,
-     4.49
+     4.5
     ],
     [
      38,
-     4.47
+     4.48
     ],
     [
      40,
-     4.44
+     4.46
     ],
     [
      42,
-     4.42
+     4.43
     ],
     [
      44,
-     4.4
+     4.41
     ],
     [
      46,
-     4.38
+     4.39
     ],
     [
      48,
-     4.36
+     4.37
     ],
     [
      50,
-     4.34
+     4.35
     ],
     [
      52,
-     4.32
+     4.34
     ],
     [
      54,
-     4.31
+     4.32
     ],
     [
      56,
@@ -1945,7 +1945,7 @@
     ],
     [
      58,
-     4.27
+     4.28
     ],
     [
      60,
@@ -1953,11 +1953,11 @@
     ],
     [
      62,
-     4.24
+     4.25
     ],
     [
      64,
-     4.23
+     4.24
     ],
     [
      66,
@@ -1965,15 +1965,15 @@
     ],
     [
      68,
-     4.2
+     4.21
     ],
     [
      70,
-     4.19
+     4.2
     ],
     [
      72,
-     4.18
+     4.2
     ]
    ]
   },
@@ -2096,7 +2096,7 @@
     ],
     [
      56,
-     16.5
+     16.49
     ],
     [
      58,
@@ -2509,7 +2509,7 @@
     ],
     [
      30,
-     20.59
+     20.58
     ],
     [
      32,
@@ -2533,7 +2533,7 @@
     ],
     [
      42,
-     20.67
+     20.66
     ],
     [
      44,
@@ -2600,7 +2600,7 @@
  },
  "lluvia_diaria": {
   "explicacion": "Lluvia media de la cuenca pronosticada por día hidrológico (08:00 a 08:00, hora del centro), la misma que usa el modelo en la columna de 96 h; las horas indican qué parte del día cubre el pronóstico.",
-  "desde_utc": "2027-01-02T15:00:00.000Z",
+  "desde_utc": "2027-01-02T16:00:00.000Z",
   "dias": [
    "2027-01-02",
    "2027-01-03",
@@ -2614,7 +2614,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2630,7 +2630,7 @@
      },
      "2027-01-06": {
       "mm": 0.1,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2639,7 +2639,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2655,7 +2655,7 @@
      },
      "2027-01-06": {
       "mm": 0.1,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2664,7 +2664,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2679,8 +2679,8 @@
       "horas": 24
      },
      "2027-01-06": {
-      "mm": 0.1,
-      "horas": 2
+      "mm": 0.2,
+      "horas": 3
      }
     }
    },
@@ -2689,7 +2689,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2705,7 +2705,7 @@
      },
      "2027-01-06": {
       "mm": 0.1,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2714,7 +2714,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2730,7 +2730,7 @@
      },
      "2027-01-06": {
       "mm": 0.1,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2739,7 +2739,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2755,7 +2755,7 @@
      },
      "2027-01-06": {
       "mm": 0.1,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2764,7 +2764,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2780,7 +2780,7 @@
      },
      "2027-01-06": {
       "mm": 0.1,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2789,7 +2789,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2805,7 +2805,7 @@
      },
      "2027-01-06": {
       "mm": 0,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2814,7 +2814,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0,
@@ -2830,7 +2830,7 @@
      },
      "2027-01-06": {
       "mm": 0,
-      "horas": 2
+      "horas": 3
      }
     }
    },
@@ -2840,7 +2840,7 @@
     "dias": {
      "2027-01-02": {
       "mm": 0,
-      "horas": 22
+      "horas": 21
      },
      "2027-01-03": {
       "mm": 0.2,
@@ -2856,7 +2856,7 @@
      },
      "2027-01-06": {
       "mm": 0.2,
-      "horas": 2
+      "horas": 3
      }
     }
    }
@@ -3816,61 +3816,56 @@
  },
  "combinacion_v111iy": {
   "aplicado": true,
-  "macuspana_lectura_goes": [
-   5.2,
-   5.19,
-   "2027-01-02T14:42Z"
-  ],
   "salto_fisico_cambio_m": [
-   -0.08,
+   -0.07,
    -0.15,
    -0.2
   ],
   "salto_usa_fisico": {
    "h24": [
-    3.6,
-    3.98
+    3.68,
+    3.96
    ],
    "h36": [
-    3.41,
-    3.95
+    3.52,
+    3.92
    ],
    "h72": [
-    2.96,
-    3.86
+    3.18,
+    3.83
    ]
   },
   "macuspana_correccion_m": {
-   "1": 0.014,
-   "2": 0.02,
-   "3": 0.022
+   "1": 0.017,
+   "2": 0.023,
+   "3": 0.025
   },
   "macuspana_serie_ajuste_m": {
    "24": 0.0,
    "36": 0.0,
-   "72": 0.0
+   "72": -0.01
   },
   "salto_h72_floodhub": [
-   3.86,
-   3.9
+   3.83,
+   3.87
   ],
   "floodhub_nivel": {
-   "Salto de Agua": 4.01,
-   "Macuspana": 4.94,
-   "Tapijulapa": 16.59,
-   "Teapa": 33.97,
-   "San Joaquín": 20.73,
-   "Pueblo Nuevo": 5.16
+   "Salto de Agua": 3.98,
+   "Macuspana": 4.89,
+   "Tapijulapa": 16.58,
+   "Teapa": 33.98,
+   "San Joaquín": 20.72,
+   "Pueblo Nuevo": 5.14
   },
   "sombra_tulija_capacidad_v111kj": {
-   "corrida": "2027-01-02T15:47:50.016Z",
-   "h0": 4.06,
+   "corrida": "2027-01-02T16:12:48.885Z",
+   "h0": 4.03,
    "clase_h0": null,
-   "h24": 3.98,
+   "h24": 3.96,
    "clase_h24": null,
-   "h36": 3.95,
+   "h36": 3.92,
    "clase_h36": null,
-   "h72": 3.9,
+   "h72": 3.87,
    "clase_h72": null
   }
  }
