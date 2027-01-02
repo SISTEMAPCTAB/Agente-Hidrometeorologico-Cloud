@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2027-01-02T16:11:57.046382+00:00",
+  "generated_utc": "2027-01-02T16:41:48.202835+00:00",
   "smn96": {
     "fuente": "SMN",
     "producto": "Pronóstico especial por cuencas 96 h",
-    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1798906318",
+    "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-96h?_ipcet=1798908109",
     "aviso": "01",
     "fecha": "01 de Diciembre del 2027.",
     "emision": "10:00h",
@@ -474,51 +474,14 @@
     "fuente": "SMN",
     "producto": "Pronóstico especial por cuencas 360 h",
     "url": "https://smn.conagua.gob.mx/es/pronosticos/pronosticossubmenu/pronostico-meteorologico-especial-cuencas-360h",
-    "aviso": "001",
-    "fecha": "01 de Enero del 2027.",
+    "aviso": "002",
+    "fecha": "02 de Enero del 2027.",
     "emision": "10:00h",
     "periodos": [
       {
         "ventana": "96-168 h",
-        "validez": "del 04 al 07 de enero de 2027",
-        "descripcion": "Dentro del periodo de pronóstico, se prevén lluvias con acumulados de 5 a 25 mm en las cuencas de Bajo Grijalva y Usumacinta, lluvias con acumulados de 0.1 a 5 mm en las cuencas de Peñitas, Malpaso, La Angostura y Chicoasén; mientras que en la cuenca de Juan Sabines, no se prevé lluvia .",
-        "rangos_por_cuenca": {
-          "Peñitas": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
-          },
-          "Malpaso": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
-          },
-          "Chicoasén": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
-          },
-          "La Angostura": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
-          },
-          "Bajo Grijalva-Ríos de la Sierra": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
-          },
-          "Usumacinta": {
-            "texto": "5 a 25",
-            "min_mm": 5.0,
-            "max_mm": 25.0
-          }
-        }
-      },
-      {
-        "ventana": "168-360 h",
-        "validez": "del 07 al 15 de enero de 2027",
-        "descripcion": "Dentro del periodo de pronóstico, se prevén lluvias con acumulados de 5 a 25 mm en las cuencas de Peñitas, Malpaso, Bajo Grijalva y Usumacinta; así como lluvias con acumulados de 0.1 a 5 mm en las cuencas de Chicoasén, La Angostura y Juan Sabines.",
+        "validez": "del 05 al 08 de enero de 2027",
+        "descripcion": "Dentro del periodo de pronóstico, se prevén lluvias con acumulados de 5 a 25 mm en las cuencas de Bajo Grijalva, Usumacinta, Peñitas y Malpaso; así como lluvias con acumulados de 0.1 a 5 mm en las cuencas de Juan Sabines, La Angostura y Chicoasén.",
         "rangos_por_cuenca": {
           "Peñitas": {
             "texto": "5 a 25",
@@ -556,13 +519,55 @@
             "max_mm": 5.0
           }
         }
+      },
+      {
+        "ventana": "168-360 h",
+        "validez": "del 08 al 16 de enero de 2027",
+        "descripcion": "Dentro del periodo de pronóstico, se prevén lluvias con acumulados de 5 a 25 mm en las cuencas de Bajo Grijalva, Usumacinta, Peñitas, Malpaso, Chicoasén y La Angostura; así como lluvias con acumulados de 0.1 a 5 mm en la cuenca de Juan Sabines.",
+        "rangos_por_cuenca": {
+          "Peñitas": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "Malpaso": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "Chicoasén": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "La Angostura": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "Bajo Grijalva-Ríos de la Sierra": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "Usumacinta": {
+            "texto": "5 a 25",
+            "min_mm": 5.0,
+            "max_mm": 25.0
+          },
+          "Presa Juan Sabines": {
+            "texto": "0.1 a 5",
+            "min_mm": 0.1,
+            "max_mm": 5.0
+          }
+        }
       }
     ],
     "completo": true,
     "http": {
       "status_code": 200,
       "etag": null,
-      "last_modified": "Sat, 02 Jan 2027 16:12:04 GMT",
+      "last_modified": "Sat, 02 Jan 2027 16:41:55 GMT",
       "cache_control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
     }
   },
