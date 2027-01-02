@@ -1,5 +1,5 @@
 {
- "run_utc": "2027-01-02T14:02:03Z",
+ "run_utc": "2027-01-02T14:32:22Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
@@ -8,14 +8,9 @@
    "id_goes": "15B077F6",
    "nivel_m": 5.22,
    "hora_utc": "2027-01-02T13:42Z",
-   "boletin_m": 5.26,
-   "boletin_utc": "2027-01-02T12:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2027-01-02T13:00Z",
-     5.22
-    ]
-   ],
+   "boletin_m": 5.2,
+   "boletin_utc": "2027-01-02T14:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.13,
    "dispersion_m": 0.01,
    "pares": 20
@@ -25,36 +20,26 @@
    "rio": "Río Carrizal",
    "id_goes": "15B7C64C",
    "nivel_m": 3.42,
-   "hora_utc": "2027-01-02T13:04Z",
+   "hora_utc": "2027-01-02T14:04Z",
    "boletin_m": 3.49,
-   "boletin_utc": "2027-01-02T12:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2027-01-02T13:00Z",
-     3.42
-    ]
-   ],
+   "boletin_utc": "2027-01-02T14:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": 0.01,
    "dispersion_m": 0.01,
-   "pares": 36
+   "pares": 37
   },
   {
    "estacion": "Boca del Cerro",
    "rio": "Río Usumacinta",
    "id_goes": "15B2D2FA",
-   "nivel_m": 13.45,
-   "hora_utc": "2027-01-02T13:07Z",
-   "boletin_m": 13.47,
-   "boletin_utc": "2027-01-02T12:00Z",
-   "despues_del_boletin_h": [
-    [
-     "2027-01-02T13:00Z",
-     13.45
-    ]
-   ],
+   "nivel_m": 13.42,
+   "hora_utc": "2027-01-02T14:07Z",
+   "boletin_m": 13.46,
+   "boletin_utc": "2027-01-02T14:00Z",
+   "despues_del_boletin_h": [],
    "desfase_m": -0.04,
    "dispersion_m": 0.02,
-   "pares": 20
+   "pares": 21
   }
  ],
  "descartadas": []
