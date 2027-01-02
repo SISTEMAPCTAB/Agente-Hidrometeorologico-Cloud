@@ -1,20 +1,20 @@
 {
  "producto": "Modelo Hidrológico AMH-TAB: último intento no publicado",
- "intento_utc": "2027-01-02T07:47:53.034Z",
- "intento_local": "2027-01-02T01:48-06:00",
+ "intento_utc": "2027-01-02T08:47:55.367Z",
+ "intento_local": "2027-01-02T02:48-06:00",
  "publicada": false,
- "motivo": "lectura de nivel de hace 13.8 h (máximo 6 h)",
+ "motivo": "lectura de nivel de hace 14.8 h (máximo 6 h)",
  "calidad_entrada": {
   "version": "V111ac",
   "max_h": 6,
   "edad_niveles_h": {
-   "Tapijulapa": 11.8,
-   "Teapa": 11.8,
-   "San Joaquín": 7.8,
-   "Puyacatengo": 13.8,
-   "Pueblo Nuevo": 7.8
+   "Tapijulapa": 12.8,
+   "Teapa": 12.8,
+   "San Joaquín": 8.8,
+   "Puyacatengo": 14.8,
+   "Pueblo Nuevo": 8.8
   },
-  "edad_max_h": 13.8,
+  "edad_max_h": 14.8,
   "sin_lectura": [],
   "heredadas": [
    "Tapijulapa (heredado)",
@@ -23,48 +23,48 @@
   ],
   "otras_estaciones_edad_h": {
    "Gaviotas": {
-    "nivel_h": 7.8,
+    "nivel_h": 8.8,
     "estado": "observado",
     "gasto_h": null
    },
    "El Muelle": {
-    "nivel_h": 7.8,
+    "nivel_h": 8.8,
     "estado": "observado",
     "gasto_h": null
    },
    "Samaria": {
-    "nivel_h": 7.8,
+    "nivel_h": 8.8,
     "estado": "observado",
-    "gasto_h": 15.3
+    "gasto_h": 16.4
    },
    "González": {
-    "nivel_h": 7.8,
+    "nivel_h": 8.8,
     "estado": "observado",
-    "gasto_h": 15.3
+    "gasto_h": 16.4
    },
    "Boca del Cerro": {
-    "nivel_h": 7.8,
+    "nivel_h": 8.8,
     "estado": "observado",
-    "gasto_h": 15.3
+    "gasto_h": 16.4
    },
    "Salto de Agua": {
-    "nivel_h": 7.8,
+    "nivel_h": 8.8,
     "estado": "observado",
-    "gasto_h": 15.3
+    "gasto_h": 16.4
    },
    "Macuspana": {
-    "nivel_h": 1.1,
+    "nivel_h": 8.8,
     "estado": "observado",
-    "gasto_h": 15.3
+    "gasto_h": 16.4
    }
   },
   "version_codigo": "V111kw",
-  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2027-01-01 18 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2027-01-01; respaldo ensamble SMN / NOAA",
+  "lluvia_futura": "Sierra: WeatherNext 2 (Google, IA; Earth Engine; ECMWF IFS de respaldo) · corrida 2027-01-02 00 UTC · Tulijá: WeatherNext 3 · Puxcatán: ensamble SMN corregido · corrida 2027-01-01; respaldo ensamble SMN / NOAA",
   "lluvia_de_respaldo": false,
   "apta": false,
-  "motivo": "lectura de nivel de hace 13.8 h (máximo 6 h)"
+  "motivo": "lectura de nivel de hace 14.8 h (máximo 6 h)"
  },
  "regla": "V111ac: no se publica si algún nivel de la Sierra o Pueblo Nuevo tiene más de 6 h o no es válido",
- "_subido_epoch": 1798876086.9846294,
- "_clave": "lectura de nivel de hace 13.8 h (máximo 6 h)"
+ "_subido_epoch": 1798879690.4474034,
+ "_clave": "lectura de nivel de hace 14.8 h (máximo 6 h)"
 }
