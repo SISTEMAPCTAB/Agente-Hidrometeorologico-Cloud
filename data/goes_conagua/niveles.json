@@ -1,19 +1,24 @@
 {
- "run_utc": "2027-01-02T15:31:55Z",
+ "run_utc": "2027-01-02T16:02:07Z",
  "fuente": "Estación de CONAGUA vía satélite GOES (NOAA DADDS), calibrada contra el boletín CONAGUA; lectura informativa sin validar",
  "estaciones": [
   {
    "estacion": "Macuspana",
    "rio": "Río Puxcatán",
    "id_goes": "15B077F6",
-   "nivel_m": 5.19,
-   "hora_utc": "2027-01-02T14:42Z",
+   "nivel_m": 5.16,
+   "hora_utc": "2027-01-02T15:42Z",
    "boletin_m": 5.2,
    "boletin_utc": "2027-01-02T14:00Z",
-   "despues_del_boletin_h": [],
+   "despues_del_boletin_h": [
+    [
+     "2027-01-02T15:00Z",
+     5.16
+    ]
+   ],
    "desfase_m": 0.13,
    "dispersion_m": 0.01,
-   "pares": 21
+   "pares": 20
   },
   {
    "estacion": "González",
@@ -31,25 +36,25 @@
    ],
    "desfase_m": 0.01,
    "dispersion_m": 0.01,
-   "pares": 36
+   "pares": 35
   },
   {
    "estacion": "Boca del Cerro",
    "rio": "Río Usumacinta",
    "id_goes": "15B2D2FA",
-   "nivel_m": 13.43,
+   "nivel_m": 13.44,
    "hora_utc": "2027-01-02T15:07Z",
    "boletin_m": 13.46,
    "boletin_utc": "2027-01-02T14:00Z",
    "despues_del_boletin_h": [
     [
      "2027-01-02T15:00Z",
-     13.43
+     13.44
     ]
    ],
-   "desfase_m": -0.04,
-   "dispersion_m": 0.02,
-   "pares": 21
+   "desfase_m": -0.045,
+   "dispersion_m": 0.015,
+   "pares": 20
   }
  ],
  "descartadas": []
