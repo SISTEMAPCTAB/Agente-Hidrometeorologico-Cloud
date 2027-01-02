@@ -1,11 +1,11 @@
 {
   "fuente": "INSIVUMEH",
   "producto": "BHVGM · estaciones Alto Usumacinta",
-  "consultado_utc": "2027-01-02T00:11:49.060194+00:00",
+  "consultado_utc": "2027-01-02T02:12:01.866047+00:00",
   "url_pdf": "https://insivumeh.gob.gt/hidrologia/hidro/niveles/BHVGM.pdf",
   "fecha": "01/01/2027",
-  "hora": "14:00",
-  "boletin": "2-2027",
+  "hora": "20:00",
+  "boletin": "3-2027",
   "estaciones": [
     {
       "estacion": "El Tigre",
@@ -17,9 +17,10 @@
       "caudal_referencia_max_m3s": 2856.43,
       "nivel_instantaneo_m": 6.74,
       "caudal_instantaneo_m3s": 1439.04,
-      "estado_dato": "observado",
+      "estado_dato": "heredado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "01/01/2027 14:00"
+      "ultima_observacion_fuente": "01/01/2027 14:00",
+      "heredado_en_utc": "2027-01-02T02:12:01.866047+00:00"
     },
     {
       "estacion": "El Porvenir",
@@ -29,11 +30,11 @@
       "nivel_referencia_max_m": 3.0,
       "caudal_referencia_min_m3s": 93.04,
       "caudal_referencia_max_m3s": 399.28,
-      "nivel_instantaneo_m": 2.19,
-      "caudal_instantaneo_m3s": 239.39,
+      "nivel_instantaneo_m": 2.17,
+      "caudal_instantaneo_m3s": 236.09,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "01/01/2027 14:00"
+      "ultima_observacion_fuente": "01/01/2027 20:00"
     },
     {
       "estacion": "Machaquilá",
@@ -47,7 +48,7 @@
       "caudal_instantaneo_m3s": 0.32,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "01/01/2027 14:00"
+      "ultima_observacion_fuente": "01/01/2027 20:00"
     },
     {
       "estacion": "San Pedro Mactún",
@@ -61,7 +62,7 @@
       "caudal_instantaneo_m3s": 15.79,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "01/01/2027 14:00"
+      "ultima_observacion_fuente": "01/01/2027 20:00"
     },
     {
       "estacion": "San Agustín Chixoy",
@@ -75,7 +76,7 @@
       "caudal_instantaneo_m3s": 437.61,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "01/01/2027 14:00"
+      "ultima_observacion_fuente": "01/01/2027 20:00"
     },
     {
       "estacion": "Playa Grande",
@@ -90,7 +91,7 @@
       "estado_dato": "heredado",
       "calidad": "extraido_del_BHVGM",
       "ultima_observacion_fuente": "14/12/2026 20:00",
-      "heredado_en_utc": "2027-01-02T00:11:49.060194+00:00"
+      "heredado_en_utc": "2027-01-02T02:12:01.866047+00:00"
     },
     {
       "estacion": "San Luis Ixcán",
@@ -104,7 +105,7 @@
       "caudal_instantaneo_m3s": 45.22,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "01/01/2027 14:00"
+      "ultima_observacion_fuente": "01/01/2027 20:00"
     },
     {
       "estacion": "Puente Chocox",
@@ -114,17 +115,17 @@
       "nivel_referencia_max_m": 2.33,
       "caudal_referencia_min_m3s": 7.9,
       "caudal_referencia_max_m3s": 110.1,
-      "nivel_instantaneo_m": 0.59,
-      "caudal_instantaneo_m3s": 8.57,
+      "nivel_instantaneo_m": 0.58,
+      "caudal_instantaneo_m3s": 8.35,
       "estado_dato": "observado",
       "calidad": "extraido_del_BHVGM",
-      "ultima_observacion_fuente": "01/01/2027 14:00"
+      "ultima_observacion_fuente": "01/01/2027 20:00"
     }
   ],
   "errors": [],
   "nota": "Se prioriza dato estructurado del BHVGM; si falta una lectura, se conserva el último valor válido y se marca heredado. Ausencia nunca equivale a cero.",
-  "observadas": 7,
-  "heredadas": 1,
+  "observadas": 6,
+  "heredadas": 2,
   "sin_dato": 0,
   "estado": "ok"
 }
