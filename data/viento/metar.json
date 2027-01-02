@@ -1,7 +1,55 @@
 {
  "fuente": "NOAA Aviation Weather Center (METAR)",
  "url": "https://aviationweather.gov/api/data/metar?ids=MMVR,MMMT,MMVA,MMCE&format=json",
- "run_utc": "2027-01-01T23:31:50.092967+00:00",
- "stations": [],
- "error": "Expecting value: line 1 column 1 (char 0)"
+ "run_utc": "2027-01-02T00:02:01.123120+00:00",
+ "stations": [
+  {
+   "nombre": "Aeropuerto de Veracruz (METAR)",
+   "icao": "MMVR",
+   "latitude": 19.144,
+   "longitude": -96.189,
+   "wind_mph": 8.1,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 80,
+   "observed_utc": "2027-01-01T23:48:00+00:00",
+   "age_seconds": 841,
+   "raw": "METAR MMVR 012348Z 08007KT 7SM SKC 24/19 A3005 RMK SLP137 57001 951"
+  },
+  {
+   "nombre": "Aeropuerto de Villahermosa (METAR)",
+   "icao": "MMVA",
+   "latitude": 17.998,
+   "longitude": -92.817,
+   "wind_mph": 4.6,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 50,
+   "observed_utc": "2027-01-01T23:45:00+00:00",
+   "age_seconds": 1021,
+   "raw": "METAR MMVA 012345Z 05004KT 6SM SKC 23/18 A3003 RMK SLP168 54000 953"
+  },
+  {
+   "nombre": "Aeropuerto de Cd. del Carmen (METAR)",
+   "icao": "MMCE",
+   "latitude": 18.651,
+   "longitude": -91.8,
+   "wind_mph": 9.2,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 40,
+   "observed_utc": "2027-01-01T23:42:00+00:00",
+   "age_seconds": 1201,
+   "raw": "METAR MMCE 012342Z 04008KT 7SM SKC 24/15 A3007 RMK SLP178 57003 900"
+  },
+  {
+   "nombre": "Aeropuerto de Minatitlán (METAR)",
+   "icao": "MMMT",
+   "latitude": 18.098,
+   "longitude": -94.583,
+   "wind_mph": 11.5,
+   "wind_gust_mph": null,
+   "wind_dir_deg": 30,
+   "observed_utc": "2027-01-01T23:40:00+00:00",
+   "age_seconds": 1321,
+   "raw": "METAR MMMT 012340Z 03010KT 10SM SKC 24/20 A3005 RMK SLP176 54000 900"
+  }
+ ]
 }
